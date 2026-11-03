@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | DHL AssetTrack{% endblock %}
+
+{% block header %}
+<div>
+    <h2 class="page-title">Dashboard</h2>
+    <p class="page-subtitle">IT Asset Inventory Overview</p>
+</div>
+{% endblock %}
+
+
+{% block content %}
+
+<div class="row g-4">
+
+    <div class="col-md-4">
+        <div class="summary-card">
+            <div class="summary-icon laptop">
+                <i class="fa-solid fa-laptop"></i>
+            </div>
+
+            <div>
+                <span>Laptops</span>
+                <h2>{{ counts.laptops }}</h2>
+                <a href="/laptops">View inventory →</a>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="col-md-4">
+        <div class="summary-card">
+            <div class="summary-icon desktop">
+                <i class="fa-solid fa-desktop"></i>
+            </div>
+
+            <div>
+                <span>Desktops</span>
+                <h2>{{ counts.desktops }}</h2>
+                <a href="/desktops">View inventory →</a>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="col-md-4">
+        <div class="summary-card">
+            <div class="summary-icon total">
+                <i class="fa-solid fa-boxes-stacked"></i>
+            </div>
+
+            <div>
+                <span>Total Assets</span>
+                <h2>{{ counts.total }}</h2>
+                <small>Managed assets</small>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+<div class="row g-4 mt-1">
+
+    <div class="col-lg-6">
+        <div class="content-card">
+
+            <h3>Inventory by Facility</h3>
+
+            <div class="empty-state">
+                <i class="fa-solid fa-building"></i>
+
+                <strong>No inventory data yet</strong>
+
+                <p>
+                    Import your existing inventory to see
+                    distribution by facility.
+                </p>
+            </div>
+
+        </div>
+    </div>
+
+
+    <div class="col-lg-6">
+        <div class="content-card">
+
+            <h3>Inventory by Status</h3>
+
+            <div class="empty-state">
+                <i class="fa-solid fa-chart-simple"></i>
+
+                <strong>No status data yet</strong>
+
+                <p>
+                    Status information will appear after
+                    importing inventory.
+                </p>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+
+<div class="content-card mt-4">
+
+    <h3>Assets Reaching EOL</h3>
+
+    <table class="table mt-3">
+
+        <thead>
+            <tr>
+                <th>Type</th>
+                <th>Serial Number</th>
+                <th>Model</th>
+                <th>Facility</th>
+                <th>EOL Date</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr>
+                <td colspan="5" class="text-center text-muted py-4">
+                    No records available
+                </td>
+            </tr>
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}

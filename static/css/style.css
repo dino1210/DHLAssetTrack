@@ -1,0 +1,481 @@
+:root {
+    --dhl-yellow: #ffcc00;
+    --dhl-red: #d40511;
+
+    --sidebar: #171a1f;
+    --sidebar-hover: #252a31;
+
+    --background: #f5f6f8;
+    --card: #ffffff;
+
+    --text: #20252b;
+    --muted: #69717a;
+    --border: #e3e6e9;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+}
+
+.app-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+
+/* SIDEBAR */
+
+.sidebar {
+    background: var(--sidebar);
+    color: white;
+
+    width: 240px;
+    height: 100vh;
+
+    position: fixed;
+
+    display: flex;
+    flex-direction: column;
+}
+
+.brand {
+    padding: 25px 20px;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    border-bottom: 1px solid rgba(255,255,255,.08);
+}
+
+.brand-mark {
+    background: var(--dhl-yellow);
+    color: var(--dhl-red);
+
+    font-weight: 900;
+
+    padding: 6px 9px;
+    border-radius: 4px;
+}
+
+.brand h1 {
+    font-size: 19px;
+    margin: 0;
+}
+
+.brand span {
+    color: #9ca3af;
+    font-size: 11px;
+}
+
+.nav-menu {
+    padding: 16px 12px;
+}
+
+.nav-section {
+    color: #6f7782;
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+
+    padding: 18px 12px 8px;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+
+    gap: 14px;
+
+    padding: 12px 14px;
+
+    color: #d5d8dc;
+    text-decoration: none;
+
+    border-radius: 7px;
+    margin-bottom: 3px;
+}
+
+.nav-item i {
+    width: 20px;
+    text-align: center;
+}
+
+.nav-item:hover {
+    background: var(--sidebar-hover);
+    color: white;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+
+    padding: 20px;
+
+    color: #777f88;
+    font-size: 11px;
+}
+
+
+/* MAIN AREA */
+
+.main-content {
+    margin-left: 240px;
+    width: calc(100% - 240px);
+}
+
+.topbar {
+    height: 82px;
+
+    background: white;
+
+    border-bottom: 1px solid var(--border);
+
+    display: flex;
+    align-items: center;
+
+    padding: 0 32px;
+}
+
+.page-title {
+    font-size: 22px;
+    font-weight: 700;
+
+    margin: 0;
+}
+
+.page-subtitle {
+    font-size: 13px;
+
+    color: var(--muted);
+
+    margin: 3px 0 0;
+}
+
+.page-content {
+    padding: 28px 32px;
+}
+
+
+/* SUMMARY CARDS */
+
+.summary-card {
+    min-height: 130px;
+
+    background: white;
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    padding: 22px;
+
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.summary-card span {
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.summary-card h2 {
+    font-size: 30px;
+
+    margin: 0;
+
+    font-weight: 700;
+}
+
+.summary-card a {
+    text-decoration: none;
+
+    color: #555f69;
+
+    font-size: 12px;
+}
+
+.summary-card small {
+    color: var(--muted);
+}
+
+.summary-icon {
+    width: 55px;
+    height: 55px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 10px;
+
+    font-size: 22px;
+}
+
+.summary-icon.laptop {
+    background: #fff3bd;
+    color: #a77c00;
+}
+
+.summary-icon.desktop {
+    background: #e8f0ff;
+    color: #2866c5;
+}
+
+.summary-icon.total {
+    background: #f2e9ff;
+    color: #7b43ba;
+}
+
+
+/* CONTENT */
+
+.content-card {
+    background: white;
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    padding: 20px;
+
+    min-height: 200px;
+}
+
+.content-card h3 {
+    font-size: 15px;
+    font-weight: 700;
+
+    margin: 0;
+}
+
+.empty-state {
+    height: 170px;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    color: var(--muted);
+
+    text-align: center;
+}
+
+.empty-state i {
+    font-size: 27px;
+
+    margin-bottom: 12px;
+
+    color: #abb1b8;
+}
+
+.empty-state strong {
+    font-size: 14px;
+
+    color: #454b51;
+}
+
+.empty-state p {
+    font-size: 12px;
+
+    max-width: 280px;
+
+    margin-top: 6px;
+}
+
+
+/* TABLE */
+
+.table {
+    font-size: 13px;
+}
+
+.table th {
+    color: #626a73;
+
+    font-size: 11px;
+
+    text-transform: uppercase;
+}
+
+/* INVENTORY TOOLBAR */
+
+.inventory-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    padding-bottom: 18px;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.toolbar-subtitle {
+    color: var(--muted);
+    font-size: 12px;
+
+    margin: 4px 0 0;
+}
+
+
+.inventory-search {
+    width: 280px;
+
+    border: 1px solid var(--border);
+    border-radius: 8px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 0 12px;
+
+    background: #fafafa;
+}
+
+.inventory-search i {
+    color: #8c949d;
+
+    font-size: 12px;
+}
+
+.inventory-search input {
+    width: 100%;
+
+    border: none;
+    outline: none;
+
+    background: transparent;
+
+    padding: 10px;
+
+    font-size: 13px;
+}
+
+
+/* INVENTORY TABLE */
+
+.inventory-table {
+    margin-bottom: 0;
+}
+
+.inventory-table thead th {
+    padding: 14px 12px;
+
+    border-bottom: 1px solid var(--border);
+
+    white-space: nowrap;
+}
+
+.inventory-table tbody td {
+    padding: 14px 12px;
+
+    vertical-align: middle;
+
+    border-color: #eef0f2;
+}
+
+.inventory-table tbody tr:hover {
+    background: #fafbfc;
+}
+
+.asset-email {
+    display: block;
+
+    color: var(--muted);
+
+    font-size: 10px;
+
+    margin-top: 2px;
+}
+
+.serial-number {
+    font-family: Consolas, monospace;
+
+    font-size: 12px;
+}
+
+
+/* STATUS */
+
+.status-badge {
+    display: inline-block;
+
+    background: #e8f6ed;
+
+    color: #257942;
+
+    padding: 5px 9px;
+
+    border-radius: 20px;
+
+    font-size: 10px;
+
+    font-weight: 700;
+}
+
+
+/* VIEW BUTTON */
+
+.view-button {
+    text-decoration: none;
+
+    color: #4c5864;
+
+    border: 1px solid var(--border);
+
+    padding: 5px 11px;
+
+    border-radius: 6px;
+
+    font-size: 11px;
+}
+
+.view-button:hover {
+    background: #f1f3f5;
+
+    color: #222;
+}
+
+
+/* EMPTY INVENTORY */
+
+.inventory-empty {
+    padding: 55px 20px;
+
+    text-align: center;
+
+    color: var(--muted);
+}
+
+.inventory-empty i {
+    font-size: 31px;
+
+    color: #b6bcc2;
+
+    margin-bottom: 12px;
+}
+
+.inventory-empty h4 {
+    font-size: 15px;
+
+    color: #4b5158;
+
+    margin-bottom: 5px;
+}
+
+.inventory-empty p {
+    font-size: 12px;
+
+    margin: 0;
+}

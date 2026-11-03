@@ -1,0 +1,161 @@
+{% extends "base.html" %}
+
+{% block title %}Desktops | DHL AssetTrack{% endblock %}
+
+
+{% block header %}
+
+<div class="d-flex justify-content-between align-items-center w-100">
+
+    <div>
+        <h2 class="page-title">Desktops</h2>
+        <p class="page-subtitle">
+            Desktop Inventory
+        </p>
+    </div>
+
+    <a href="/desktops/add" class="btn btn-warning">
+        <i class="fa-solid fa-plus me-1"></i>
+        Add Desktop
+    </a>
+
+</div>
+
+{% endblock %}
+
+
+{% block content %}
+
+<div class="content-card">
+
+    <div class="inventory-toolbar">
+
+        <div>
+            <h3>Desktop Inventory</h3>
+            <p class="toolbar-subtitle">
+                {{ assets|length }} desktop record(s)
+            </p>
+        </div>
+
+        <div class="inventory-search">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <input
+                type="text"
+                id="assetSearch"
+                placeholder="Search desktops..."
+            >
+
+        </div>
+
+    </div>
+
+
+    <div class="table-responsive">
+
+        <table class="table inventory-table" id="assetTable">
+
+            <thead>
+
+                <tr>
+                    <th>Status</th>
+                    <th>Name</th>
+                    <th>Facility</th>
+                    <th>Function</th>
+                    <th>Model</th>
+                    <th>Serial Number</th>
+                    <th>Computer Name</th>
+                    <th></th>
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                {% for asset in assets %}
+
+                <tr>
+
+                    <td>
+                        <span class="status-badge">
+                            {{ asset.status or "-" }}
+                        </span>
+                    </td>
+
+                    <td>
+                        <strong>
+                            {{ asset.name or "-" }}
+                        </strong>
+
+                        <small class="asset-email">
+                            {{ asset.email_address or "" }}
+                        </small>
+                    </td>
+
+                    <td>
+                        {{ asset.facility or "-" }}
+                    </td>
+
+                    <td>
+                        {{ asset.function or "-" }}
+                    </td>
+
+                    <td>
+                        {{ asset.model or "-" }}
+                    </td>
+
+                    <td class="serial-number">
+                        {{ asset.serial_number or "-" }}
+                    </td>
+
+                    <td>
+                        {{ asset.computer_name or "-" }}
+                    </td>
+
+                    <td>
+                        <a
+                            href="/desktops/{{ asset.id }}"
+                            class="view-button"
+                        >
+                            View
+                        </a>
+                    </td>
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+
+                    <td colspan="8">
+
+                        <div class="inventory-empty">
+
+                            <i class="fa-solid fa-desktop"></i>
+
+                            <h4>No desktops yet</h4>
+
+                            <p>
+                                Add a desktop manually or import
+                                your existing Desktop Inventory.
+                            </p>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}
