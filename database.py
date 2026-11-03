@@ -93,3 +93,148 @@ def get_asset_counts():
         "desktops": desktop_count,
         "total": laptop_count + desktop_count
     }
+
+def create_asset(data):
+    connection = get_connection()
+
+    connection.execute(
+        """
+        INSERT INTO assets (
+            asset_type,
+            status,
+            name,
+            email_address,
+            facility,
+            function,
+            model,
+            serial_number,
+            computer_name,
+            part_of,
+            po_number,
+            acquisition_date,
+            eol_date,
+            laptop_charger,
+            monitor,
+            keyboard,
+            mouse,
+            docking_station,
+            docking_station_charger,
+            type_c_rj45,
+            comments,
+            previous_assignee,
+            remarks,
+            ad
+        )
+        VALUES (
+            ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,
+            ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
+        )
+        """,
+        (
+            data["asset_type"],
+            data.get("status"),
+            data.get("name"),
+            data.get("email_address"),
+            data.get("facility"),
+            data.get("function"),
+            data.get("model"),
+            data.get("serial_number"),
+            data.get("computer_name"),
+            data.get("part_of"),
+            data.get("po_number"),
+            data.get("acquisition_date"),
+            data.get("eol_date"),
+            data.get("laptop_charger"),
+            data.get("monitor"),
+            data.get("keyboard"),
+            data.get("mouse"),
+            data.get("docking_station"),
+            data.get("docking_station_charger"),
+            data.get("type_c_rj45"),
+            data.get("comments"),
+            data.get("previous_assignee"),
+            data.get("remarks"),
+            data.get("ad")
+        )
+    )
+
+def get_asset_by_id(asset_id):
+    connection = get_connection()
+
+    asset = connection.execute(
+        """
+        SELECT *
+        FROM assets
+        WHERE id = ?
+        """,
+        (asset_id,)
+    ).fetchone()
+
+    connection.close()
+
+    return asset
+
+
+def update_asset(asset_id, data):
+    connection = get_connection()
+
+    connection.execute(
+        """
+        UPDATE assets
+        SET
+            status = ?,
+            name = ?,
+            email_address = ?,
+            facility = ?,
+            function = ?,
+            model = ?,
+            serial_number = ?,
+            computer_name = ?,
+            part_of = ?,
+            po_number = ?,
+            acquisition_date = ?,
+            eol_date = ?,
+            laptop_charger = ?,
+            monitor = ?,
+            keyboard = ?,
+            mouse = ?,
+            docking_station = ?,
+            docking_station_charger = ?,
+            type_c_rj45 = ?,
+            comments = ?,
+            previous_assignee = ?,
+            remarks = ?,
+            ad = ?,
+            updated_at = CURRENT_TIMESTAMP
+        WHERE id = ?
+        """,
+        (
+            data.get("status"),
+            data.get("name"),
+            data.get("email_address"),
+            data.get("facility"),
+            data.get("function"),
+            data.get("model"),
+            data.get("serial_number"),
+            data.get("computer_name"),
+            data.get("part_of"),
+            data.get("po_number"),
+            data.get("acquisition_date"),
+            data.get("eol_date"),
+            data.get("laptop_charger"),
+            data.get("monitor"),
+            data.get("keyboard"),
+            data.get("mouse"),
+            data.get("docking_station"),
+            data.get("docking_station_charger"),
+            data.get("type_c_rj45"),
+            data.get("comments"),
+            data.get("previous_assignee"),
+            data.get("remarks"),
+            data.get("ad"),
+            asset_id
+        )
+    )
+
+    connection.commit()
+    connection.close()

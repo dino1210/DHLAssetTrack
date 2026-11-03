@@ -1,0 +1,382 @@
+<!-- ADD LAPTOP MODAL -->
+
+<div
+    class="modal fade"
+    id="addLaptopModal"
+    tabindex="-1"
+    aria-labelledby="addLaptopModalLabel"
+    aria-hidden="true"
+>
+    <div class="modal-dialog modal-xl modal-dialog-scrollable modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <form method="POST" action="/laptops/add">
+
+                <!-- MODAL HEADER -->
+
+                <div class="modal-header">
+
+                    <div>
+                        <h5
+                            class="modal-title"
+                            id="addLaptopModalLabel"
+                        >
+                            Add Laptop
+                        </h5>
+
+                        <p class="modal-subtitle mb-0">
+                            Create a new laptop inventory record
+                        </p>
+                    </div>
+
+                    <button
+                        type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="Close"
+                    ></button>
+
+                </div>
+
+
+                <!-- MODAL BODY -->
+
+                <div class="modal-body">
+
+
+                    <!-- ASSIGNMENT INFORMATION -->
+
+                    <div class="form-section">
+
+                        <h6 class="form-section-title">
+                            <i class="fa-solid fa-user me-2"></i>
+                            Assignment Information
+                        </h6>
+
+                        <div class="row g-3">
+
+                            <div class="col-md-4">
+
+                                <label class="form-label">
+                                    Status
+                                </label>
+
+                                <select
+                                    name="status"
+                                    class="form-select"
+                                >
+                                    <option value="">
+                                        Select status
+                                    </option>
+
+                                    <option value="ACTIVE">
+                                        Active
+                                    </option>
+
+                                    <option value="BUFFER UNIT">
+                                        Buffer Unit
+                                    </option>
+
+                                    <option value="FOR DEPLOYMENT">
+                                        For Deployment
+                                    </option>
+
+                                    <option value="INACTIVE">
+                                        Inactive
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <div class="col-md-4">
+
+                                <label class="form-label">
+                                    Name
+                                </label>
+
+                                <input
+                                    name="name"
+                                    class="form-control"
+                                    type="text"
+                                >
+
+                            </div>
+
+
+                            <div class="col-md-4">
+
+    <label class="form-label">
+        Email Address
+    </label>
+
+    <div class="input-group">
+
+        <input
+            name="email_username"
+            id="emailUsername"
+            class="form-control"
+            type="text"
+            placeholder="firstname.lastname"
+        >
+
+        <span class="input-group-text">
+            @dhl.com
+        </span>
+
+    </div>
+
+    <input
+        type="hidden"
+        name="email_address"
+        id="emailAddress"
+    >
+
+</div>
+
+
+                            <div class="col-md-6">
+
+                                <label class="form-label">
+                                    Facility
+                                </label>
+
+                                <select
+    name="facility"
+    class="form-select"
+>
+
+    <option value="">
+        Select facility
+    </option>
+
+    <option value="CO">CHO</option>
+    <option value="DXM">DXM</option>
+    <option value="DXO">DXO</option>
+    <option value="DXS">DXS</option>
+    <option value="DML">DML</option>
+    <option value="CKF">CKF</option>
+    <option value="FSB">FSB</option>
+    <option value="DXC">DXC</option>
+    <option value="CEB">CEB</option>
+    <option value="GTW">GTW</option>
+
+</select>
+
+                            </div>
+
+
+                            <div class="col-md-6">
+
+                                <label class="form-label">
+                                    Function
+                                </label>
+
+                                <select
+    name="function"
+    class="form-select"
+>
+
+    <option value="">
+        Select function
+    </option>
+
+    <option value="IT">IT</option>
+    <option value="Commercial">Commercial</option>
+    <option value="Operations">Operations</option>
+    <option value="CS">CS</option>
+    <option value="FC">FC</option>
+    <option value="HR">HR</option>
+
+</select>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- DEVICE INFORMATION -->
+
+                    <div class="form-section">
+
+                        <h6 class="form-section-title">
+                            <i class="fa-solid fa-laptop me-2"></i>
+                            Device Information
+                        </h6>
+
+                        <div class="row g-3">
+
+                            <div class="col-md-6">
+
+                                <label class="form-label">
+                                    Model
+                                </label>
+
+                                <input
+                                    name="model"
+                                    class="form-control"
+                                    type="text"
+                                >
+
+                            </div>
+
+
+                            <div class="col-md-6">
+
+                                <label class="form-label">
+                                    Serial Number
+                                    <span class="text-danger">*</span>
+                                </label>
+
+                                <input
+                                    name="serial_number"
+                                    class="form-control"
+                                    type="text"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div class="col-md-6">
+
+                                <label class="form-label">
+                                    Computer Name
+                                </label>
+
+                                <input
+                                    name="computer_name"
+                                    class="form-control"
+                                    type="text"
+                                >
+
+                            </div>
+
+
+                            <div class="col-md-6">
+
+                                <label class="form-label">
+                                    PO Number
+                                </label>
+
+                                <input
+                                    name="po_number"
+                                    class="form-control"
+                                    type="text"
+                                >
+
+                            </div>
+
+
+                            <div class="col-md-6">
+
+                                <label class="form-label">
+                                    Acquisition Date
+                                </label>
+
+                                <input
+                                    name="acquisition_date"
+                                    class="form-control"
+                                    type="date"
+                                >
+
+                            </div>
+
+
+                            <div class="col-md-6">
+
+                                <label class="form-label">
+                                    EOL Date
+                                </label>
+
+                                <input
+                                    name="eol_date"
+                                    class="form-control"
+                                    type="date"
+                                >
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ACCESSORIES -->
+
+<div class="form-section">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+
+        <div>
+            <h6 class="form-section-title mb-1">
+                <i class="fa-solid fa-plug me-2"></i>
+                Accessories
+            </h6>
+
+            <small class="text-muted">
+                Add accessories bundled with this laptop.
+            </small>
+        </div>
+
+        <button
+            type="button"
+            class="btn btn-sm btn-outline-secondary"
+            id="addAccessoryButton"
+        >
+            <i class="fa-solid fa-plus me-1"></i>
+            Add Accessory
+        </button>
+
+    </div>
+
+
+    <div id="accessoryList">
+
+        <div class="accessory-empty-state" id="accessoryEmptyState">
+
+            <i class="fa-solid fa-plug-circle-plus"></i>
+
+            <span>
+                No accessories added
+            </span>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+                <!-- MODAL FOOTER -->
+
+                <div class="modal-footer">
+
+                    <button
+                        type="button"
+                        class="btn btn-light"
+                        data-bs-dismiss="modal"
+                    >
+                        Cancel
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="btn btn-warning"
+                    >
+                        <i class="fa-solid fa-floppy-disk me-1"></i>
+                        Save Laptop
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+</div>

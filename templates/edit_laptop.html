@@ -1,0 +1,490 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Laptop | DHL AssetTrack{% endblock %}
+
+
+{% block header %}
+
+<div class="d-flex justify-content-between align-items-center w-100">
+
+    <div>
+        <h2 class="page-title">Edit Laptop</h2>
+        <p class="page-subtitle">
+            {{ asset.serial_number }}
+        </p>
+    </div>
+
+    <a href="/laptops" class="btn btn-light">
+        <i class="fa-solid fa-arrow-left me-1"></i>
+        Back
+    </a>
+
+</div>
+
+{% endblock %}
+
+
+{% block content %}
+
+<form
+    method="POST"
+    action="/laptops/{{ asset.id }}/edit"
+>
+
+
+    <!-- ASSIGNMENT -->
+
+    <div class="content-card mb-4">
+
+        <h3>Assignment Information</h3>
+
+        <div class="row g-3 mt-1">
+
+            <div class="col-md-4">
+
+                <label class="form-label">
+                    Status
+                </label>
+
+                <select
+                    name="status"
+                    class="form-select"
+                >
+
+                    <option value="">
+                        Select status
+                    </option>
+
+                    <option
+                        value="ACTIVE"
+                        {% if asset.status == "ACTIVE" %}selected{% endif %}
+                    >
+                        Active
+                    </option>
+
+                    <option
+                        value="BUFFER UNIT"
+                        {% if asset.status == "BUFFER UNIT" %}selected{% endif %}
+                    >
+                        Buffer Unit
+                    </option>
+
+                    <option
+                        value="FOR DEPLOYMENT"
+                        {% if asset.status == "FOR DEPLOYMENT" %}selected{% endif %}
+                    >
+                        For Deployment
+                    </option>
+
+                    <option
+                        value="INACTIVE"
+                        {% if asset.status == "INACTIVE" %}selected{% endif %}
+                    >
+                        Inactive
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <label class="form-label">
+                    Name
+                </label>
+
+                <input
+                    name="name"
+                    class="form-control"
+                    value="{{ asset.name or '' }}"
+                >
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <label class="form-label">
+                    Email Address
+                </label>
+
+                <input
+                    type="email"
+                    name="email_address"
+                    class="form-control"
+                    value="{{ asset.email_address or '' }}"
+                >
+
+            </div>
+
+
+            <div class="col-md-6">
+
+                <label class="form-label">
+                    Facility
+                </label>
+
+                <input
+                    name="facility"
+                    class="form-control"
+                    value="{{ asset.facility or '' }}"
+                >
+
+            </div>
+
+
+            <div class="col-md-6">
+
+                <label class="form-label">
+                    Function
+                </label>
+
+                <input
+                    name="function"
+                    class="form-control"
+                    value="{{ asset.function or '' }}"
+                >
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- DEVICE -->
+
+    <div class="content-card mb-4">
+
+        <h3>Device Information</h3>
+
+        <div class="row g-3 mt-1">
+
+            <div class="col-md-6">
+
+                <label class="form-label">
+                    Model
+                </label>
+
+                <input
+                    name="model"
+                    class="form-control"
+                    value="{{ asset.model or '' }}"
+                >
+
+            </div>
+
+
+            <div class="col-md-6">
+
+                <label class="form-label">
+                    Serial Number *
+                </label>
+
+                <input
+                    name="serial_number"
+                    class="form-control"
+                    value="{{ asset.serial_number or '' }}"
+                    required
+                >
+
+            </div>
+
+
+            <div class="col-md-6">
+
+                <label class="form-label">
+                    Computer Name
+                </label>
+
+                <input
+                    name="computer_name"
+                    class="form-control"
+                    value="{{ asset.computer_name or '' }}"
+                >
+
+            </div>
+
+
+            <div class="col-md-6">
+
+                <label class="form-label">
+                    Part Of
+                </label>
+
+                <input
+                    name="part_of"
+                    class="form-control"
+                    value="{{ asset.part_of or '' }}"
+                >
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <label class="form-label">
+                    PO Number
+                </label>
+
+                <input
+                    name="po_number"
+                    class="form-control"
+                    value="{{ asset.po_number or '' }}"
+                >
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <label class="form-label">
+                    Acquisition Date
+                </label>
+
+                <input
+                    type="date"
+                    name="acquisition_date"
+                    class="form-control"
+                    value="{{ asset.acquisition_date or '' }}"
+                >
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <label class="form-label">
+                    EOL Date
+                </label>
+
+                <input
+                    type="date"
+                    name="eol_date"
+                    class="form-control"
+                    value="{{ asset.eol_date or '' }}"
+                >
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ACCESSORIES -->
+
+    <div class="content-card mb-4">
+
+        <h3>Accessories</h3>
+
+        <div class="row g-3 mt-1">
+
+            <div class="col-md-4">
+
+                <label class="form-label">
+                    Laptop Charger
+                </label>
+
+                <input
+                    name="laptop_charger"
+                    class="form-control"
+                    value="{{ asset.laptop_charger or '' }}"
+                >
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <label class="form-label">
+                    Monitor
+                </label>
+
+                <input
+                    name="monitor"
+                    class="form-control"
+                    value="{{ asset.monitor or '' }}"
+                >
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <label class="form-label">
+                    Keyboard
+                </label>
+
+                <input
+                    name="keyboard"
+                    class="form-control"
+                    value="{{ asset.keyboard or '' }}"
+                >
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <label class="form-label">
+                    Mouse
+                </label>
+
+                <input
+                    name="mouse"
+                    class="form-control"
+                    value="{{ asset.mouse or '' }}"
+                >
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <label class="form-label">
+                    Docking Station
+                </label>
+
+                <input
+                    name="docking_station"
+                    class="form-control"
+                    value="{{ asset.docking_station or '' }}"
+                >
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <label class="form-label">
+                    Docking Station Charger
+                </label>
+
+                <input
+                    name="docking_station_charger"
+                    class="form-control"
+                    value="{{ asset.docking_station_charger or '' }}"
+                >
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <label class="form-label">
+                    Type-C to RJ45
+                </label>
+
+                <input
+                    name="type_c_rj45"
+                    class="form-control"
+                    value="{{ asset.type_c_rj45 or '' }}"
+                >
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- OTHER -->
+
+    <div class="content-card mb-4">
+
+        <h3>Additional Information</h3>
+
+        <div class="row g-3 mt-1">
+
+            <div class="col-md-6">
+
+                <label class="form-label">
+                    Previous Assignee
+                </label>
+
+                <input
+                    name="previous_assignee"
+                    class="form-control"
+                    value="{{ asset.previous_assignee or '' }}"
+                >
+
+            </div>
+
+
+            <div class="col-md-6">
+
+                <label class="form-label">
+                    AD
+                </label>
+
+                <input
+                    name="ad"
+                    class="form-control"
+                    value="{{ asset.ad or '' }}"
+                >
+
+            </div>
+
+
+            <div class="col-md-12">
+
+                <label class="form-label">
+                    Comments
+                </label>
+
+                <textarea
+                    name="comments"
+                    class="form-control"
+                    rows="3"
+                >{{ asset.comments or '' }}</textarea>
+
+            </div>
+
+
+            <div class="col-md-12">
+
+                <label class="form-label">
+                    Remarks
+                </label>
+
+                <textarea
+                    name="remarks"
+                    class="form-control"
+                    rows="3"
+                >{{ asset.remarks or '' }}</textarea>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- BUTTONS -->
+
+    <div class="d-flex justify-content-end gap-2 mb-5">
+
+        <a
+            href="/laptops"
+            class="btn btn-light"
+        >
+            Cancel
+        </a>
+
+
+        <button
+            type="submit"
+            class="btn btn-warning"
+        >
+            <i class="fa-solid fa-floppy-disk me-1"></i>
+            Save Changes
+        </button>
+
+    </div>
+
+
+</form>
+
+{% endblock %}
