@@ -1,0 +1,465 @@
+{% extends "base.html" %}
+
+{% block title %}Archived Assets | DHL AssetTrack{% endblock %}
+
+
+{% block header %}
+
+<div>
+
+    <h2 class="page-title">
+        Archived Assets
+    </h2>
+
+    <p class="page-subtitle">
+        Assets removed from the active inventory
+    </p>
+
+</div>
+
+{% endblock %}
+
+
+{% block content %}
+
+<div class="content-card archive-page-card">
+
+
+    <!-- ========================================
+         TOOLBAR
+    ======================================== -->
+
+    <div class="archive-toolbar">
+
+        <div>
+
+            <h3>
+                Archived Inventory
+            </h3>
+
+            <p class="toolbar-subtitle">
+                {{ assets|length }} archived asset(s)
+            </p>
+
+        </div>
+
+
+        <div class="archive-search">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <input
+                type="text"
+                id="archiveSearch"
+                placeholder="Search archived assets..."
+            >
+
+        </div>
+
+    </div>
+
+
+    <!-- ========================================
+         FILTERS
+    ======================================== -->
+
+    <div class="archive-filters">
+
+        <select
+            id="archiveTypeFilter"
+            class="form-select"
+        >
+
+            <option value="">
+                All Asset Types
+            </option>
+
+            <option value="LAPTOP">
+                Laptops
+            </option>
+
+            <option value="DESKTOP">
+                Desktops
+            </option>
+
+        </select>
+
+
+        <select
+            id="archiveFacilityFilter"
+            class="form-select"
+        >
+
+            <option value="">
+                All Facilities
+            </option>
+
+            <option value="CO">CO</option>
+            <option value="DXM">DXM</option>
+            <option value="DXO">DXO</option>
+            <option value="DXS">DXS</option>
+            <option value="DML">DML</option>
+            <option value="CKF">CKF</option>
+            <option value="FSB">FSB</option>
+            <option value="DXC">DXC</option>
+            <option value="CEB">CEB</option>
+            <option value="GTW">GTW</option>
+
+        </select>
+
+
+        <button
+            type="button"
+            id="clearArchiveFilters"
+            class="btn btn-light"
+        >
+            <i class="fa-solid fa-rotate-left me-1"></i>
+            Clear
+        </button>
+
+    </div>
+
+
+    <!-- ========================================
+         TABLE
+    ======================================== -->
+
+    <div class="table-responsive">
+
+        <table
+            class="table archive-table mb-0"
+            id="archiveTable"
+        >
+
+            <thead>
+
+                <tr>
+                    <th>Type</th>
+                    <th>Serial Number</th>
+                    <th>Model</th>
+                    <th>Assigned To</th>
+                    <th>Facility</th>
+                    <th>Status</th>
+                    <th>Archived</th>
+                    <th></th>
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                {% for asset in assets %}
+
+                <tr
+                    data-type="{{ asset.asset_type or '' }}"
+                    data-facility="{{ asset.facility or '' }}"
+                    class="archive-row"
+                >
+
+                    <!-- TYPE -->
+
+                    <td>
+
+                        <div class="archive-type">
+
+                            {% if asset.asset_type == "LAPTOP" %}
+
+                            <div class="archive-type-icon laptop-type">
+                                <i class="fa-solid fa-laptop"></i>
+                            </div>
+
+                            <span>
+                                Laptop
+                            </span>
+
+                            {% elif asset.asset_type == "DESKTOP" %}
+
+                            <div class="archive-type-icon desktop-type">
+                                <i class="fa-solid fa-desktop"></i>
+                            </div>
+
+                            <span>
+                                Desktop
+                            </span>
+
+                            {% else %}
+
+                            <div class="archive-type-icon">
+                                <i class="fa-solid fa-box"></i>
+                            </div>
+
+                            <span>
+                                {{ asset.asset_type or "-" }}
+                            </span>
+
+                            {% endif %}
+
+                        </div>
+
+                    </td>
+
+
+                    <!-- SERIAL -->
+
+                    <td>
+
+                        <span class="archive-serial">
+                            {{ asset.serial_number or "-" }}
+                        </span>
+
+                    </td>
+
+
+                    <!-- MODEL -->
+
+                    <td>
+
+                        <strong class="archive-model">
+                            {{ asset.model or "-" }}
+                        </strong>
+
+                        {% if asset.computer_name %}
+
+                        <small class="archive-secondary">
+                            {{ asset.computer_name }}
+                        </small>
+
+                        {% endif %}
+
+                    </td>
+
+
+                    <!-- ASSIGNEE -->
+
+                    <td>
+
+                        {% if asset.name %}
+
+                        <strong class="archive-assignee">
+                            {{ asset.name }}
+                        </strong>
+
+                        {% if asset.email_address %}
+
+                        <small class="archive-secondary">
+                            {{ asset.email_address }}
+                        </small>
+
+                        {% endif %}
+
+                        {% else %}
+
+                        <span class="text-muted">
+                            Unassigned
+                        </span>
+
+                        {% endif %}
+
+                    </td>
+
+
+                    <!-- FACILITY -->
+
+                    <td>
+
+                        {% if asset.facility %}
+
+                        <span class="facility-badge">
+                            {{ asset.facility }}
+                        </span>
+
+                        {% else %}
+
+                        <span class="text-muted">
+                            -
+                        </span>
+
+                        {% endif %}
+
+                    </td>
+
+
+                    <!-- STATUS -->
+
+                    <td>
+
+                        <span class="status-badge">
+                            {{ asset.status or "-" }}
+                        </span>
+
+                    </td>
+
+
+                    <!-- ARCHIVED DATE -->
+
+                    <td>
+
+                        <div class="archive-date">
+
+                            <i class="fa-regular fa-clock me-1"></i>
+
+                            {{ asset.updated_at or "-" }}
+
+                        </div>
+
+                    </td>
+
+
+                    <!-- ACTION -->
+
+                    <td class="text-end">
+
+                        <div class="dropdown">
+
+                            <button
+                                type="button"
+                                class="btn btn-sm btn-light"
+                                data-bs-toggle="dropdown"
+                                aria-expanded="false"
+                                title="Asset actions"
+                            >
+                                <i class="fa-solid fa-ellipsis"></i>
+                            </button>
+
+
+                            <ul class="dropdown-menu dropdown-menu-end">
+
+                                {% if asset.asset_type == "LAPTOP" %}
+
+                                <li>
+
+                                    <a
+                                        class="dropdown-item"
+                                        href="/laptops/{{ asset.id }}"
+                                    >
+                                        <i class="fa-regular fa-eye me-2"></i>
+                                        View Details
+                                    </a>
+
+                                </li>
+
+                                {% elif asset.asset_type == "DESKTOP" %}
+
+                                <li>
+
+                                    <a
+                                        class="dropdown-item"
+                                        href="/desktops/{{ asset.id }}"
+                                    >
+                                        <i class="fa-regular fa-eye me-2"></i>
+                                        View Details
+                                    </a>
+
+                                </li>
+
+                                {% endif %}
+
+
+                                <li>
+                                    <hr class="dropdown-divider">
+                                </li>
+
+
+                                <li>
+
+                                    <form
+                                        method="POST"
+                                        action="/assets/{{ asset.id }}/restore"
+                                        onsubmit="return confirm('Restore this asset to the active inventory?')"
+                                    >
+
+                                        <button
+                                            type="submit"
+                                            class="dropdown-item restore-action"
+                                        >
+                                            <i class="fa-solid fa-rotate-left me-2"></i>
+                                            Restore Asset
+                                        </button>
+
+                                    </form>
+
+                                </li>
+
+                            </ul>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+
+                {% else %}
+
+
+                <!-- EMPTY STATE -->
+
+                <tr id="archiveEmptyRow">
+
+                    <td colspan="8">
+
+                        <div class="inventory-empty archive-empty">
+
+                            <i class="fa-solid fa-box-archive"></i>
+
+                            <h4>
+                                No archived assets
+                            </h4>
+
+                            <p>
+                                Assets archived from the Laptop or Desktop
+                                inventory will appear here.
+                            </p>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+
+                {% endfor %}
+
+
+                <!-- FILTER EMPTY STATE -->
+
+                {% if assets %}
+
+                <tr
+                    id="archiveNoResults"
+                    style="display: none;"
+                >
+
+                    <td colspan="8">
+
+                        <div class="inventory-empty archive-empty">
+
+                            <i class="fa-solid fa-magnifying-glass"></i>
+
+                            <h4>
+                                No matching assets
+                            </h4>
+
+                            <p>
+                                Try changing the search or filters.
+                            </p>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+                {% endif %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+
+{% endblock %}

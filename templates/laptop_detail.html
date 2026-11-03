@@ -28,10 +28,7 @@ Laptop Details | DHL AssetTrack
     </div>
 
 
-    <a
-        href="/laptops"
-        class="btn btn-light"
-    >
+    <a href="/laptops" class="btn btn-light">
         <i class="fa-solid fa-arrow-left me-1"></i>
         Back to Laptops
     </a>
@@ -91,19 +88,11 @@ Laptop Details | DHL AssetTrack
 
 <!-- TABS -->
 
-<ul
-    class="nav nav-tabs mb-4"
-    id="assetTabs"
->
+<ul class="nav nav-tabs mb-4" id="assetTabs">
 
     <li class="nav-item">
 
-        <button
-            class="nav-link active"
-            data-bs-toggle="tab"
-            data-bs-target="#overview"
-            type="button"
-        >
+        <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#overview" type="button">
             Overview
         </button>
 
@@ -112,12 +101,7 @@ Laptop Details | DHL AssetTrack
 
     <li class="nav-item">
 
-        <button
-            class="nav-link"
-            data-bs-toggle="tab"
-            data-bs-target="#accessories"
-            type="button"
-        >
+        <button class="nav-link" data-bs-toggle="tab" data-bs-target="#accessories" type="button">
             Accessories
         </button>
 
@@ -126,12 +110,7 @@ Laptop Details | DHL AssetTrack
 
     <li class="nav-item">
 
-        <button
-            class="nav-link"
-            data-bs-toggle="tab"
-            data-bs-target="#history"
-            type="button"
-        >
+        <button class="nav-link" data-bs-toggle="tab" data-bs-target="#history" type="button">
             History
         </button>
 
@@ -140,12 +119,7 @@ Laptop Details | DHL AssetTrack
 
     <li class="nav-item">
 
-        <button
-            class="nav-link"
-            data-bs-toggle="tab"
-            data-bs-target="#documents"
-            type="button"
-        >
+        <button class="nav-link" data-bs-toggle="tab" data-bs-target="#documents" type="button">
             Documents
         </button>
 
@@ -158,129 +132,290 @@ Laptop Details | DHL AssetTrack
 <div class="tab-content">
 
 
-    <!-- OVERVIEW -->
+    <!-- ========================================
+     OVERVIEW
+======================================== -->
 
-    <div
-        class="tab-pane fade show active"
-        id="overview"
-    >
+    <div class="tab-pane fade show active" id="overview">
 
-        <div class="row g-4">
+        <!-- QUICK INFO -->
+
+        <div class="asset-overview-strip">
+
+            <div class="overview-stat">
+
+                <span class="overview-stat-icon">
+                    <i class="fa-solid fa-location-dot"></i>
+                </span>
+
+                <div>
+                    <small>Facility</small>
+                    <strong>{{ asset.facility or "Not assigned" }}</strong>
+                </div>
+
+            </div>
+
+
+            <div class="overview-stat">
+
+                <span class="overview-stat-icon">
+                    <i class="fa-solid fa-building"></i>
+                </span>
+
+                <div>
+                    <small>Function</small>
+                    <strong>{{ asset.function or "Not assigned" }}</strong>
+                </div>
+
+            </div>
+
+
+            <div class="overview-stat">
+
+                <span class="overview-stat-icon">
+                    <i class="fa-solid fa-computer"></i>
+                </span>
+
+                <div>
+                    <small>Computer Name</small>
+                    <strong>{{ asset.computer_name or "Not assigned" }}</strong>
+                </div>
+
+            </div>
+
+
+            <div class="overview-stat">
+
+                <span class="overview-stat-icon eol-overview-icon">
+                    <i class="fa-regular fa-calendar"></i>
+                </span>
+
+                <div>
+                    <small>EOL Date</small>
+                    <strong>{{ asset.eol_date or "Not available" }}</strong>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- MAIN INFORMATION -->
+
+        <div class="row g-4 mt-1">
 
 
             <!-- ASSIGNMENT -->
 
-            <div class="col-lg-6">
+            <div class="col-xl-6">
 
-                <div class="content-card h-100">
+                <div class="content-card asset-detail-card h-100">
 
-                    <h3 class="mb-4">
-                        Assignment Information
-                    </h3>
+                    <div class="detail-card-header">
 
+                        <div class="detail-card-title">
 
-                    <div class="detail-row">
-                        <span>Name</span>
-                        <strong>
-                            {{ asset.name or "-" }}
-                        </strong>
+                            <div class="detail-header-icon assignment-icon">
+                                <i class="fa-solid fa-user"></i>
+                            </div>
+
+                            <div>
+                                <h3>Assignment Information</h3>
+
+                                <p>
+                                    Current asset ownership and location
+                                </p>
+                            </div>
+
+                        </div>
+
                     </div>
 
 
-                    <div class="detail-row">
-                        <span>Email</span>
+                    <div class="detail-card-body">
 
-                        <strong>
-                            {{ asset.email_address or "-" }}
-                        </strong>
-                    </div>
+                        <div class="detail-item">
 
+                            <div>
+                                <i class="fa-regular fa-user"></i>
+                                <span>Assigned To</span>
+                            </div>
 
-                    <div class="detail-row">
-                        <span>Facility</span>
+                            <strong>
+                                {{ asset.name or "Unassigned" }}
+                            </strong>
 
-                        <strong>
-                            {{ asset.facility or "-" }}
-                        </strong>
-                    </div>
+                        </div>
 
 
-                    <div class="detail-row">
-                        <span>Function</span>
+                        <div class="detail-item">
 
-                        <strong>
-                            {{ asset.function or "-" }}
-                        </strong>
+                            <div>
+                                <i class="fa-regular fa-envelope"></i>
+                                <span>Email Address</span>
+                            </div>
+
+                            <strong>
+                                {{ asset.email_address or "-" }}
+                            </strong>
+
+                        </div>
+
+
+                        <div class="detail-item">
+
+                            <div>
+                                <i class="fa-solid fa-location-dot"></i>
+                                <span>Facility</span>
+                            </div>
+
+                            {% if asset.facility %}
+
+                            <span class="detail-badge">
+                                {{ asset.facility }}
+                            </span>
+
+                            {% else %}
+
+                            <strong>-</strong>
+
+                            {% endif %}
+
+                        </div>
+
+
+                        <div class="detail-item">
+
+                            <div>
+                                <i class="fa-solid fa-building"></i>
+                                <span>Function</span>
+                            </div>
+
+                            <strong>
+                                {{ asset.function or "-" }}
+                            </strong>
+
+                        </div>
+
                     </div>
 
                 </div>
 
             </div>
-
 
 
             <!-- DEVICE -->
 
-            <div class="col-lg-6">
+            <div class="col-xl-6">
 
-                <div class="content-card h-100">
+                <div class="content-card asset-detail-card h-100">
 
-                    <h3 class="mb-4">
-                        Device Information
-                    </h3>
+                    <div class="detail-card-header">
 
+                        <div class="detail-card-title">
 
-                    <div class="detail-row">
-                        <span>Model</span>
+                            <div class="detail-header-icon device-icon">
+                                <i class="fa-solid fa-laptop"></i>
+                            </div>
 
-                        <strong>
-                            {{ asset.model or "-" }}
-                        </strong>
+                            <div>
+                                <h3>Device Information</h3>
+
+                                <p>
+                                    Hardware and lifecycle information
+                                </p>
+                            </div>
+
+                        </div>
+
                     </div>
 
 
-                    <div class="detail-row">
-                        <span>Serial Number</span>
+                    <div class="detail-card-body">
 
-                        <strong class="serial-number">
-                            {{ asset.serial_number or "-" }}
-                        </strong>
-                    </div>
+                        <div class="detail-item">
 
+                            <div>
+                                <i class="fa-solid fa-laptop"></i>
+                                <span>Model</span>
+                            </div>
 
-                    <div class="detail-row">
-                        <span>Computer Name</span>
+                            <strong>
+                                {{ asset.model or "-" }}
+                            </strong>
 
-                        <strong>
-                            {{ asset.computer_name or "-" }}
-                        </strong>
-                    </div>
+                        </div>
 
 
-                    <div class="detail-row">
-                        <span>PO Number</span>
+                        <div class="detail-item">
 
-                        <strong>
-                            {{ asset.po_number or "-" }}
-                        </strong>
-                    </div>
+                            <div>
+                                <i class="fa-solid fa-barcode"></i>
+                                <span>Serial Number</span>
+                            </div>
 
+                            <strong class="detail-monospace">
+                                {{ asset.serial_number or "-" }}
+                            </strong>
 
-                    <div class="detail-row">
-                        <span>Acquisition Date</span>
-
-                        <strong>
-                            {{ asset.acquisition_date or "-" }}
-                        </strong>
-                    </div>
+                        </div>
 
 
-                    <div class="detail-row">
-                        <span>EOL Date</span>
+                        <div class="detail-item">
 
-                        <strong>
-                            {{ asset.eol_date or "-" }}
-                        </strong>
+                            <div>
+                                <i class="fa-solid fa-computer"></i>
+                                <span>Computer Name</span>
+                            </div>
+
+                            <strong class="detail-monospace">
+                                {{ asset.computer_name or "-" }}
+                            </strong>
+
+                        </div>
+
+
+                        <div class="detail-item">
+
+                            <div>
+                                <i class="fa-solid fa-file-invoice"></i>
+                                <span>PO Number</span>
+                            </div>
+
+                            <strong>
+                                {{ asset.po_number or "-" }}
+                            </strong>
+
+                        </div>
+
+
+                        <div class="detail-item">
+
+                            <div>
+                                <i class="fa-regular fa-calendar-plus"></i>
+                                <span>Acquisition Date</span>
+                            </div>
+
+                            <strong>
+                                {{ asset.acquisition_date or "-" }}
+                            </strong>
+
+                        </div>
+
+
+                        <div class="detail-item">
+
+                            <div>
+                                <i class="fa-regular fa-calendar-xmark"></i>
+                                <span>EOL Date</span>
+                            </div>
+
+                            <strong>
+                                {{ asset.eol_date or "-" }}
+                            </strong>
+
+                        </div>
+
                     </div>
 
                 </div>
@@ -290,49 +425,228 @@ Laptop Details | DHL AssetTrack
         </div>
 
 
+        <!-- ADDITIONAL INFORMATION -->
 
-        <!-- ADDITIONAL INFO -->
+        <div class="content-card asset-detail-card mt-4">
 
-        <div class="content-card mt-4">
+            <div class="detail-card-header">
 
-            <h3 class="mb-4">
-                Additional Information
-            </h3>
+                <div class="detail-card-title">
 
+                    <div class="detail-header-icon additional-icon">
+                        <i class="fa-solid fa-circle-info"></i>
+                    </div>
 
-            <div class="detail-row">
-                <span>AD</span>
+                    <div>
 
-                <strong>
-                    {{ asset.ad or "-" }}
-                </strong>
+                        <h3>
+                            Additional Information
+                        </h3>
+
+                        <p>
+                            Directory and inventory notes
+                        </p>
+
+                    </div>
+
+                </div>
+
             </div>
 
 
-            <div class="detail-row">
-                <span>Previous Assignee</span>
+            <div class="detail-additional-grid">
 
-                <strong>
-                    {{ asset.previous_assignee or "-" }}
-                </strong>
+
+                <div class="additional-item">
+
+                    <span>
+                        AD
+                    </span>
+
+                    <strong>
+                        {{ asset.ad or "-" }}
+                    </strong>
+
+                </div>
+
+
+                <div class="additional-item">
+
+                    <span>
+                        Previous Assignee
+                    </span>
+
+                    <strong>
+                        {{ asset.previous_assignee or "-" }}
+                    </strong>
+
+                </div>
+
+
+                <div class="additional-item additional-wide">
+
+                    <span>
+                        Comments
+                    </span>
+
+                    <p>
+                        {{ asset.comments or "No comments provided." }}
+                    </p>
+
+                </div>
+
+
+                <div class="additional-item additional-wide">
+
+                    <span>
+                        Remarks
+                    </span>
+
+                    <p>
+                        {{ asset.remarks or "No remarks provided." }}
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ========================================
+     ACCESSORIES
+======================================== -->
+
+    <div class="tab-pane fade" id="accessories">
+
+        <div class="content-card asset-detail-card">
+
+            <div class="detail-card-header">
+
+                <div class="detail-card-title">
+
+                    <div class="detail-header-icon accessory-icon">
+                        <i class="fa-solid fa-plug"></i>
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Accessories
+                        </h3>
+
+                        <p>
+                            Accessories bundled with this laptop
+                        </p>
+
+                    </div>
+
+                </div>
+
             </div>
 
 
-            <div class="detail-row">
-                <span>Comments</span>
+            <div class="detail-card-body">
 
-                <strong>
-                    {{ asset.comments or "-" }}
-                </strong>
-            </div>
+                <div class="detail-item">
+
+                    <div>
+                        <i class="fa-solid fa-bolt"></i>
+                        <span>Laptop Charger</span>
+                    </div>
+
+                    <strong>
+                        {{ asset.laptop_charger or "-" }}
+                    </strong>
+
+                </div>
 
 
-            <div class="detail-row">
-                <span>Remarks</span>
+                <div class="detail-item">
 
-                <strong>
-                    {{ asset.remarks or "-" }}
-                </strong>
+                    <div>
+                        <i class="fa-solid fa-display"></i>
+                        <span>Monitor</span>
+                    </div>
+
+                    <strong>
+                        {{ asset.monitor or "-" }}
+                    </strong>
+
+                </div>
+
+
+                <div class="detail-item">
+
+                    <div>
+                        <i class="fa-solid fa-keyboard"></i>
+                        <span>Keyboard</span>
+                    </div>
+
+                    <strong>
+                        {{ asset.keyboard or "-" }}
+                    </strong>
+
+                </div>
+
+
+                <div class="detail-item">
+
+                    <div>
+                        <i class="fa-solid fa-computer-mouse"></i>
+                        <span>Mouse</span>
+                    </div>
+
+                    <strong>
+                        {{ asset.mouse or "-" }}
+                    </strong>
+
+                </div>
+
+
+                <div class="detail-item">
+
+                    <div>
+                        <i class="fa-solid fa-hard-drive"></i>
+                        <span>Docking Station</span>
+                    </div>
+
+                    <strong>
+                        {{ asset.docking_station or "-" }}
+                    </strong>
+
+                </div>
+
+
+                <div class="detail-item">
+
+                    <div>
+                        <i class="fa-solid fa-plug"></i>
+                        <span>Docking Station Charger</span>
+                    </div>
+
+                    <strong>
+                        {{ asset.docking_station_charger or "-" }}
+                    </strong>
+
+                </div>
+
+
+                <div class="detail-item">
+
+                    <div>
+                        <i class="fa-solid fa-network-wired"></i>
+                        <span>Type-C to RJ45</span>
+                    </div>
+
+                    <strong>
+                        {{ asset.type_c_rj45 or "-" }}
+                    </strong>
+
+                </div>
+
             </div>
 
         </div>
@@ -341,65 +655,209 @@ Laptop Details | DHL AssetTrack
 
 
 
-    <!-- ACCESSORIES -->
+    <!-- ========================================
+     HISTORY
+======================================== -->
 
-    <div
-        class="tab-pane fade"
-        id="accessories"
-    >
+    <div class="tab-pane fade" id="history">
 
-        <div class="content-card">
+        <div class="content-card asset-history-card">
 
-            <h3>
-                Accessories
-            </h3>
+            <div class="asset-history-header">
 
-            <div class="inventory-empty">
+                <div>
 
-                <i class="fa-solid fa-plug"></i>
+                    <h3>
+                        Asset History
+                    </h3>
 
-                <h4>
-                    Accessory details coming next
-                </h4>
+                    <p class="toolbar-subtitle">
+                        Complete lifecycle activity for this asset
+                    </p>
 
-                <p>
-                    Bundled laptop accessories will appear here.
-                </p>
+                </div>
+
+
+                <span class="history-count">
+                    {{ history|length }} event{% if history|length != 1 %}s{% endif %}
+                </span>
 
             </div>
 
-        </div>
 
-    </div>
+            {% if history %}
+
+            <div class="asset-timeline">
+
+                {% for activity in history %}
+
+                <div class="timeline-item">
 
 
+                    <!-- ICON -->
 
-    <!-- HISTORY -->
+                    <div class="
+                        timeline-icon
 
-    <div
-        class="tab-pane fade"
-        id="history"
-    >
+                        {% if activity.action == 'ASSET_CREATED' %}
+                            timeline-created
 
-        <div class="content-card">
+                        {% elif activity.action == 'ASSET_ARCHIVED' %}
+                            timeline-archived
 
-            <h3>
-                Asset History
-            </h3>
+                        {% elif activity.action == 'ASSET_RESTORED' %}
+                            timeline-restored
+
+                        {% elif activity.action == 'ASSIGNEE_CHANGED' %}
+                            timeline-assignee
+
+                        {% elif activity.action == 'FACILITY_CHANGED' %}
+                            timeline-facility
+
+                        {% elif activity.action == 'STATUS_CHANGED' %}
+                            timeline-status
+
+                        {% elif activity.action == 'EOL_CHANGED' %}
+                            timeline-eol
+
+                        {% else %}
+                            timeline-default
+
+                        {% endif %}
+                    ">
+
+                        {% if activity.action == "ASSET_CREATED" %}
+
+                        <i class="fa-solid fa-plus"></i>
+
+                        {% elif activity.action == "ASSET_ARCHIVED" %}
+
+                        <i class="fa-solid fa-box-archive"></i>
+
+                        {% elif activity.action == "ASSET_RESTORED" %}
+
+                        <i class="fa-solid fa-rotate-left"></i>
+
+                        {% elif activity.action == "ASSIGNEE_CHANGED" %}
+
+                        <i class="fa-solid fa-user"></i>
+
+                        {% elif activity.action == "FACILITY_CHANGED" %}
+
+                        <i class="fa-solid fa-location-dot"></i>
+
+                        {% elif activity.action == "STATUS_CHANGED" %}
+
+                        <i class="fa-solid fa-circle-check"></i>
+
+                        {% elif activity.action == "EOL_CHANGED" %}
+
+                        <i class="fa-regular fa-calendar"></i>
+
+                        {% else %}
+
+                        <i class="fa-solid fa-pen"></i>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <!-- ACTIVITY -->
+
+                    <div class="timeline-content">
+
+                        <div class="timeline-heading">
+
+                            <div>
+
+                                <strong>
+                                    {{ activity.description }}
+                                </strong>
+
+                                <span class="timeline-action">
+                                    {{ activity.action.replace("_", " ")|title }}
+                                </span>
+
+                            </div>
+
+
+                            <time>
+                                {{ activity.created_at }}
+                            </time>
+
+                        </div>
+
+
+                        <!-- OLD → NEW -->
+
+                        {% if activity.old_value or activity.new_value %}
+
+                        <div class="timeline-change">
+
+                            <span class="timeline-old">
+
+                                {% if activity.old_value %}
+
+                                {{ activity.old_value }}
+
+                                {% else %}
+
+                                None
+
+                                {% endif %}
+
+                            </span>
+
+
+                            <i class="fa-solid fa-arrow-right"></i>
+
+
+                            <span class="timeline-new">
+
+                                {% if activity.new_value %}
+
+                                {{ activity.new_value }}
+
+                                {% else %}
+
+                                None
+
+                                {% endif %}
+
+                            </span>
+
+                        </div>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+
+            {% else %}
+
 
             <div class="inventory-empty">
 
                 <i class="fa-solid fa-clock-rotate-left"></i>
 
                 <h4>
-                    No history available yet
+                    No history available
                 </h4>
 
                 <p>
-                    Assignment and asset changes will eventually appear here.
+                    Changes made to this asset will appear here automatically.
                 </p>
 
             </div>
+
+            {% endif %}
 
         </div>
 
@@ -407,16 +865,24 @@ Laptop Details | DHL AssetTrack
 
 
 
-    <!-- DOCUMENTS -->
+<!-- ========================================
+     DOCUMENTS
+======================================== -->
 
-    <div
-        class="tab-pane fade"
-        id="documents"
-    >
+<div
+    class="tab-pane fade"
+    id="documents"
+>
 
-        <div class="content-card">
+    <div class="content-card asset-detail-card">
 
-            <div class="d-flex justify-content-between align-items-center">
+        <div class="detail-card-header">
+
+            <div class="detail-card-title">
+
+                <div class="detail-header-icon document-icon">
+                    <i class="fa-regular fa-file-lines"></i>
+                </div>
 
                 <div>
 
@@ -424,43 +890,181 @@ Laptop Details | DHL AssetTrack
                         Documents
                     </h3>
 
-                    <p class="toolbar-subtitle">
+                    <p>
                         Accountability forms and supporting documents
                     </p>
 
                 </div>
 
-
-                <button
-                    type="button"
-                    class="btn btn-outline-secondary btn-sm"
-                    disabled
-                >
-                    <i class="fa-solid fa-paperclip me-1"></i>
-                    Attach Document
-                </button>
-
             </div>
 
 
-            <div class="inventory-empty">
-
-                <i class="fa-regular fa-file-lines"></i>
-
-                <h4>
-                    No documents attached
-                </h4>
-
-                <p>
-                    Accountability forms will appear here.
-                </p>
-
-            </div>
+            <button
+                type="button"
+                class="btn btn-outline-secondary btn-sm"
+                data-bs-toggle="modal"
+                data-bs-target="#addDocumentModal"
+            >
+                <i class="fa-solid fa-paperclip me-1"></i>
+                Attach Document
+            </button>
 
         </div>
 
-    </div>
 
+        {% if attachments %}
+
+        <div class="document-list">
+
+            {% for document in attachments %}
+
+            <div class="document-item">
+
+                <div class="document-main">
+
+                    <div class="document-file-icon">
+
+                        {% if document.content_type == "application/pdf" %}
+
+                        <i class="fa-solid fa-file-pdf"></i>
+
+                        {% elif document.content_type
+                            and document.content_type.startswith("image/") %}
+
+                        <i class="fa-solid fa-file-image"></i>
+
+                        {% elif document.original_filename.lower().endswith(".docx") %}
+
+                        <i class="fa-solid fa-file-word"></i>
+
+                        {% elif document.original_filename.lower().endswith(".xlsx") %}
+
+                        <i class="fa-solid fa-file-excel"></i>
+
+                        {% else %}
+
+                        <i class="fa-solid fa-file"></i>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <div class="document-info">
+
+                        <strong>
+                            {{ document.original_filename }}
+                        </strong>
+
+                        <div class="document-meta">
+
+                            <span>
+                                {{ document.document_type or "Supporting Document" }}
+                            </span>
+
+                            <span>•</span>
+
+                            <span>
+                                {{ "%.1f"|format(document.file_size / 1024) }}
+                                KB
+                            </span>
+
+                            <span>•</span>
+
+                            <span>
+                                {{ document.created_at }}
+                            </span>
+
+                        </div>
+
+
+                        {% if document.notes %}
+
+                        <p>
+                            {{ document.notes }}
+                        </p>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+
+                <div class="document-actions">
+
+                    <a
+                        href="/documents/{{ document.id }}/view"
+                        target="_blank"
+                        class="btn btn-sm btn-light"
+                    >
+                        <i class="fa-regular fa-eye me-1"></i>
+                        View
+                    </a>
+
+
+                    <a
+                        href="/documents/{{ document.id }}/download"
+                        class="btn btn-sm btn-light"
+                    >
+                        <i class="fa-solid fa-download me-1"></i>
+                        Download
+                    </a>
+
+
+                    <form
+                        method="POST"
+                        action="/documents/{{ document.id }}/delete"
+                        class="d-inline"
+                        onsubmit="return confirm(
+                            'Remove this document from the asset?'
+                        )"
+                    >
+
+                        <input
+                            type="hidden"
+                            name="asset_id"
+                            value="{{ asset.id }}"
+                        >
+
+                        <button
+                            type="submit"
+                            class="btn btn-sm btn-outline-danger"
+                            title="Remove document"
+                        >
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+
+        {% else %}
+
+        <div class="inventory-empty">
+
+            <i class="fa-regular fa-file-lines"></i>
+
+            <h4>
+                No documents attached
+            </h4>
+
+            <p>
+                Add accountability forms or other supporting documents.
+            </p>
+
+        </div>
+
+        {% endif %}
+
+    </div>
 
 </div>
 
@@ -477,10 +1081,7 @@ Laptop Details | DHL AssetTrack
             Laptop not found
         </h4>
 
-        <a
-            href="/laptops"
-            class="btn btn-warning mt-3"
-        >
+        <a href="/laptops" class="btn btn-warning mt-3">
             Back to Laptops
         </a>
 
@@ -489,6 +1090,269 @@ Laptop Details | DHL AssetTrack
 </div>
 
 {% endif %}
+
+<div class="modal fade" id="addAccessoryModal" tabindex="-1" aria-labelledby="addAccessoryModalLabel"
+    aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <form method="POST" action="/laptops/{{ asset.id }}/accessories/add">
+
+                <div class="modal-header">
+
+                    <div>
+
+                        <h5 class="modal-title" id="addAccessoryModalLabel">
+                            Add Accessory
+                        </h5>
+
+                        <p class="modal-subtitle mb-0">
+                            Add bundled equipment to this laptop
+                        </p>
+
+                    </div>
+
+
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+
+                </div>
+
+
+                <div class="modal-body">
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Accessory Type
+                        </label>
+
+                        <input name="accessory_type" class="form-control" list="accessoryTypes"
+                            placeholder="Select or enter accessory" required>
+
+                        <datalist id="accessoryTypes">
+                            <option value="Laptop Charger">
+                            <option value="Docking Station">
+                            <option value="Docking Station Charger">
+                            <option value="Monitor">
+                            <option value="Keyboard">
+                            <option value="Mouse">
+                            <option value="Type-C to RJ45">
+                            <option value="Laptop Bag">
+                            <option value="Headset">
+                            <option value="Webcam">
+                        </datalist>
+
+                    </div>
+
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Serial Number
+                        </label>
+
+                        <input name="serial_number" class="form-control" placeholder="Optional">
+
+                    </div>
+
+
+                    <div>
+
+                        <label class="form-label">
+                            Remarks
+                        </label>
+
+                        <textarea name="remarks" class="form-control" rows="2" placeholder="Optional"></textarea>
+
+                    </div>
+
+                </div>
+
+
+                <div class="modal-footer">
+
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">
+                        Cancel
+                    </button>
+
+
+                    <button type="submit" class="btn btn-warning">
+                        <i class="fa-solid fa-plus me-1"></i>
+                        Add Accessory
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ADD DOCUMENT MODAL -->
+
+<div
+    class="modal fade"
+    id="addDocumentModal"
+    tabindex="-1"
+    aria-labelledby="addDocumentModalLabel"
+    aria-hidden="true"
+>
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <form
+                method="POST"
+                action="/laptops/{{ asset.id }}/documents/add"
+                enctype="multipart/form-data"
+            >
+
+                <div class="modal-header">
+
+                    <div>
+
+                        <h5
+                            class="modal-title"
+                            id="addDocumentModalLabel"
+                        >
+                            Attach Document
+                        </h5>
+
+                        <p class="modal-subtitle mb-0">
+                            Upload an accountability form or supporting file
+                        </p>
+
+                    </div>
+
+
+                    <button
+                        type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="Close"
+                    ></button>
+
+                </div>
+
+
+                <div class="modal-body">
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Document Type
+                        </label>
+
+                        <select
+                            name="document_type"
+                            class="form-select"
+                            required
+                        >
+                            <option value="">
+                                Select document type
+                            </option>
+
+                            <option value="Accountability Form">
+                                Accountability Form
+                            </option>
+
+                            <option value="Handover Form">
+                                Handover Form
+                            </option>
+
+                            <option value="Transfer Form">
+                                Transfer Form
+                            </option>
+
+                            <option value="Acknowledgment Form">
+                                Acknowledgment Form
+                            </option>
+
+                            <option value="Purchase Document">
+                                Purchase Document
+                            </option>
+
+                            <option value="Other">
+                                Other
+                            </option>
+                        </select>
+
+                    </div>
+
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            File
+                        </label>
+
+                        <input
+                            type="file"
+                            name="attachment"
+                            class="form-control"
+                            accept=".pdf,.docx,.xlsx,.png,.jpg,.jpeg"
+                            required
+                        >
+
+                        <div class="form-text">
+                            PDF, DOCX, XLSX, PNG or JPG. Maximum 10 MB.
+                        </div>
+
+                    </div>
+
+
+                    <div>
+
+                        <label class="form-label">
+                            Notes
+                        </label>
+
+                        <textarea
+                            name="notes"
+                            class="form-control"
+                            rows="3"
+                            placeholder="Optional document notes"
+                        ></textarea>
+
+                    </div>
+
+                </div>
+
+
+                <div class="modal-footer">
+
+                    <button
+                        type="button"
+                        class="btn btn-light"
+                        data-bs-dismiss="modal"
+                    >
+                        Cancel
+                    </button>
+
+
+                    <button
+                        type="submit"
+                        class="btn btn-dark"
+                    >
+                        <i class="fa-solid fa-paperclip me-1"></i>
+                        Attach Document
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
 
 
 {% endblock %}

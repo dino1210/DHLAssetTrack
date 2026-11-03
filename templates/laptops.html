@@ -5,19 +5,15 @@
 
 {% block header %}
 
-<div class="d-flex justify-content-between align-items-center w-100">
+<div>
 
-    <div>
-        <h2 class="page-title">Laptops</h2>
-        <p class="page-subtitle">
-            Laptop Inventory
-        </p>
-    </div>
+    <h2 class="page-title">
+        Laptops
+    </h2>
 
-    <button type="button" class="btn btn-warning" data-bs-toggle="modal" data-bs-target="#addLaptopModal">
-        <i class="fa-solid fa-plus me-1"></i>
-        Add Laptop
-    </button>
+    <p class="page-subtitle">
+        Laptop Inventory
+    </p>
 
 </div>
 
@@ -28,41 +24,210 @@
 
 <div class="content-card">
 
+
+    <!-- ========================================
+         INVENTORY HEADER
+    ======================================== -->
+
     <div class="inventory-toolbar">
 
         <div>
-            <h3>Laptop Inventory</h3>
+
+            <h3>
+                Laptop Inventory
+            </h3>
+
             <p class="toolbar-subtitle">
-                {{ assets|length }} laptop record(s)
+
+                <span id="visibleAssetCount">
+                    {{ assets|length }}
+                </span>
+
+                laptop record(s)
+
             </p>
-        </div>
-
-        <div class="inventory-search">
-
-            <i class="fa-solid fa-magnifying-glass"></i>
-
-            <input type="text" id="assetSearch" placeholder="Search laptops...">
 
         </div>
 
     </div>
 
 
+    <!-- ========================================
+         FILTER BAR
+    ======================================== -->
+
+    <div class="inventory-filter-bar">
+
+
+        <!-- SEARCH -->
+
+        <div class="inventory-search inventory-search-wide">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <input
+                type="text"
+                id="assetSearch"
+                placeholder="Search name, serial, model..."
+            >
+
+        </div>
+
+
+        <!-- STATUS FILTER -->
+
+        <select
+            id="statusFilter"
+            class="form-select inventory-filter-select"
+        >
+
+            <option value="">
+                All Status
+            </option>
+
+            <option value="ACTIVE">
+                Active
+            </option>
+
+            <option value="BUFFER UNIT">
+                Buffer Unit
+            </option>
+
+            <option value="FOR DEPLOYMENT">
+                For Deployment
+            </option>
+
+            <option value="INACTIVE">
+                Inactive
+            </option>
+
+        </select>
+
+
+        <!-- FACILITY FILTER -->
+
+        <select
+            id="facilityFilter"
+            class="form-select inventory-filter-select"
+        >
+
+            <option value="">
+                All Facilities
+            </option>
+
+            <option value="CO">CO</option>
+            <option value="DXM">DXM</option>
+            <option value="DXO">DXO</option>
+            <option value="DXS">DXS</option>
+            <option value="DML">DML</option>
+            <option value="CKF">CKF</option>
+            <option value="FSB">FSB</option>
+            <option value="DXC">DXC</option>
+            <option value="CEB">CEB</option>
+            <option value="GTW">GTW</option>
+
+        </select>
+
+
+        <!-- FUNCTION FILTER -->
+
+        <select
+            id="functionFilter"
+            class="form-select inventory-filter-select"
+        >
+
+            <option value="">
+                All Functions
+            </option>
+
+            <option value="IT">IT</option>
+            <option value="Commercial">Commercial</option>
+            <option value="Operations">Operations</option>
+            <option value="CS">CS</option>
+            <option value="FC">FC</option>
+            <option value="HR">HR</option>
+
+        </select>
+
+
+        <!-- CLEAR FILTERS -->
+
+        <button
+            type="button"
+            class="btn btn-light inventory-clear-button"
+            id="clearInventoryFilters"
+        >
+
+            <i class="fa-solid fa-xmark me-1"></i>
+
+            Clear
+
+        </button>
+
+
+        <!-- ADD LAPTOP -->
+
+        <button
+            type="button"
+            class="btn btn-warning inventory-add-button ms-auto"
+            data-bs-toggle="modal"
+            data-bs-target="#addLaptopModal"
+        >
+
+            <i class="fa-solid fa-plus me-1"></i>
+
+            Add Laptop
+
+        </button>
+
+    </div>
+
+
+    <!-- ========================================
+         INVENTORY TABLE
+    ======================================== -->
+
     <div class="table-responsive">
 
-        <table class="table inventory-table" id="assetTable">
+        <table
+            class="table inventory-table"
+            id="assetTable"
+        >
 
             <thead>
 
                 <tr>
-                    <th>Status</th>
-                    <th>Name</th>
-                    <th>Facility</th>
-                    <th>Function</th>
-                    <th>Model</th>
-                    <th>Serial Number</th>
-                    <th>Computer Name</th>
+
+                    <th>
+                        Status
+                    </th>
+
+                    <th>
+                        Name
+                    </th>
+
+                    <th>
+                        Facility
+                    </th>
+
+                    <th>
+                        Function
+                    </th>
+
+                    <th>
+                        Model
+                    </th>
+
+                    <th>
+                        Serial Number
+                    </th>
+
+                    <th>
+                        Computer Name
+                    </th>
+
                     <th></th>
+
                 </tr>
 
             </thead>
@@ -72,15 +237,29 @@
 
                 {% for asset in assets %}
 
-                <tr>
+                <tr
+                    class="asset-row"
+                    data-status="{{ asset.status or '' }}"
+                    data-facility="{{ asset.facility or '' }}"
+                    data-function="{{ asset.function or '' }}"
+                >
+
+
+                    <!-- STATUS -->
 
                     <td>
+
                         <span class="status-badge">
                             {{ asset.status or "-" }}
                         </span>
+
                     </td>
 
+
+                    <!-- ASSIGNEE -->
+
                     <td>
+
                         <strong>
                             {{ asset.name or "-" }}
                         </strong>
@@ -88,59 +267,110 @@
                         <small class="asset-email">
                             {{ asset.email_address or "" }}
                         </small>
+
                     </td>
+
+
+                    <!-- FACILITY -->
 
                     <td>
                         {{ asset.facility or "-" }}
                     </td>
 
+
+                    <!-- FUNCTION -->
+
                     <td>
                         {{ asset.function or "-" }}
                     </td>
+
+
+                    <!-- MODEL -->
 
                     <td>
                         {{ asset.model or "-" }}
                     </td>
 
+
+                    <!-- SERIAL NUMBER -->
+
                     <td class="serial-number">
                         {{ asset.serial_number or "-" }}
                     </td>
+
+
+                    <!-- COMPUTER NAME -->
 
                     <td>
                         {{ asset.computer_name or "-" }}
                     </td>
 
-                    <td>
-                        <div class="d-flex gap-2">
 
-                            <a href="/laptops/{{ asset.id }}" class="view-button">
+                    <!-- ACTIONS -->
+
+                    <td class="text-end">
+
+                        <div class="d-flex justify-content-end gap-2">
+
+                            <!-- VIEW -->
+
+                            <a
+                                href="/laptops/{{ asset.id }}"
+                                class="view-button"
+                            >
+
                                 <i class="fa-regular fa-eye me-1"></i>
+
                                 View
+
                             </a>
 
-                            <button type="button" class="view-button edit-laptop-btn" data-bs-toggle="modal"
-                                data-bs-target="#editLaptopModal" data-id="{{ asset.id }}"
-                                data-status="{{ asset.status or '' }}" data-name="{{ asset.name or '' }}"
-                                data-email="{{ asset.email_address or '' }}" data-facility="{{ asset.facility or '' }}"
-                                data-function="{{ asset.function or '' }}" data-model="{{ asset.model or '' }}"
+
+                            <!-- EDIT -->
+
+                            <button
+                                type="button"
+                                class="view-button edit-laptop-btn"
+
+                                data-bs-toggle="modal"
+                                data-bs-target="#editLaptopModal"
+
+                                data-id="{{ asset.id }}"
+                                data-status="{{ asset.status or '' }}"
+                                data-name="{{ asset.name or '' }}"
+                                data-email="{{ asset.email_address or '' }}"
+                                data-facility="{{ asset.facility or '' }}"
+                                data-function="{{ asset.function or '' }}"
+                                data-model="{{ asset.model or '' }}"
                                 data-serial="{{ asset.serial_number or '' }}"
-                                data-computer="{{ asset.computer_name or '' }}" data-part-of="{{ asset.part_of or '' }}"
+                                data-computer="{{ asset.computer_name or '' }}"
+                                data-part-of="{{ asset.part_of or '' }}"
                                 data-po="{{ asset.po_number or '' }}"
                                 data-acquisition="{{ asset.acquisition_date or '' }}"
                                 data-eol="{{ asset.eol_date or '' }}"
                                 data-previous-assignee="{{ asset.previous_assignee or '' }}"
-                                data-comments="{{ asset.comments or '' }}" data-remarks="{{ asset.remarks or '' }}"
-                                data-ad="{{ asset.ad or '' }}">
+                                data-comments="{{ asset.comments or '' }}"
+                                data-remarks="{{ asset.remarks or '' }}"
+                                data-ad="{{ asset.ad or '' }}"
+                            >
+
                                 <i class="fa-solid fa-pen me-1"></i>
+
                                 Edit
+
                             </button>
 
                         </div>
+
                     </td>
 
                 </tr>
 
+
                 {% else %}
+
+
+                <!-- NO ASSETS -->
 
                 <tr>
 
@@ -150,11 +380,13 @@
 
                             <i class="fa-solid fa-laptop"></i>
 
-                            <h4>No laptops yet</h4>
+                            <h4>
+                                No laptops yet
+                            </h4>
 
                             <p>
-                                Add a laptop manually or import
-                                your existing Laptop Inventory.
+                                Add a laptop manually or import your
+                                existing Laptop Inventory.
                             </p>
 
                         </div>
@@ -165,6 +397,38 @@
 
                 {% endfor %}
 
+
+                <!-- NO FILTER RESULTS -->
+
+                {% if assets %}
+
+                <tr
+                    id="filterEmptyRow"
+                    style="display: none;"
+                >
+
+                    <td colspan="8">
+
+                        <div class="inventory-empty">
+
+                            <i class="fa-solid fa-filter"></i>
+
+                            <h4>
+                                No matching laptops
+                            </h4>
+
+                            <p>
+                                Try changing or clearing the current filters.
+                            </p>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+                {% endif %}
+
             </tbody>
 
         </table>
@@ -173,7 +437,14 @@
 
 </div>
 
+
+<!-- ========================================
+     MODALS
+======================================== -->
+
 {% include "add_laptop.html" %}
+
 {% include "edit_laptop.html" %}
+
 
 {% endblock %}

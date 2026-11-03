@@ -21,12 +21,13 @@
         <aside class="sidebar">
 
             <div class="brand">
-                <div class="brand-mark">DHL</div>
 
-                <div>
-                    <h1>AssetTrack</h1>
-                    <span>IT Asset Inventory</span>
-                </div>
+                <a href="/" class="brand-logo-link">
+
+                    <img src="{{ url_for('static', path='/images/logo.webp') }}" alt="DHL" class="brand-logo">
+
+                </a>
+
             </div>
 
             <nav class="nav-menu">
@@ -65,21 +66,21 @@
                     Reports
                 </a>
 
-                <a href="/audit-log" class="nav-item">
-
-                    <i class="fa-solid fa-clock-rotate-left"></i>
-
-                    Audit Log
-
+                <a href="/archived-assets" class="nav-item">
+                    <i class="fa-solid fa-box-archive"></i>
+                    Archived Assets
                 </a>
 
-            </nav>
+                <a href="/audit-log" class="nav-item">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                    Audit Log
+                </a>
 
-            <div class="sidebar-footer">
-                DHL IT Philippines
-                <br>
-                <small>AssetTrack MVP</small>
-            </div>
+                <div class="sidebar-footer">
+                    Service Management Team
+                    <br>
+                    <small>Nolly Pogi</small>
+                </div>
 
         </aside>
 

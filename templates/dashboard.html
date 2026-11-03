@@ -32,7 +32,7 @@
 
     <div class="col-xl-4 col-md-6">
 
-        <a href="/laptops" class="summary-card summary-card-link">
+        <div class="summary-card">
 
             <div class="summary-icon laptop">
                 <i class="fa-solid fa-laptop"></i>
@@ -49,14 +49,35 @@
                     {{ counts.laptops }}
                 </div>
 
-                <span class="summary-action">
-                    View laptop inventory
-                    <i class="fa-solid fa-arrow-right ms-1"></i>
+
+                {% if counts.total %}
+
+                <span class="summary-context">
+                    {{ ((counts.laptops / counts.total) * 100)|round|int }}%
+                    of active inventory
                 </span>
+
+
+                <div class="summary-mini-progress">
+
+                    <div
+                        class="summary-mini-progress-bar laptop-progress"
+                        style="width: {{ (counts.laptops / counts.total * 100) if counts.total else 0 }}%;"
+                    ></div>
+
+                </div>
+
+                {% else %}
+
+                <span class="summary-context">
+                    No assets recorded
+                </span>
+
+                {% endif %}
 
             </div>
 
-        </a>
+        </div>
 
     </div>
 
@@ -65,7 +86,7 @@
 
     <div class="col-xl-4 col-md-6">
 
-        <a href="/desktops" class="summary-card summary-card-link">
+        <div class="summary-card">
 
             <div class="summary-icon desktop">
                 <i class="fa-solid fa-desktop"></i>
@@ -82,19 +103,40 @@
                     {{ counts.desktops }}
                 </div>
 
-                <span class="summary-action">
-                    View desktop inventory
-                    <i class="fa-solid fa-arrow-right ms-1"></i>
+
+                {% if counts.total %}
+
+                <span class="summary-context">
+                    {{ ((counts.desktops / counts.total) * 100)|round|int }}%
+                    of active inventory
                 </span>
+
+
+                <div class="summary-mini-progress">
+
+                    <div
+                        class="summary-mini-progress-bar desktop-progress"
+                        style="width: {{ (counts.desktops / counts.total * 100) if counts.total else 0 }}%;"
+                    ></div>
+
+                </div>
+
+                {% else %}
+
+                <span class="summary-context">
+                    No assets recorded
+                </span>
+
+                {% endif %}
 
             </div>
 
-        </a>
+        </div>
 
     </div>
 
 
-    <!-- TOTAL -->
+    <!-- TOTAL ASSETS -->
 
     <div class="col-xl-4 col-md-12">
 
@@ -115,7 +157,8 @@
                     {{ counts.total }}
                 </div>
 
-                <span class="summary-description">
+
+                <span class="summary-context">
                     Active managed inventory
                 </span>
 
@@ -194,8 +237,10 @@
 
                     <div class="dashboard-progress">
 
-                        <div class="dashboard-progress-bar facility-progress"
-                            style="width: {{ (facility.total / counts.total * 100) if counts.total else 0 }}%"></div>
+                        <div
+                            class="dashboard-progress-bar facility-progress"
+                            style="width: {{ (facility.total / counts.total * 100) if counts.total else 0 }}%;"
+                        ></div>
 
                     </div>
 
@@ -314,21 +359,29 @@
 
                     <div class="dashboard-progress">
 
-                        <div class="
+                        <div
+                            class="
                                 dashboard-progress-bar
 
                                 {% if status.status == 'ACTIVE' %}
                                     progress-active
+
                                 {% elif status.status == 'BUFFER UNIT' %}
                                     progress-buffer
+
                                 {% elif status.status == 'FOR DEPLOYMENT' %}
                                     progress-deployment
+
                                 {% elif status.status == 'INACTIVE' %}
                                     progress-inactive
+
                                 {% else %}
                                     progress-default
+
                                 {% endif %}
-                            " style="width: {{ (status.total / counts.total * 100) if counts.total else 0 }}%"></div>
+                            "
+                            style="width: {{ (status.total / counts.total * 100) if counts.total else 0 }}%;"
+                        ></div>
 
                     </div>
 
@@ -363,11 +416,13 @@
 </div>
 
 
+
 <!-- ========================================
      OPERATIONS OVERVIEW
 ======================================== -->
 
 <div class="row g-4 mt-1">
+
 
     <!-- UPCOMING EOL -->
 
@@ -389,10 +444,9 @@
 
                 </div>
 
+
                 <div class="dashboard-card-icon eol-icon">
-
                     <i class="fa-solid fa-clock"></i>
-
                 </div>
 
             </div>
@@ -405,10 +459,23 @@
                     <thead>
 
                         <tr>
-                            <th>Asset</th>
-                            <th>Serial Number</th>
-                            <th>Facility</th>
-                            <th>EOL Date</th>
+
+                            <th>
+                                Asset
+                            </th>
+
+                            <th>
+                                Serial Number
+                            </th>
+
+                            <th>
+                                Facility
+                            </th>
+
+                            <th>
+                                EOL Date
+                            </th>
+
                         </tr>
 
                     </thead>
@@ -419,6 +486,7 @@
                         {% for asset in upcoming_eol %}
 
                         <tr>
+
 
                             <!-- ASSET -->
 
@@ -440,11 +508,11 @@
 
                                         {% if asset.asset_type == "LAPTOP" %}
 
-                                            <i class="fa-solid fa-laptop"></i>
+                                        <i class="fa-solid fa-laptop"></i>
 
                                         {% else %}
 
-                                            <i class="fa-solid fa-desktop"></i>
+                                        <i class="fa-solid fa-desktop"></i>
 
                                         {% endif %}
 
@@ -485,22 +553,22 @@
 
                                 {% if asset.facility %}
 
-                                    <span class="facility-badge">
-                                        {{ asset.facility }}
-                                    </span>
+                                <span class="facility-badge">
+                                    {{ asset.facility }}
+                                </span>
 
                                 {% else %}
 
-                                    <span class="text-muted">
-                                        -
-                                    </span>
+                                <span class="text-muted">
+                                    -
+                                </span>
 
                                 {% endif %}
 
                             </td>
 
 
-                            <!-- EOL -->
+                            <!-- EOL DATE -->
 
                             <td>
 
@@ -578,9 +646,7 @@
 
 
                 <div class="dashboard-card-icon activity-icon">
-
                     <i class="fa-solid fa-clock-rotate-left"></i>
-
                 </div>
 
             </div>
@@ -597,23 +663,35 @@
 
                         {% if activity.action == "ASSET_CREATED" %}
 
-                            <i class="fa-solid fa-plus"></i>
+                        <i class="fa-solid fa-plus"></i>
 
                         {% elif activity.action == "ASSET_ARCHIVED" %}
 
-                            <i class="fa-solid fa-box-archive"></i>
+                        <i class="fa-solid fa-box-archive"></i>
+
+                        {% elif activity.action == "ASSET_RESTORED" %}
+
+                        <i class="fa-solid fa-rotate-left"></i>
 
                         {% elif activity.action == "ASSIGNEE_CHANGED" %}
 
-                            <i class="fa-solid fa-user"></i>
+                        <i class="fa-solid fa-user"></i>
 
                         {% elif activity.action == "FACILITY_CHANGED" %}
 
-                            <i class="fa-solid fa-location-dot"></i>
+                        <i class="fa-solid fa-location-dot"></i>
+
+                        {% elif activity.action == "STATUS_CHANGED" %}
+
+                        <i class="fa-solid fa-circle-check"></i>
+
+                        {% elif activity.action == "EOL_CHANGED" %}
+
+                        <i class="fa-regular fa-calendar"></i>
 
                         {% else %}
 
-                            <i class="fa-solid fa-pen"></i>
+                        <i class="fa-solid fa-pen"></i>
 
                         {% endif %}
 
@@ -635,7 +713,7 @@
 
                             {% if activity.model %}
 
-                                · {{ activity.model }}
+                            · {{ activity.model }}
 
                             {% endif %}
 
@@ -689,10 +767,24 @@
 
             </div>
 
+
+            <div class="activity-footer">
+
+                <a href="/audit-log">
+
+                    View Audit Log
+
+                    <i class="fa-solid fa-arrow-right ms-1"></i>
+
+                </a>
+
+            </div>
+
         </div>
 
     </div>
 
 </div>
+
 
 {% endblock %}

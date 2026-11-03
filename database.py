@@ -121,7 +121,6 @@ def init_db():
             """
             CREATE TABLE IF NOT EXISTS audit_log (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
-
                 asset_id INTEGER,
 
                 action TEXT NOT NULL,
@@ -135,6 +134,52 @@ def init_db():
                 FOREIGN KEY (asset_id)
                     REFERENCES assets(id)
                     ON DELETE SET NULL
+            )
+            """
+        )
+        
+        connection.execute(
+            """
+            CREATE TABLE IF NOT EXISTS asset_attachments (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+
+                asset_id INTEGER NOT NULL,
+
+                document_type TEXT,
+                original_filename TEXT NOT NULL,
+                stored_filename TEXT NOT NULL,
+                file_path TEXT NOT NULL,
+                content_type TEXT,
+                file_size INTEGER DEFAULT 0,
+
+                notes TEXT,
+
+                created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+
+                FOREIGN KEY (asset_id)
+                    REFERENCES assets(id)
+                    ON DELETE CASCADE
+            )
+            """
+        )
+        
+        connection.execute(
+            """
+            CREATE TABLE IF NOT EXISTS accessories (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+
+                asset_id INTEGER NOT NULL,
+
+                accessory_type TEXT NOT NULL,
+                serial_number TEXT,
+                remarks TEXT,
+
+                created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+                updated_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+
+                FOREIGN KEY (asset_id)
+                    REFERENCES assets(id)
+                    ON DELETE CASCADE
             )
             """
         )
@@ -193,6 +238,22 @@ def init_db():
             CREATE INDEX IF NOT EXISTS
             idx_audit_log_asset_id
             ON audit_log(asset_id)
+            """
+        )
+        
+        connection.execute(
+            """
+            CREATE INDEX IF NOT EXISTS
+            idx_asset_attachments_asset_id
+            ON asset_attachments(asset_id)
+            """
+        )
+        
+        connection.execute(
+            """
+            CREATE INDEX IF NOT EXISTS
+            idx_accessories_asset_id
+            ON accessories(asset_id)
             """
         )
 
@@ -620,6 +681,170 @@ def restore_asset(asset_id):
     finally:
         connection.close()
 
+# ========================================
+# GET ASSET ATTACHMENTS
+# ========================================
+
+def get_attachments_by_asset(asset_id):
+    connection = get_connection()
+
+    try:
+        attachments = connection.execute(
+            """
+            SELECT *
+            FROM asset_attachments
+            WHERE asset_id = ?
+            ORDER BY created_at DESC, id DESC
+            """,
+            (asset_id,)
+        ).fetchall()
+
+        return attachments
+
+    finally:
+        connection.close()
+
+
+# ========================================
+# GET SINGLE ATTACHMENT
+# ========================================
+
+def get_attachment_by_id(attachment_id):
+    connection = get_connection()
+
+    try:
+        attachment = connection.execute(
+            """
+            SELECT *
+            FROM asset_attachments
+            WHERE id = ?
+            """,
+            (attachment_id,)
+        ).fetchone()
+
+        return attachment
+
+    finally:
+        connection.close()
+
+
+# ========================================
+# CREATE ATTACHMENT RECORD
+# ========================================
+
+def create_attachment(
+    asset_id,
+    document_type,
+    original_filename,
+    stored_filename,
+    file_path,
+    content_type,
+    file_size,
+    notes=None
+):
+    connection = get_connection()
+
+    try:
+        cursor = connection.execute(
+            """
+            INSERT INTO asset_attachments (
+                asset_id,
+                document_type,
+                original_filename,
+                stored_filename,
+                file_path,
+                content_type,
+                file_size,
+                notes
+            )
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                asset_id,
+                document_type,
+                original_filename,
+                stored_filename,
+                file_path,
+                content_type,
+                file_size,
+                notes
+            )
+        )
+
+        attachment_id = cursor.lastrowid
+
+        _log_activity(
+            connection=connection,
+            asset_id=asset_id,
+            action="DOCUMENT_ATTACHED",
+            description=(
+                f"{document_type or 'Document'} attached"
+            ),
+            new_value=original_filename
+        )
+
+        connection.commit()
+
+        return attachment_id
+
+    except Exception:
+        connection.rollback()
+        raise
+
+    finally:
+        connection.close()
+
+
+# ========================================
+# DELETE ATTACHMENT RECORD
+# ========================================
+
+def delete_attachment_record(attachment_id):
+    connection = get_connection()
+
+    try:
+        attachment = connection.execute(
+            """
+            SELECT *
+            FROM asset_attachments
+            WHERE id = ?
+            """,
+            (attachment_id,)
+        ).fetchone()
+
+        if attachment is None:
+            raise ValueError(
+                f"Attachment with ID {attachment_id} was not found."
+            )
+
+        connection.execute(
+            """
+            DELETE FROM asset_attachments
+            WHERE id = ?
+            """,
+            (attachment_id,)
+        )
+
+        _log_activity(
+            connection=connection,
+            asset_id=attachment["asset_id"],
+            action="DOCUMENT_REMOVED",
+            description=(
+                f"{attachment['document_type'] or 'Document'} removed"
+            ),
+            old_value=attachment["original_filename"]
+        )
+
+        connection.commit()
+
+        return attachment
+
+    except Exception:
+        connection.rollback()
+        raise
+
+    finally:
+        connection.close()
 
 # ========================================
 # DASHBOARD COUNTS
@@ -825,16 +1050,27 @@ def get_audit_log():
     connection = get_connection()
 
     try:
+
         activities = connection.execute(
             """
             SELECT
-                audit_log.*,
+                audit_log.id,
+                audit_log.asset_id,
+                audit_log.action,
+                audit_log.description,
+                audit_log.old_value,
+                audit_log.new_value,
+                audit_log.created_at,
+
                 assets.asset_type,
                 assets.serial_number,
                 assets.model
+
             FROM audit_log
+
             LEFT JOIN assets
                 ON audit_log.asset_id = assets.id
+
             ORDER BY
                 audit_log.created_at DESC,
                 audit_log.id DESC
@@ -842,6 +1078,272 @@ def get_audit_log():
         ).fetchall()
 
         return activities
+
+    finally:
+
+        connection.close()
+        
+        
+# ========================================
+# GET ARCHIVED ASSETS
+# ========================================
+
+def get_archived_assets():
+    connection = get_connection()
+
+    try:
+        assets = connection.execute(
+            """
+            SELECT *
+            FROM assets
+            WHERE COALESCE(archived, 0) = 1
+            ORDER BY updated_at DESC, id DESC
+            """
+        ).fetchall()
+
+        return assets
+
+    finally:
+
+        connection.close()
+        
+# ========================================
+# GET ASSET HISTORY
+# ========================================
+
+def get_asset_history(asset_id):
+    connection = get_connection()
+
+    try:
+
+        activities = connection.execute(
+            """
+            SELECT
+                audit_log.id,
+                audit_log.asset_id,
+                audit_log.action,
+                audit_log.description,
+                audit_log.old_value,
+                audit_log.new_value,
+                audit_log.created_at
+
+            FROM audit_log
+
+            WHERE audit_log.asset_id = ?
+
+            ORDER BY
+                audit_log.created_at DESC,
+                audit_log.id DESC
+            """,
+            (asset_id,)
+        ).fetchall()
+
+        return activities
+
+    finally:
+
+        connection.close()
+        
+# ========================================
+# GET ASSET ACCESSORIES
+# ========================================
+
+def get_accessories_by_asset(asset_id):
+    connection = get_connection()
+
+    try:
+        accessories = connection.execute(
+            """
+            SELECT *
+            FROM accessories
+            WHERE asset_id = ?
+            ORDER BY accessory_type ASC, id ASC
+            """,
+            (asset_id,)
+        ).fetchall()
+
+        return accessories
+
+    finally:
+        connection.close()
+
+
+# ========================================
+# ADD ACCESSORY
+# ========================================
+
+def add_accessory(
+    asset_id,
+    accessory_type,
+    serial_number=None,
+    remarks=None
+):
+    connection = get_connection()
+
+    try:
+        cursor = connection.execute(
+            """
+            INSERT INTO accessories (
+                asset_id,
+                accessory_type,
+                serial_number,
+                remarks
+            )
+            VALUES (?, ?, ?, ?)
+            """,
+            (
+                asset_id,
+                accessory_type.strip(),
+                serial_number.strip()
+                if serial_number else None,
+                remarks.strip()
+                if remarks else None
+            )
+        )
+
+        accessory_id = cursor.lastrowid
+
+        _log_activity(
+            connection=connection,
+            asset_id=asset_id,
+            action="ACCESSORY_ADDED",
+            description=(
+                f"{accessory_type.strip()} added"
+            ),
+            new_value=(
+                serial_number.strip()
+                if serial_number else None
+            )
+        )
+
+        connection.commit()
+
+        return accessory_id
+
+    except Exception:
+        connection.rollback()
+        raise
+
+    finally:
+        connection.close()
+
+
+# ========================================
+# UPDATE ACCESSORY
+# ========================================
+
+def update_accessory(
+    accessory_id,
+    accessory_type,
+    serial_number=None,
+    remarks=None
+):
+    connection = get_connection()
+
+    try:
+        existing = connection.execute(
+            """
+            SELECT *
+            FROM accessories
+            WHERE id = ?
+            """,
+            (accessory_id,)
+        ).fetchone()
+
+        if existing is None:
+            raise ValueError(
+                f"Accessory with ID {accessory_id} was not found."
+            )
+
+        connection.execute(
+            """
+            UPDATE accessories
+            SET
+                accessory_type = ?,
+                serial_number = ?,
+                remarks = ?,
+                updated_at = CURRENT_TIMESTAMP
+            WHERE id = ?
+            """,
+            (
+                accessory_type.strip(),
+                serial_number.strip()
+                if serial_number else None,
+                remarks.strip()
+                if remarks else None,
+                accessory_id
+            )
+        )
+
+        _log_activity(
+            connection=connection,
+            asset_id=existing["asset_id"],
+            action="ACCESSORY_UPDATED",
+            description=(
+                f"{accessory_type.strip()} updated"
+            ),
+            old_value=existing["serial_number"],
+            new_value=(
+                serial_number.strip()
+                if serial_number else None
+            )
+        )
+
+        connection.commit()
+
+    except Exception:
+        connection.rollback()
+        raise
+
+    finally:
+        connection.close()
+
+
+# ========================================
+# DELETE ACCESSORY
+# ========================================
+
+def delete_accessory(accessory_id):
+    connection = get_connection()
+
+    try:
+        accessory = connection.execute(
+            """
+            SELECT *
+            FROM accessories
+            WHERE id = ?
+            """,
+            (accessory_id,)
+        ).fetchone()
+
+        if accessory is None:
+            raise ValueError(
+                f"Accessory with ID {accessory_id} was not found."
+            )
+
+        connection.execute(
+            """
+            DELETE FROM accessories
+            WHERE id = ?
+            """,
+            (accessory_id,)
+        )
+
+        _log_activity(
+            connection=connection,
+            asset_id=accessory["asset_id"],
+            action="ACCESSORY_REMOVED",
+            description=(
+                f"{accessory['accessory_type']} removed"
+            ),
+            old_value=accessory["serial_number"]
+        )
+
+        connection.commit()
+
+    except Exception:
+        connection.rollback()
+        raise
 
     finally:
         connection.close()

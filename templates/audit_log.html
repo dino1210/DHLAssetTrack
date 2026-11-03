@@ -1,0 +1,382 @@
+{% extends "base.html" %}
+
+{% block title %}Audit Log | DHL AssetTrack{% endblock %}
+
+
+{% block header %}
+
+<div>
+    <h2 class="page-title">
+        Audit Log
+    </h2>
+
+    <p class="page-subtitle">
+        Complete inventory activity history
+    </p>
+</div>
+
+{% endblock %}
+
+
+{% block content %}
+
+
+<div class="content-card audit-card">
+
+
+    <!-- ========================================
+         TOOLBAR
+    ======================================== -->
+
+    <div class="audit-toolbar">
+
+        <div>
+
+            <h3>
+                Activity History
+            </h3>
+
+            <p class="toolbar-subtitle">
+                {{ activities|length }} recorded event(s)
+            </p>
+
+        </div>
+
+
+        <div class="audit-search">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <input
+                type="text"
+                id="auditSearch"
+                placeholder="Search serial, model, activity..."
+            >
+
+        </div>
+
+    </div>
+
+
+    <!-- ========================================
+         FILTERS
+    ======================================== -->
+
+    <div class="audit-filters">
+
+        <select
+            id="auditActionFilter"
+            class="form-select"
+        >
+
+            <option value="">
+                All Activities
+            </option>
+
+            <option value="ASSET_CREATED">
+                Asset Created
+            </option>
+
+            <option value="ASSIGNEE_CHANGED">
+                Assignee Changed
+            </option>
+
+            <option value="STATUS_CHANGED">
+                Status Changed
+            </option>
+
+            <option value="FACILITY_CHANGED">
+                Facility Changed
+            </option>
+
+            <option value="COMPUTER_NAME_CHANGED">
+                Computer Name Changed
+            </option>
+
+            <option value="EOL_CHANGED">
+                EOL Changed
+            </option>
+
+            <option value="ASSET_ARCHIVED">
+                Asset Archived
+            </option>
+
+        </select>
+
+
+        <select
+            id="auditTypeFilter"
+            class="form-select"
+        >
+
+            <option value="">
+                All Asset Types
+            </option>
+
+            <option value="LAPTOP">
+                Laptop
+            </option>
+
+            <option value="DESKTOP">
+                Desktop
+            </option>
+
+        </select>
+
+
+        <button
+            type="button"
+            id="clearAuditFilters"
+            class="btn btn-light"
+        >
+            <i class="fa-solid fa-rotate-left me-1"></i>
+            Clear
+        </button>
+
+    </div>
+
+
+    <!-- ========================================
+         TABLE
+    ======================================== -->
+
+    <div class="table-responsive">
+
+        <table
+            class="table audit-table mb-0"
+            id="auditTable"
+        >
+
+            <thead>
+
+                <tr>
+
+                    <th>
+                        Date / Time
+                    </th>
+
+                    <th>
+                        Activity
+                    </th>
+
+                    <th>
+                        Asset
+                    </th>
+
+                    <th>
+                        Change
+                    </th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                {% for activity in activities %}
+
+                <tr
+                    data-action="{{ activity.action or '' }}"
+                    data-type="{{ activity.asset_type or '' }}"
+                >
+
+
+                    <!-- DATE -->
+
+                    <td class="audit-date">
+
+                        <i class="fa-regular fa-clock me-2"></i>
+
+                        {{ activity.created_at }}
+
+                    </td>
+
+
+                    <!-- ACTION -->
+
+                    <td>
+
+                        <div class="audit-action">
+
+                            <div
+                                class="
+                                    audit-action-icon
+
+                                    {% if activity.action == 'ASSET_CREATED' %}
+                                        audit-created
+                                    {% elif activity.action == 'ASSET_ARCHIVED' %}
+                                        audit-archived
+                                    {% elif activity.action == 'ASSIGNEE_CHANGED' %}
+                                        audit-user
+                                    {% elif activity.action == 'FACILITY_CHANGED' %}
+                                        audit-facility
+                                    {% elif activity.action == 'STATUS_CHANGED' %}
+                                        audit-status
+                                    {% else %}
+                                        audit-default
+                                    {% endif %}
+                                "
+                            >
+
+                                {% if activity.action == "ASSET_CREATED" %}
+
+                                    <i class="fa-solid fa-plus"></i>
+
+                                {% elif activity.action == "ASSET_ARCHIVED" %}
+
+                                    <i class="fa-solid fa-box-archive"></i>
+
+                                {% elif activity.action == "ASSIGNEE_CHANGED" %}
+
+                                    <i class="fa-solid fa-user"></i>
+
+                                {% elif activity.action == "FACILITY_CHANGED" %}
+
+                                    <i class="fa-solid fa-location-dot"></i>
+
+                                {% elif activity.action == "STATUS_CHANGED" %}
+
+                                    <i class="fa-solid fa-circle-check"></i>
+
+                                {% elif activity.action == "EOL_CHANGED" %}
+
+                                    <i class="fa-regular fa-calendar"></i>
+
+                                {% else %}
+
+                                    <i class="fa-solid fa-pen"></i>
+
+                                {% endif %}
+
+                            </div>
+
+
+                            <div>
+
+                                <strong>
+                                    {{ activity.description }}
+                                </strong>
+
+                                <small>
+                                    {{ activity.action.replace("_", " ")|title }}
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                    </td>
+
+
+                    <!-- ASSET -->
+
+                    <td>
+
+                        <div class="audit-asset">
+
+                            <div>
+
+                                {% if activity.asset_type == "LAPTOP" %}
+
+                                    <i class="fa-solid fa-laptop"></i>
+
+                                {% elif activity.asset_type == "DESKTOP" %}
+
+                                    <i class="fa-solid fa-desktop"></i>
+
+                                {% else %}
+
+                                    <i class="fa-solid fa-box"></i>
+
+                                {% endif %}
+
+                            </div>
+
+
+                            <div>
+
+                                <strong class="audit-serial">
+                                    {{ activity.serial_number or "Unknown Asset" }}
+                                </strong>
+
+                                <small>
+                                    {{ activity.model or activity.asset_type or "-" }}
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                    </td>
+
+
+                    <!-- CHANGE -->
+
+                    <td>
+
+                        {% if activity.old_value or activity.new_value %}
+
+                        <div class="audit-change">
+
+                            <span class="audit-old-value">
+                                {{ activity.old_value or "None" }}
+                            </span>
+
+                            <i class="fa-solid fa-arrow-right"></i>
+
+                            <span class="audit-new-value">
+                                {{ activity.new_value or "None" }}
+                            </span>
+
+                        </div>
+
+                        {% else %}
+
+                        <span class="text-muted">
+                            -
+                        </span>
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+
+                {% else %}
+
+
+                <tr>
+
+                    <td colspan="4">
+
+                        <div class="audit-empty">
+
+                            <i class="fa-solid fa-clock-rotate-left"></i>
+
+                            <strong>
+                                No activity recorded
+                            </strong>
+
+                            <span>
+                                Inventory changes will appear here automatically.
+                            </span>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}
