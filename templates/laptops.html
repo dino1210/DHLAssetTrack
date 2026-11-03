@@ -14,15 +14,10 @@
         </p>
     </div>
 
-<button
-    type="button"
-    class="btn btn-warning"
-    data-bs-toggle="modal"
-    data-bs-target="#addLaptopModal"
->
-    <i class="fa-solid fa-plus me-1"></i>
-    Add Laptop
-</button>
+    <button type="button" class="btn btn-warning" data-bs-toggle="modal" data-bs-target="#addLaptopModal">
+        <i class="fa-solid fa-plus me-1"></i>
+        Add Laptop
+    </button>
 
 </div>
 
@@ -46,11 +41,7 @@
 
             <i class="fa-solid fa-magnifying-glass"></i>
 
-            <input
-                type="text"
-                id="assetSearch"
-                placeholder="Search laptops..."
-            >
+            <input type="text" id="assetSearch" placeholder="Search laptops...">
 
         </div>
 
@@ -120,12 +111,31 @@
                     </td>
 
                     <td>
-                        <a
-    href="/laptops/{{ asset.id }}/edit"
-    class="view-button"
->
-    Edit
-</a>    
+                        <div class="d-flex gap-2">
+
+                            <a href="/laptops/{{ asset.id }}" class="view-button">
+                                <i class="fa-regular fa-eye me-1"></i>
+                                View
+                            </a>
+
+                            <button type="button" class="view-button edit-laptop-btn" data-bs-toggle="modal"
+                                data-bs-target="#editLaptopModal" data-id="{{ asset.id }}"
+                                data-status="{{ asset.status or '' }}" data-name="{{ asset.name or '' }}"
+                                data-email="{{ asset.email_address or '' }}" data-facility="{{ asset.facility or '' }}"
+                                data-function="{{ asset.function or '' }}" data-model="{{ asset.model or '' }}"
+                                data-serial="{{ asset.serial_number or '' }}"
+                                data-computer="{{ asset.computer_name or '' }}" data-part-of="{{ asset.part_of or '' }}"
+                                data-po="{{ asset.po_number or '' }}"
+                                data-acquisition="{{ asset.acquisition_date or '' }}"
+                                data-eol="{{ asset.eol_date or '' }}"
+                                data-previous-assignee="{{ asset.previous_assignee or '' }}"
+                                data-comments="{{ asset.comments or '' }}" data-remarks="{{ asset.remarks or '' }}"
+                                data-ad="{{ asset.ad or '' }}">
+                                <i class="fa-solid fa-pen me-1"></i>
+                                Edit
+                            </button>
+
+                        </div>
                     </td>
 
                 </tr>
@@ -164,5 +174,6 @@
 </div>
 
 {% include "add_laptop.html" %}
+{% include "edit_laptop.html" %}
 
 {% endblock %}

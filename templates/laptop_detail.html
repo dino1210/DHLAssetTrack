@@ -1,0 +1,494 @@
+{% extends "base.html" %}
+
+{% block title %}
+Laptop Details | DHL AssetTrack
+{% endblock %}
+
+
+{% block header %}
+
+<div class="d-flex justify-content-between align-items-center w-100">
+
+    <div>
+
+        <h2 class="page-title">
+            Laptop Details
+        </h2>
+
+        {% if asset %}
+
+        <p class="page-subtitle">
+            {{ asset.model or "Laptop" }}
+            •
+            {{ asset.serial_number or "-" }}
+        </p>
+
+        {% endif %}
+
+    </div>
+
+
+    <a
+        href="/laptops"
+        class="btn btn-light"
+    >
+        <i class="fa-solid fa-arrow-left me-1"></i>
+        Back to Laptops
+    </a>
+
+</div>
+
+{% endblock %}
+
+
+
+{% block content %}
+
+
+{% if asset %}
+
+
+<!-- ASSET HEADER -->
+
+<div class="content-card mb-4">
+
+    <div class="d-flex justify-content-between align-items-start">
+
+        <div>
+
+            <div class="d-flex align-items-center gap-3">
+
+                <div class="summary-icon laptop">
+                    <i class="fa-solid fa-laptop"></i>
+                </div>
+
+                <div>
+
+                    <h2 class="mb-1">
+                        {{ asset.model or "Laptop" }}
+                    </h2>
+
+                    <div class="text-muted">
+                        {{ asset.serial_number or "-" }}
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <span class="status-badge">
+            {{ asset.status or "-" }}
+        </span>
+
+    </div>
+
+</div>
+
+
+
+<!-- TABS -->
+
+<ul
+    class="nav nav-tabs mb-4"
+    id="assetTabs"
+>
+
+    <li class="nav-item">
+
+        <button
+            class="nav-link active"
+            data-bs-toggle="tab"
+            data-bs-target="#overview"
+            type="button"
+        >
+            Overview
+        </button>
+
+    </li>
+
+
+    <li class="nav-item">
+
+        <button
+            class="nav-link"
+            data-bs-toggle="tab"
+            data-bs-target="#accessories"
+            type="button"
+        >
+            Accessories
+        </button>
+
+    </li>
+
+
+    <li class="nav-item">
+
+        <button
+            class="nav-link"
+            data-bs-toggle="tab"
+            data-bs-target="#history"
+            type="button"
+        >
+            History
+        </button>
+
+    </li>
+
+
+    <li class="nav-item">
+
+        <button
+            class="nav-link"
+            data-bs-toggle="tab"
+            data-bs-target="#documents"
+            type="button"
+        >
+            Documents
+        </button>
+
+    </li>
+
+</ul>
+
+
+
+<div class="tab-content">
+
+
+    <!-- OVERVIEW -->
+
+    <div
+        class="tab-pane fade show active"
+        id="overview"
+    >
+
+        <div class="row g-4">
+
+
+            <!-- ASSIGNMENT -->
+
+            <div class="col-lg-6">
+
+                <div class="content-card h-100">
+
+                    <h3 class="mb-4">
+                        Assignment Information
+                    </h3>
+
+
+                    <div class="detail-row">
+                        <span>Name</span>
+                        <strong>
+                            {{ asset.name or "-" }}
+                        </strong>
+                    </div>
+
+
+                    <div class="detail-row">
+                        <span>Email</span>
+
+                        <strong>
+                            {{ asset.email_address or "-" }}
+                        </strong>
+                    </div>
+
+
+                    <div class="detail-row">
+                        <span>Facility</span>
+
+                        <strong>
+                            {{ asset.facility or "-" }}
+                        </strong>
+                    </div>
+
+
+                    <div class="detail-row">
+                        <span>Function</span>
+
+                        <strong>
+                            {{ asset.function or "-" }}
+                        </strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- DEVICE -->
+
+            <div class="col-lg-6">
+
+                <div class="content-card h-100">
+
+                    <h3 class="mb-4">
+                        Device Information
+                    </h3>
+
+
+                    <div class="detail-row">
+                        <span>Model</span>
+
+                        <strong>
+                            {{ asset.model or "-" }}
+                        </strong>
+                    </div>
+
+
+                    <div class="detail-row">
+                        <span>Serial Number</span>
+
+                        <strong class="serial-number">
+                            {{ asset.serial_number or "-" }}
+                        </strong>
+                    </div>
+
+
+                    <div class="detail-row">
+                        <span>Computer Name</span>
+
+                        <strong>
+                            {{ asset.computer_name or "-" }}
+                        </strong>
+                    </div>
+
+
+                    <div class="detail-row">
+                        <span>PO Number</span>
+
+                        <strong>
+                            {{ asset.po_number or "-" }}
+                        </strong>
+                    </div>
+
+
+                    <div class="detail-row">
+                        <span>Acquisition Date</span>
+
+                        <strong>
+                            {{ asset.acquisition_date or "-" }}
+                        </strong>
+                    </div>
+
+
+                    <div class="detail-row">
+                        <span>EOL Date</span>
+
+                        <strong>
+                            {{ asset.eol_date or "-" }}
+                        </strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ADDITIONAL INFO -->
+
+        <div class="content-card mt-4">
+
+            <h3 class="mb-4">
+                Additional Information
+            </h3>
+
+
+            <div class="detail-row">
+                <span>AD</span>
+
+                <strong>
+                    {{ asset.ad or "-" }}
+                </strong>
+            </div>
+
+
+            <div class="detail-row">
+                <span>Previous Assignee</span>
+
+                <strong>
+                    {{ asset.previous_assignee or "-" }}
+                </strong>
+            </div>
+
+
+            <div class="detail-row">
+                <span>Comments</span>
+
+                <strong>
+                    {{ asset.comments or "-" }}
+                </strong>
+            </div>
+
+
+            <div class="detail-row">
+                <span>Remarks</span>
+
+                <strong>
+                    {{ asset.remarks or "-" }}
+                </strong>
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ACCESSORIES -->
+
+    <div
+        class="tab-pane fade"
+        id="accessories"
+    >
+
+        <div class="content-card">
+
+            <h3>
+                Accessories
+            </h3>
+
+            <div class="inventory-empty">
+
+                <i class="fa-solid fa-plug"></i>
+
+                <h4>
+                    Accessory details coming next
+                </h4>
+
+                <p>
+                    Bundled laptop accessories will appear here.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- HISTORY -->
+
+    <div
+        class="tab-pane fade"
+        id="history"
+    >
+
+        <div class="content-card">
+
+            <h3>
+                Asset History
+            </h3>
+
+            <div class="inventory-empty">
+
+                <i class="fa-solid fa-clock-rotate-left"></i>
+
+                <h4>
+                    No history available yet
+                </h4>
+
+                <p>
+                    Assignment and asset changes will eventually appear here.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- DOCUMENTS -->
+
+    <div
+        class="tab-pane fade"
+        id="documents"
+    >
+
+        <div class="content-card">
+
+            <div class="d-flex justify-content-between align-items-center">
+
+                <div>
+
+                    <h3>
+                        Documents
+                    </h3>
+
+                    <p class="toolbar-subtitle">
+                        Accountability forms and supporting documents
+                    </p>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="btn btn-outline-secondary btn-sm"
+                    disabled
+                >
+                    <i class="fa-solid fa-paperclip me-1"></i>
+                    Attach Document
+                </button>
+
+            </div>
+
+
+            <div class="inventory-empty">
+
+                <i class="fa-regular fa-file-lines"></i>
+
+                <h4>
+                    No documents attached
+                </h4>
+
+                <p>
+                    Accountability forms will appear here.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+</div>
+
+
+{% else %}
+
+<div class="content-card">
+
+    <div class="inventory-empty">
+
+        <i class="fa-solid fa-triangle-exclamation"></i>
+
+        <h4>
+            Laptop not found
+        </h4>
+
+        <a
+            href="/laptops"
+            class="btn btn-warning mt-3"
+        >
+            Back to Laptops
+        </a>
+
+    </div>
+
+</div>
+
+{% endif %}
+
+
+{% endblock %}

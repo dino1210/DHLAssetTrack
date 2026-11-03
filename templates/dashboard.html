@@ -2,134 +2,696 @@
 
 {% block title %}Dashboard | DHL AssetTrack{% endblock %}
 
+
 {% block header %}
+
 <div>
-    <h2 class="page-title">Dashboard</h2>
-    <p class="page-subtitle">IT Asset Inventory Overview</p>
+    <h2 class="page-title">
+        Dashboard
+    </h2>
+
+    <p class="page-subtitle">
+        IT Asset Inventory Overview
+    </p>
 </div>
+
 {% endblock %}
 
 
 {% block content %}
 
-<div class="row g-4">
 
-    <div class="col-md-4">
-        <div class="summary-card">
+<!-- ========================================
+     SUMMARY CARDS
+======================================== -->
+
+<div class="row g-4 dashboard-summary">
+
+
+    <!-- LAPTOPS -->
+
+    <div class="col-xl-4 col-md-6">
+
+        <a href="/laptops" class="summary-card summary-card-link">
+
             <div class="summary-icon laptop">
                 <i class="fa-solid fa-laptop"></i>
             </div>
 
-            <div>
-                <span>Laptops</span>
-                <h2>{{ counts.laptops }}</h2>
-                <a href="/laptops">View inventory →</a>
+
+            <div class="summary-details">
+
+                <span class="summary-label">
+                    Laptops
+                </span>
+
+                <div class="summary-number">
+                    {{ counts.laptops }}
+                </div>
+
+                <span class="summary-action">
+                    View laptop inventory
+                    <i class="fa-solid fa-arrow-right ms-1"></i>
+                </span>
+
             </div>
-        </div>
+
+        </a>
+
     </div>
 
 
-    <div class="col-md-4">
-        <div class="summary-card">
+    <!-- DESKTOPS -->
+
+    <div class="col-xl-4 col-md-6">
+
+        <a href="/desktops" class="summary-card summary-card-link">
+
             <div class="summary-icon desktop">
                 <i class="fa-solid fa-desktop"></i>
             </div>
 
-            <div>
-                <span>Desktops</span>
-                <h2>{{ counts.desktops }}</h2>
-                <a href="/desktops">View inventory →</a>
+
+            <div class="summary-details">
+
+                <span class="summary-label">
+                    Desktops
+                </span>
+
+                <div class="summary-number">
+                    {{ counts.desktops }}
+                </div>
+
+                <span class="summary-action">
+                    View desktop inventory
+                    <i class="fa-solid fa-arrow-right ms-1"></i>
+                </span>
+
             </div>
-        </div>
+
+        </a>
+
     </div>
 
 
-    <div class="col-md-4">
+    <!-- TOTAL -->
+
+    <div class="col-xl-4 col-md-12">
+
         <div class="summary-card">
+
             <div class="summary-icon total">
                 <i class="fa-solid fa-boxes-stacked"></i>
             </div>
 
-            <div>
-                <span>Total Assets</span>
-                <h2>{{ counts.total }}</h2>
-                <small>Managed assets</small>
+
+            <div class="summary-details">
+
+                <span class="summary-label">
+                    Total Assets
+                </span>
+
+                <div class="summary-number">
+                    {{ counts.total }}
+                </div>
+
+                <span class="summary-description">
+                    Active managed inventory
+                </span>
+
             </div>
+
         </div>
+
     </div>
 
 </div>
 
+
+
+<!-- ========================================
+     DISTRIBUTION
+======================================== -->
 
 <div class="row g-4 mt-1">
 
-    <div class="col-lg-6">
-        <div class="content-card">
 
-            <h3>Inventory by Facility</h3>
+    <!-- FACILITY -->
 
-            <div class="empty-state">
-                <i class="fa-solid fa-building"></i>
+    <div class="col-xl-6">
 
-                <strong>No inventory data yet</strong>
+        <div class="content-card dashboard-card">
 
-                <p>
-                    Import your existing inventory to see
-                    distribution by facility.
-                </p>
+            <div class="dashboard-card-header">
+
+                <div>
+
+                    <h3>
+                        Inventory by Facility
+                    </h3>
+
+                    <p>
+                        Asset distribution across locations
+                    </p>
+
+                </div>
+
+
+                <div class="dashboard-card-icon facility-icon">
+                    <i class="fa-solid fa-building"></i>
+                </div>
+
+            </div>
+
+
+            <div class="dashboard-list">
+
+                {% for facility in facilities %}
+
+                <div class="dashboard-stat-row">
+
+                    <div class="dashboard-stat-header">
+
+                        <span class="dashboard-stat-name">
+                            {{ facility.facility }}
+                        </span>
+
+
+                        <div class="dashboard-stat-value">
+
+                            <strong>
+                                {{ facility.total }}
+                            </strong>
+
+                            <small>
+                                asset{% if facility.total != 1 %}s{% endif %}
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="dashboard-progress">
+
+                        <div class="dashboard-progress-bar facility-progress"
+                            style="width: {{ (facility.total / counts.total * 100) if counts.total else 0 }}%"></div>
+
+                    </div>
+
+                </div>
+
+
+                {% else %}
+
+
+                <div class="dashboard-empty">
+
+                    <i class="fa-solid fa-building"></i>
+
+                    <strong>
+                        No facility data
+                    </strong>
+
+                    <span>
+                        Facility distribution will appear once assets are added.
+                    </span>
+
+                </div>
+
+                {% endfor %}
+
             </div>
 
         </div>
+
     </div>
 
 
-    <div class="col-lg-6">
-        <div class="content-card">
 
-            <h3>Inventory by Status</h3>
+    <!-- STATUS -->
 
-            <div class="empty-state">
-                <i class="fa-solid fa-chart-simple"></i>
+    <div class="col-xl-6">
 
-                <strong>No status data yet</strong>
+        <div class="content-card dashboard-card">
 
-                <p>
-                    Status information will appear after
-                    importing inventory.
-                </p>
+            <div class="dashboard-card-header">
+
+                <div>
+
+                    <h3>
+                        Inventory by Status
+                    </h3>
+
+                    <p>
+                        Current asset availability and state
+                    </p>
+
+                </div>
+
+
+                <div class="dashboard-card-icon status-icon">
+                    <i class="fa-solid fa-chart-simple"></i>
+                </div>
+
+            </div>
+
+
+            <div class="dashboard-list">
+
+                {% for status in statuses %}
+
+                <div class="dashboard-stat-row">
+
+                    <div class="dashboard-stat-header">
+
+                        <span class="dashboard-stat-name">
+
+                            {% if status.status == "ACTIVE" %}
+
+                            <span class="status-dot status-active"></span>
+                            Active
+
+                            {% elif status.status == "BUFFER UNIT" %}
+
+                            <span class="status-dot status-buffer"></span>
+                            Buffer Unit
+
+                            {% elif status.status == "FOR DEPLOYMENT" %}
+
+                            <span class="status-dot status-deployment"></span>
+                            For Deployment
+
+                            {% elif status.status == "INACTIVE" %}
+
+                            <span class="status-dot status-inactive"></span>
+                            Inactive
+
+                            {% else %}
+
+                            <span class="status-dot"></span>
+                            {{ status.status }}
+
+                            {% endif %}
+
+                        </span>
+
+
+                        <div class="dashboard-stat-value">
+
+                            <strong>
+                                {{ status.total }}
+                            </strong>
+
+                            <small>
+                                asset{% if status.total != 1 %}s{% endif %}
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="dashboard-progress">
+
+                        <div class="
+                                dashboard-progress-bar
+
+                                {% if status.status == 'ACTIVE' %}
+                                    progress-active
+                                {% elif status.status == 'BUFFER UNIT' %}
+                                    progress-buffer
+                                {% elif status.status == 'FOR DEPLOYMENT' %}
+                                    progress-deployment
+                                {% elif status.status == 'INACTIVE' %}
+                                    progress-inactive
+                                {% else %}
+                                    progress-default
+                                {% endif %}
+                            " style="width: {{ (status.total / counts.total * 100) if counts.total else 0 }}%"></div>
+
+                    </div>
+
+                </div>
+
+
+                {% else %}
+
+
+                <div class="dashboard-empty">
+
+                    <i class="fa-solid fa-chart-simple"></i>
+
+                    <strong>
+                        No status data
+                    </strong>
+
+                    <span>
+                        Asset status information will appear here.
+                    </span>
+
+                </div>
+
+                {% endfor %}
+
             </div>
 
         </div>
+
     </div>
 
 </div>
 
 
-<div class="content-card mt-4">
+<!-- ========================================
+     OPERATIONS OVERVIEW
+======================================== -->
 
-    <h3>Assets Reaching EOL</h3>
+<div class="row g-4 mt-1">
 
-    <table class="table mt-3">
+    <!-- UPCOMING EOL -->
 
-        <thead>
-            <tr>
-                <th>Type</th>
-                <th>Serial Number</th>
-                <th>Model</th>
-                <th>Facility</th>
-                <th>EOL Date</th>
-            </tr>
-        </thead>
+    <div class="col-xl-8">
 
-        <tbody>
-            <tr>
-                <td colspan="5" class="text-center text-muted py-4">
-                    No records available
-                </td>
-            </tr>
-        </tbody>
+        <div class="content-card dashboard-card h-100">
 
-    </table>
+            <div class="dashboard-card-header">
+
+                <div>
+
+                    <h3>
+                        Upcoming EOL
+                    </h3>
+
+                    <p>
+                        Assets approaching their end-of-life date
+                    </p>
+
+                </div>
+
+                <div class="dashboard-card-icon eol-icon">
+
+                    <i class="fa-solid fa-clock"></i>
+
+                </div>
+
+            </div>
+
+
+            <div class="table-responsive">
+
+                <table class="table dashboard-table mb-0">
+
+                    <thead>
+
+                        <tr>
+                            <th>Asset</th>
+                            <th>Serial Number</th>
+                            <th>Facility</th>
+                            <th>EOL Date</th>
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        {% for asset in upcoming_eol %}
+
+                        <tr>
+
+                            <!-- ASSET -->
+
+                            <td>
+
+                                <div class="eol-asset">
+
+                                    <div
+                                        class="
+                                            asset-type-icon
+
+                                            {% if asset.asset_type == 'LAPTOP' %}
+                                                laptop-type
+                                            {% else %}
+                                                desktop-type
+                                            {% endif %}
+                                        "
+                                    >
+
+                                        {% if asset.asset_type == "LAPTOP" %}
+
+                                            <i class="fa-solid fa-laptop"></i>
+
+                                        {% else %}
+
+                                            <i class="fa-solid fa-desktop"></i>
+
+                                        {% endif %}
+
+                                    </div>
+
+
+                                    <div>
+
+                                        <strong>
+                                            {{ asset.model or "Unknown Model" }}
+                                        </strong>
+
+                                        <small>
+                                            {{ asset.asset_type|title }}
+                                        </small>
+
+                                    </div>
+
+                                </div>
+
+                            </td>
+
+
+                            <!-- SERIAL -->
+
+                            <td>
+
+                                <span class="dashboard-serial">
+                                    {{ asset.serial_number or "-" }}
+                                </span>
+
+                            </td>
+
+
+                            <!-- FACILITY -->
+
+                            <td>
+
+                                {% if asset.facility %}
+
+                                    <span class="facility-badge">
+                                        {{ asset.facility }}
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="text-muted">
+                                        -
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+
+                            <!-- EOL -->
+
+                            <td>
+
+                                <div class="eol-date">
+
+                                    <i class="fa-regular fa-calendar me-1"></i>
+
+                                    {{ asset.eol_date or "-" }}
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+
+                        {% else %}
+
+
+                        <tr>
+
+                            <td colspan="4">
+
+                                <div class="dashboard-empty dashboard-empty-compact">
+
+                                    <i class="fa-regular fa-calendar-check"></i>
+
+                                    <strong>
+                                        No upcoming EOL assets
+                                    </strong>
+
+                                    <span>
+                                        Nothing requires lifecycle attention.
+                                    </span>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- RECENT ACTIVITY -->
+
+    <div class="col-xl-4">
+
+        <div class="content-card dashboard-card h-100">
+
+            <div class="dashboard-card-header">
+
+                <div>
+
+                    <h3>
+                        Recent Activity
+                    </h3>
+
+                    <p>
+                        Latest inventory changes
+                    </p>
+
+                </div>
+
+
+                <div class="dashboard-card-icon activity-icon">
+
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+
+                </div>
+
+            </div>
+
+
+            <div class="activity-list">
+
+                {% for activity in recent_activity %}
+
+                <div class="activity-item">
+
+
+                    <div class="activity-marker">
+
+                        {% if activity.action == "ASSET_CREATED" %}
+
+                            <i class="fa-solid fa-plus"></i>
+
+                        {% elif activity.action == "ASSET_ARCHIVED" %}
+
+                            <i class="fa-solid fa-box-archive"></i>
+
+                        {% elif activity.action == "ASSIGNEE_CHANGED" %}
+
+                            <i class="fa-solid fa-user"></i>
+
+                        {% elif activity.action == "FACILITY_CHANGED" %}
+
+                            <i class="fa-solid fa-location-dot"></i>
+
+                        {% else %}
+
+                            <i class="fa-solid fa-pen"></i>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <div class="activity-content">
+
+                        <strong>
+                            {{ activity.description }}
+                        </strong>
+
+
+                        {% if activity.serial_number %}
+
+                        <span class="activity-asset">
+
+                            {{ activity.serial_number }}
+
+                            {% if activity.model %}
+
+                                · {{ activity.model }}
+
+                            {% endif %}
+
+                        </span>
+
+                        {% endif %}
+
+
+                        {% if activity.old_value or activity.new_value %}
+
+                        <span class="activity-change">
+
+                            {{ activity.old_value or "-" }}
+
+                            <i class="fa-solid fa-arrow-right"></i>
+
+                            {{ activity.new_value or "-" }}
+
+                        </span>
+
+                        {% endif %}
+
+
+                        <small>
+                            {{ activity.created_at }}
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                {% else %}
+
+
+                <div class="dashboard-empty dashboard-empty-compact">
+
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+
+                    <strong>
+                        No recent activity
+                    </strong>
+
+                    <span>
+                        Inventory changes will appear here.
+                    </span>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    </div>
 
 </div>
 

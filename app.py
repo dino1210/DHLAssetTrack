@@ -9,7 +9,13 @@ from database import (
     get_assets_by_type,
     create_asset,
     get_asset_by_id,
-    update_asset
+    update_asset,
+    archive_asset,
+    get_assets_by_facility,
+    get_assets_by_status,
+    get_upcoming_eol,
+    log_activity,
+    get_recent_activity
 )
 
 
@@ -24,23 +30,42 @@ app.mount(
 )
 
 
-# Initialize database
+# ========================================
+# INITIALIZE DATABASE
+# ========================================
+
 init_db()
 
+
+# ========================================
+# DASHBOARD
+# ========================================
 
 @app.get("/")
 def dashboard(request: Request):
 
     counts = get_asset_counts()
+    facilities = get_assets_by_facility()
+    statuses = get_assets_by_status()
+    upcoming_eol = get_upcoming_eol()
+    recent_activity = get_recent_activity(5)
 
     return templates.TemplateResponse(
         request=request,
         name="dashboard.html",
         context={
-            "counts": counts
+            "counts": counts,
+            "facilities": facilities,
+            "statuses": statuses,
+            "upcoming_eol": upcoming_eol,
+            "recent_activity": recent_activity
         }
     )
 
+
+# ========================================
+# LAPTOPS
+# ========================================
 
 @app.get("/laptops")
 def laptops(request: Request):
@@ -56,6 +81,10 @@ def laptops(request: Request):
     )
 
 
+# ========================================
+# DESKTOPS
+# ========================================
+
 @app.get("/desktops")
 def desktops(request: Request):
 
@@ -70,6 +99,10 @@ def desktops(request: Request):
     )
 
 
+# ========================================
+# USERS
+# ========================================
+
 @app.get("/users")
 def users(request: Request):
 
@@ -79,6 +112,10 @@ def users(request: Request):
         context={}
     )
 
+
+# ========================================
+# IMPORT
+# ========================================
 
 @app.get("/import")
 def import_inventory(request: Request):
@@ -90,6 +127,10 @@ def import_inventory(request: Request):
     )
 
 
+# ========================================
+# REPORTS
+# ========================================
+
 @app.get("/reports")
 def reports(request: Request):
 
@@ -99,7 +140,15 @@ def reports(request: Request):
         context={}
     )
 
-@app.get("/laptops/add", response_class=HTMLResponse)
+
+# ========================================
+# ADD LAPTOP
+# ========================================
+
+@app.get(
+    "/laptops/add",
+    response_class=HTMLResponse
+)
 async def add_laptop_page(request: Request):
 
     return templates.TemplateResponse(
@@ -107,6 +156,7 @@ async def add_laptop_page(request: Request):
         name="add_laptop.html",
         context={}
     )
+
 
 @app.post("/laptops/add")
 async def add_laptop(
@@ -130,7 +180,11 @@ async def add_laptop(
     type_c_rj45: str = Form("")
 ):
 
-    create_asset({
+    # ----------------------------------------
+    # CREATE LAPTOP
+    # ----------------------------------------
+
+    asset_id = create_asset({
         "asset_type": "LAPTOP",
         "status": status,
         "name": name,
@@ -152,12 +206,32 @@ async def add_laptop(
         "type_c_rj45": type_c_rj45
     })
 
+
+    # ----------------------------------------
+    # AUDIT LOG
+    # ----------------------------------------
+
+    log_activity(
+        asset_id=asset_id,
+        action="ASSET_CREATED",
+        description="Laptop added to inventory"
+    )
+
+
     return RedirectResponse(
         url="/laptops",
         status_code=303
     )
 
-@app.get("/laptops/{asset_id}/edit", response_class=HTMLResponse)
+
+# ========================================
+# EDIT LAPTOP PAGE
+# ========================================
+
+@app.get(
+    "/laptops/{asset_id}/edit",
+    response_class=HTMLResponse
+)
 async def edit_laptop_page(
     request: Request,
     asset_id: int
@@ -166,16 +240,20 @@ async def edit_laptop_page(
     asset = get_asset_by_id(asset_id)
 
     if not asset:
+
         return HTMLResponse(
             content="Asset not found",
             status_code=404
         )
 
+
     if asset["asset_type"] != "LAPTOP":
+
         return HTMLResponse(
             content="This asset is not a laptop.",
             status_code=400
         )
+
 
     return templates.TemplateResponse(
         request=request,
@@ -184,6 +262,11 @@ async def edit_laptop_page(
             "asset": asset
         }
     )
+
+
+# ========================================
+# UPDATE LAPTOP
+# ========================================
 
 @app.post("/laptops/{asset_id}/edit")
 async def edit_laptop(
@@ -213,13 +296,42 @@ async def edit_laptop(
     ad: str = Form("")
 ):
 
+    # ----------------------------------------
+    # GET OLD RECORD
+    # ----------------------------------------
+
     asset = get_asset_by_id(asset_id)
 
     if not asset:
+
         return HTMLResponse(
             content="Asset not found",
             status_code=404
         )
+
+
+    if asset["asset_type"] != "LAPTOP":
+
+        return HTMLResponse(
+            content="This asset is not a laptop.",
+            status_code=400
+        )
+
+
+    # ----------------------------------------
+    # STORE OLD VALUES
+    # ----------------------------------------
+
+    old_status = asset["status"]
+    old_name = asset["name"]
+    old_facility = asset["facility"]
+    old_computer_name = asset["computer_name"]
+    old_eol_date = asset["eol_date"]
+
+
+    # ----------------------------------------
+    # UPDATE LAPTOP
+    # ----------------------------------------
 
     update_asset(
         asset_id,
@@ -250,7 +362,174 @@ async def edit_laptop(
         }
     )
 
+
+    # ========================================
+    # AUDIT IMPORTANT CHANGES
+    # ========================================
+
+
+    # ----------------------------------------
+    # ASSIGNEE CHANGE
+    # ----------------------------------------
+
+    if (old_name or "") != (name or ""):
+
+        log_activity(
+            asset_id=asset_id,
+            action="ASSIGNEE_CHANGED",
+            description="Laptop assignee changed",
+            old_value=old_name,
+            new_value=name
+        )
+
+
+    # ----------------------------------------
+    # STATUS CHANGE
+    # ----------------------------------------
+
+    if (old_status or "") != (status or ""):
+
+        log_activity(
+            asset_id=asset_id,
+            action="STATUS_CHANGED",
+            description="Laptop status changed",
+            old_value=old_status,
+            new_value=status
+        )
+
+
+    # ----------------------------------------
+    # FACILITY CHANGE
+    # ----------------------------------------
+
+    if (old_facility or "") != (facility or ""):
+
+        log_activity(
+            asset_id=asset_id,
+            action="FACILITY_CHANGED",
+            description="Laptop facility changed",
+            old_value=old_facility,
+            new_value=facility
+        )
+
+
+    # ----------------------------------------
+    # COMPUTER NAME CHANGE
+    # ----------------------------------------
+
+    if (
+        (old_computer_name or "")
+        !=
+        (computer_name or "")
+    ):
+
+        log_activity(
+            asset_id=asset_id,
+            action="COMPUTER_NAME_CHANGED",
+            description="Computer name changed",
+            old_value=old_computer_name,
+            new_value=computer_name
+        )
+
+
+    # ----------------------------------------
+    # EOL CHANGE
+    # ----------------------------------------
+
+    if (
+        (old_eol_date or "")
+        !=
+        (eol_date or "")
+    ):
+
+        log_activity(
+            asset_id=asset_id,
+            action="EOL_CHANGED",
+            description="Laptop EOL date changed",
+            old_value=old_eol_date,
+            new_value=eol_date
+        )
+
+
     return RedirectResponse(
         url="/laptops",
         status_code=303
+    )
+
+
+# ========================================
+# ARCHIVE LAPTOP
+# ========================================
+
+@app.post("/laptops/{asset_id}/archive")
+def archive_laptop(asset_id: int):
+
+    asset = get_asset_by_id(asset_id)
+
+    if not asset:
+
+        return HTMLResponse(
+            content="Asset not found",
+            status_code=404
+        )
+
+
+    if asset["asset_type"] != "LAPTOP":
+
+        return HTMLResponse(
+            content="This asset is not a laptop.",
+            status_code=400
+        )
+
+
+    archive_asset(asset_id)
+
+
+    # ----------------------------------------
+    # AUDIT LOG
+    # ----------------------------------------
+
+    log_activity(
+        asset_id=asset_id,
+        action="ASSET_ARCHIVED",
+        description="Laptop archived from active inventory"
+    )
+
+
+    return RedirectResponse(
+        url="/laptops",
+        status_code=303
+    )
+
+
+# ========================================
+# LAPTOP DETAILS
+# ========================================
+
+@app.get("/laptops/{asset_id}")
+def laptop_detail(
+    request: Request,
+    asset_id: int
+):
+
+    asset = get_asset_by_id(asset_id)
+
+    if not asset:
+
+        return templates.TemplateResponse(
+            request=request,
+            name="laptop_detail.html",
+            context={
+                "asset": None
+            },
+            status_code=404
+        )
+
+
+    return templates.TemplateResponse(
+        request=request,
+        name="laptop_detail.html",
+        context={
+            "asset": asset
+        }
     )

@@ -1,490 +1,493 @@
-{% extends "base.html" %}
+<!-- EDIT LAPTOP MODAL -->
 
-{% block title %}Edit Laptop | DHL AssetTrack{% endblock %}
+<div class="modal fade" id="editLaptopModal" tabindex="-1" aria-labelledby="editLaptopModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-scrollable modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <form method="POST" id="editLaptopForm">
+
+                <!-- MODAL HEADER -->
+
+                <div class="modal-header">
+
+                    <div>
+                        <h5 class="modal-title" id="editLaptopModalLabel">
+                            Edit Laptop
+                        </h5>
+
+                        <p class="modal-subtitle mb-0" id="editLaptopSubtitle">
+                            Update laptop inventory record
+                        </p>
+                    </div>
+
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+
+                </div>
 
 
-{% block header %}
+                <!-- MODAL BODY -->
 
-<div class="d-flex justify-content-between align-items-center w-100">
+                <div class="modal-body">
 
-    <div>
-        <h2 class="page-title">Edit Laptop</h2>
-        <p class="page-subtitle">
-            {{ asset.serial_number }}
-        </p>
+
+                    <!-- ASSIGNMENT INFORMATION -->
+
+                    <div class="form-section">
+
+                        <h6 class="form-section-title">
+                            <i class="fa-solid fa-user me-2"></i>
+                            Assignment Information
+                        </h6>
+
+                        <div class="row g-3">
+
+
+                            <!-- STATUS -->
+
+                            <div class="col-md-4">
+
+                                <label class="form-label">
+                                    Status
+                                </label>
+
+                                <select id="editStatus" name="status" class="form-select">
+                                    <option value="">
+                                        Select status
+                                    </option>
+
+                                    <option value="Active">
+                                        Active
+                                    </option>
+
+                                    <option value="Buffer Unit">
+                                        Buffer Unit
+                                    </option>
+
+                                    <option value="For Deployment">
+                                        For Deployment
+                                    </option>
+
+                                    <option value="Inactive">
+                                        Inactive
+                                    </option>
+                                </select>
+
+                            </div>
+
+
+                            <!-- NAME -->
+
+                            <div class="col-md-4">
+
+                                <label class="form-label">
+                                    Name
+                                </label>
+
+                                <input id="editName" name="name" class="form-control" type="text">
+
+                            </div>
+
+
+                            <!-- EMAIL -->
+
+                            <div class="col-md-4">
+
+                                <label class="form-label">
+                                    Email Address
+                                </label>
+
+                                <div class="input-group">
+
+                                    <input id="editEmailUsername" class="form-control" type="text"
+                                        placeholder="firstname.lastname">
+
+                                    <span class="input-group-text">
+                                        @dhl.com
+                                    </span>
+
+                                </div>
+
+                                <input id="editEmailAddress" name="email_address" type="hidden">
+
+                            </div>
+
+
+                            <!-- FACILITY -->
+
+                            <div class="col-md-6">
+
+                                <label class="form-label">
+                                    Facility
+                                </label>
+
+                                <select id="editFacility" name="facility" class="form-select">
+                                    <option value="">
+                                        Select facility
+                                    </option>
+
+                                    <option value="CO">CHO</option>
+                                    <option value="DXM">DXM</option>
+                                    <option value="DXO">DXO</option>
+                                    <option value="DXS">DXS</option>
+                                    <option value="DML">DML</option>
+                                    <option value="CKF">CKF</option>
+                                    <option value="FSB">FSB</option>
+                                    <option value="DXC">DXC</option>
+                                    <option value="CEB">CEB</option>
+                                    <option value="GTW">GTW</option>
+                                </select>
+
+                            </div>
+
+
+                            <!-- FUNCTION -->
+
+                            <div class="col-md-6">
+
+                                <label class="form-label">
+                                    Function
+                                </label>
+
+                                <select id="editFunction" name="function" class="form-select">
+                                    <option value="">
+                                        Select function
+                                    </option>
+
+                                    <option value="IT">IT</option>
+                                    <option value="Commercial">
+                                        Commercial
+                                    </option>
+                                    <option value="Operations">
+                                        Operations
+                                    </option>
+                                    <option value="CS">CS</option>
+                                    <option value="FC">FC</option>
+                                    <option value="HR">HR</option>
+                                </select>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- DEVICE INFORMATION -->
+
+                    <div class="form-section">
+
+                        <h6 class="form-section-title">
+                            <i class="fa-solid fa-laptop me-2"></i>
+                            Device Information
+                        </h6>
+
+                        <div class="row g-3">
+
+
+                            <!-- MODEL -->
+
+                            <div class="col-md-6">
+
+                                <label class="form-label">
+                                    Model
+                                </label>
+
+                                <input id="editModel" name="model" class="form-control" type="text">
+
+                            </div>
+
+
+                            <!-- SERIAL NUMBER -->
+
+                            <div class="col-md-6">
+
+                                <label class="form-label">
+                                    Serial Number
+                                    <span class="text-danger">*</span>
+                                </label>
+
+                                <input id="editSerial" name="serial_number" class="form-control" type="text" required>
+
+                            </div>
+
+
+                            <!-- COMPUTER NAME -->
+
+                            <div class="col-md-6">
+
+                                <label class="form-label">
+                                    Computer Name
+                                </label>
+
+                                <input id="editComputer" name="computer_name" class="form-control" type="text">
+
+                            </div>
+
+
+                            <!-- PO NUMBER -->
+
+                            <div class="col-md-6">
+
+                                <label class="form-label">
+                                    PO Number
+                                </label>
+
+                                <input id="editPO" name="po_number" class="form-control" type="text">
+
+                            </div>
+
+
+                            <!-- ACQUISITION DATE -->
+
+                            <div class="col-md-6">
+
+                                <label class="form-label">
+                                    Acquisition Date
+                                </label>
+
+                                <input id="editAcquisition" name="acquisition_date" class="form-control" type="date">
+
+                            </div>
+
+
+                            <!-- EOL DATE -->
+
+                            <div class="col-md-6">
+
+                                <label class="form-label">
+                                    EOL Date
+                                </label>
+
+                                <input id="editEOL" name="eol_date" class="form-control" type="date">
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ADDITIONAL INFORMATION -->
+
+                    <div class="form-section">
+
+                        <h6 class="form-section-title">
+                            <i class="fa-solid fa-circle-info me-2"></i>
+                            Additional Information
+                        </h6>
+
+                        <div class="row g-3">
+
+
+                            <!-- PREVIOUS ASSIGNEE -->
+
+                            <div class="col-md-6">
+
+                                <label class="form-label">
+                                    Previous Assignee
+                                </label>
+
+                                <input id="editPreviousAssignee" name="previous_assignee" class="form-control"
+                                    type="text">
+
+                            </div>
+
+
+                            <!-- AD -->
+
+                            <div class="col-md-6">
+
+                                <label class="form-label">
+                                    AD
+                                </label>
+
+                                <input id="editAD" name="ad" class="form-control" type="text">
+
+                            </div>
+
+
+                            <!-- COMMENTS -->
+
+                            <div class="col-md-12">
+
+                                <label class="form-label">
+                                    Comments
+                                </label>
+
+                                <textarea id="editComments" name="comments" class="form-control" rows="2"></textarea>
+
+                            </div>
+
+
+                            <!-- REMARKS -->
+
+                            <div class="col-md-12">
+
+                                <label class="form-label">
+                                    Remarks
+                                </label>
+
+                                <textarea id="editRemarks" name="remarks" class="form-control" rows="3"></textarea>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+                <!-- END MODAL BODY -->
+
+
+                <!-- MODAL FOOTER -->
+
+                <div class="modal-footer d-flex justify-content-between">
+
+                    <button type="button" class="btn btn-outline-danger" id="archiveLaptopButton">
+                        <i class="fa-solid fa-box-archive me-1"></i>
+                        Archive Laptop
+                    </button>
+
+
+                    <div class="d-flex gap-2">
+
+                        <button type="button" class="btn btn-light" data-bs-dismiss="modal">
+                            Cancel
+                        </button>
+
+                        <button type="submit" class="btn btn-warning">
+                            <i class="fa-solid fa-floppy-disk me-1"></i>
+                            Save Changes
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+
+            </form>
+
+        </div>
+
     </div>
-
-    <a href="/laptops" class="btn btn-light">
-        <i class="fa-solid fa-arrow-left me-1"></i>
-        Back
-    </a>
 
 </div>
 
-{% endblock %}
+<!-- ARCHIVE CONFIRMATION MODAL -->
 
-
-{% block content %}
-
-<form
-    method="POST"
-    action="/laptops/{{ asset.id }}/edit"
+<div
+    class="modal fade"
+    id="archiveConfirmModal"
+    tabindex="-1"
+    aria-labelledby="archiveConfirmModalLabel"
+    aria-hidden="true"
 >
 
+    <div class="modal-dialog modal-dialog-centered">
 
-    <!-- ASSIGNMENT -->
+        <div class="modal-content">
 
-    <div class="content-card mb-4">
+            <form
+                method="POST"
+                id="archiveLaptopForm"
+            >
 
-        <h3>Assignment Information</h3>
+                <div class="modal-header">
 
-        <div class="row g-3 mt-1">
+                    <div>
 
-            <div class="col-md-4">
+                        <h5
+                            class="modal-title"
+                            id="archiveConfirmModalLabel"
+                        >
+                            Archive Laptop
+                        </h5>
 
-                <label class="form-label">
-                    Status
-                </label>
+                        <p class="modal-subtitle mb-0">
+                            Confirm asset archival
+                        </p>
 
-                <select
-                    name="status"
-                    class="form-select"
-                >
+                    </div>
 
-                    <option value="">
-                        Select status
-                    </option>
+                    <button
+                        type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="Close"
+                    ></button>
 
-                    <option
-                        value="ACTIVE"
-                        {% if asset.status == "ACTIVE" %}selected{% endif %}
+                </div>
+
+
+                <div class="modal-body">
+
+                    <div class="alert alert-warning mb-3">
+
+                        <i class="fa-solid fa-triangle-exclamation me-2"></i>
+
+                        This laptop will be removed from the active inventory,
+                        but its record will remain in AssetTrack.
+
+                    </div>
+
+
+                    <div class="mb-3">
+
+                        <small class="text-muted d-block">
+                            Asset
+                        </small>
+
+                        <strong id="archiveConfirmModel">
+                            Laptop
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <small class="text-muted d-block">
+                            Serial Number
+                        </small>
+
+                        <strong id="archiveConfirmSerial">
+                            -
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="modal-footer">
+
+                    <button
+                        type="button"
+                        class="btn btn-light"
+                        data-bs-dismiss="modal"
                     >
-                        Active
-                    </option>
+                        Cancel
+                    </button>
 
-                    <option
-                        value="BUFFER UNIT"
-                        {% if asset.status == "BUFFER UNIT" %}selected{% endif %}
+
+                    <button
+                        type="submit"
+                        class="btn btn-danger"
                     >
-                        Buffer Unit
-                    </option>
+                        <i class="fa-solid fa-box-archive me-1"></i>
 
-                    <option
-                        value="FOR DEPLOYMENT"
-                        {% if asset.status == "FOR DEPLOYMENT" %}selected{% endif %}
-                    >
-                        For Deployment
-                    </option>
+                        Yes, Archive Laptop
+                    </button>
 
-                    <option
-                        value="INACTIVE"
-                        {% if asset.status == "INACTIVE" %}selected{% endif %}
-                    >
-                        Inactive
-                    </option>
+                </div>
 
-                </select>
-
-            </div>
-
-
-            <div class="col-md-4">
-
-                <label class="form-label">
-                    Name
-                </label>
-
-                <input
-                    name="name"
-                    class="form-control"
-                    value="{{ asset.name or '' }}"
-                >
-
-            </div>
-
-
-            <div class="col-md-4">
-
-                <label class="form-label">
-                    Email Address
-                </label>
-
-                <input
-                    type="email"
-                    name="email_address"
-                    class="form-control"
-                    value="{{ asset.email_address or '' }}"
-                >
-
-            </div>
-
-
-            <div class="col-md-6">
-
-                <label class="form-label">
-                    Facility
-                </label>
-
-                <input
-                    name="facility"
-                    class="form-control"
-                    value="{{ asset.facility or '' }}"
-                >
-
-            </div>
-
-
-            <div class="col-md-6">
-
-                <label class="form-label">
-                    Function
-                </label>
-
-                <input
-                    name="function"
-                    class="form-control"
-                    value="{{ asset.function or '' }}"
-                >
-
-            </div>
+            </form>
 
         </div>
 
     </div>
 
-
-    <!-- DEVICE -->
-
-    <div class="content-card mb-4">
-
-        <h3>Device Information</h3>
-
-        <div class="row g-3 mt-1">
-
-            <div class="col-md-6">
-
-                <label class="form-label">
-                    Model
-                </label>
-
-                <input
-                    name="model"
-                    class="form-control"
-                    value="{{ asset.model or '' }}"
-                >
-
-            </div>
-
-
-            <div class="col-md-6">
-
-                <label class="form-label">
-                    Serial Number *
-                </label>
-
-                <input
-                    name="serial_number"
-                    class="form-control"
-                    value="{{ asset.serial_number or '' }}"
-                    required
-                >
-
-            </div>
-
-
-            <div class="col-md-6">
-
-                <label class="form-label">
-                    Computer Name
-                </label>
-
-                <input
-                    name="computer_name"
-                    class="form-control"
-                    value="{{ asset.computer_name or '' }}"
-                >
-
-            </div>
-
-
-            <div class="col-md-6">
-
-                <label class="form-label">
-                    Part Of
-                </label>
-
-                <input
-                    name="part_of"
-                    class="form-control"
-                    value="{{ asset.part_of or '' }}"
-                >
-
-            </div>
-
-
-            <div class="col-md-4">
-
-                <label class="form-label">
-                    PO Number
-                </label>
-
-                <input
-                    name="po_number"
-                    class="form-control"
-                    value="{{ asset.po_number or '' }}"
-                >
-
-            </div>
-
-
-            <div class="col-md-4">
-
-                <label class="form-label">
-                    Acquisition Date
-                </label>
-
-                <input
-                    type="date"
-                    name="acquisition_date"
-                    class="form-control"
-                    value="{{ asset.acquisition_date or '' }}"
-                >
-
-            </div>
-
-
-            <div class="col-md-4">
-
-                <label class="form-label">
-                    EOL Date
-                </label>
-
-                <input
-                    type="date"
-                    name="eol_date"
-                    class="form-control"
-                    value="{{ asset.eol_date or '' }}"
-                >
-
-            </div>
-
-        </div>
-
-    </div>
-
-
-    <!-- ACCESSORIES -->
-
-    <div class="content-card mb-4">
-
-        <h3>Accessories</h3>
-
-        <div class="row g-3 mt-1">
-
-            <div class="col-md-4">
-
-                <label class="form-label">
-                    Laptop Charger
-                </label>
-
-                <input
-                    name="laptop_charger"
-                    class="form-control"
-                    value="{{ asset.laptop_charger or '' }}"
-                >
-
-            </div>
-
-
-            <div class="col-md-4">
-
-                <label class="form-label">
-                    Monitor
-                </label>
-
-                <input
-                    name="monitor"
-                    class="form-control"
-                    value="{{ asset.monitor or '' }}"
-                >
-
-            </div>
-
-
-            <div class="col-md-4">
-
-                <label class="form-label">
-                    Keyboard
-                </label>
-
-                <input
-                    name="keyboard"
-                    class="form-control"
-                    value="{{ asset.keyboard or '' }}"
-                >
-
-            </div>
-
-
-            <div class="col-md-4">
-
-                <label class="form-label">
-                    Mouse
-                </label>
-
-                <input
-                    name="mouse"
-                    class="form-control"
-                    value="{{ asset.mouse or '' }}"
-                >
-
-            </div>
-
-
-            <div class="col-md-4">
-
-                <label class="form-label">
-                    Docking Station
-                </label>
-
-                <input
-                    name="docking_station"
-                    class="form-control"
-                    value="{{ asset.docking_station or '' }}"
-                >
-
-            </div>
-
-
-            <div class="col-md-4">
-
-                <label class="form-label">
-                    Docking Station Charger
-                </label>
-
-                <input
-                    name="docking_station_charger"
-                    class="form-control"
-                    value="{{ asset.docking_station_charger or '' }}"
-                >
-
-            </div>
-
-
-            <div class="col-md-4">
-
-                <label class="form-label">
-                    Type-C to RJ45
-                </label>
-
-                <input
-                    name="type_c_rj45"
-                    class="form-control"
-                    value="{{ asset.type_c_rj45 or '' }}"
-                >
-
-            </div>
-
-        </div>
-
-    </div>
-
-
-    <!-- OTHER -->
-
-    <div class="content-card mb-4">
-
-        <h3>Additional Information</h3>
-
-        <div class="row g-3 mt-1">
-
-            <div class="col-md-6">
-
-                <label class="form-label">
-                    Previous Assignee
-                </label>
-
-                <input
-                    name="previous_assignee"
-                    class="form-control"
-                    value="{{ asset.previous_assignee or '' }}"
-                >
-
-            </div>
-
-
-            <div class="col-md-6">
-
-                <label class="form-label">
-                    AD
-                </label>
-
-                <input
-                    name="ad"
-                    class="form-control"
-                    value="{{ asset.ad or '' }}"
-                >
-
-            </div>
-
-
-            <div class="col-md-12">
-
-                <label class="form-label">
-                    Comments
-                </label>
-
-                <textarea
-                    name="comments"
-                    class="form-control"
-                    rows="3"
-                >{{ asset.comments or '' }}</textarea>
-
-            </div>
-
-
-            <div class="col-md-12">
-
-                <label class="form-label">
-                    Remarks
-                </label>
-
-                <textarea
-                    name="remarks"
-                    class="form-control"
-                    rows="3"
-                >{{ asset.remarks or '' }}</textarea>
-
-            </div>
-
-        </div>
-
-    </div>
-
-
-    <!-- BUTTONS -->
-
-    <div class="d-flex justify-content-end gap-2 mb-5">
-
-        <a
-            href="/laptops"
-            class="btn btn-light"
-        >
-            Cancel
-        </a>
-
-
-        <button
-            type="submit"
-            class="btn btn-warning"
-        >
-            <i class="fa-solid fa-floppy-disk me-1"></i>
-            Save Changes
-        </button>
-
-    </div>
-
-
-</form>
-
-{% endblock %}
+</div>

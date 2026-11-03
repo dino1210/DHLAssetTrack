@@ -207,3 +207,264 @@ if (addAccessoryButton && accessoryList) {
     );
 
 }
+
+// ========================================
+// EDIT LAPTOP MODAL
+// ========================================
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const editLaptopModal =
+        document.getElementById("editLaptopModal");
+
+    const editLaptopForm =
+        document.getElementById("editLaptopForm");
+
+    if (!editLaptopModal || !editLaptopForm) {
+        return;
+    }
+
+
+    editLaptopModal.addEventListener(
+        "show.bs.modal",
+        function (event) {
+
+            const button = event.relatedTarget;
+
+            if (!button) {
+                return;
+            }
+
+
+            console.log("Editing asset:", button.dataset);
+
+
+            // -----------------------------
+            // FORM ACTION
+            // -----------------------------
+
+            const assetId = button.dataset.id || "";
+            editLaptopForm.dataset.assetId = assetId;
+            editLaptopForm.dataset.assetModel =
+                button.dataset.model || "";
+
+            editLaptopForm.dataset.assetSerial =
+                button.dataset.serial || "";
+
+            editLaptopForm.action =
+                `/laptops/${assetId}/edit`;
+
+
+            // -----------------------------
+            // ASSIGNMENT
+            // -----------------------------
+
+            document.getElementById("editStatus").value =
+                button.dataset.status || "";
+
+            document.getElementById("editName").value =
+                button.dataset.name || "";
+
+            document.getElementById("editFacility").value =
+                button.dataset.facility || "";
+
+            document.getElementById("editFunction").value =
+                button.dataset.function || "";
+
+
+            // -----------------------------
+            // EMAIL
+            // -----------------------------
+
+            const email = button.dataset.email || "";
+
+            document.getElementById(
+                "editEmailAddress"
+            ).value = email;
+
+            document.getElementById(
+                "editEmailUsername"
+            ).value =
+                email.replace(/@dhl\.com$/i, "");
+
+
+            // -----------------------------
+            // DEVICE
+            // -----------------------------
+
+            document.getElementById("editModel").value =
+                button.dataset.model || "";
+
+            document.getElementById("editSerial").value =
+                button.dataset.serial || "";
+
+            document.getElementById("editComputer").value =
+                button.dataset.computer || "";
+
+            document.getElementById("editPO").value =
+                button.dataset.po || "";
+
+            document.getElementById("editAcquisition").value =
+                button.dataset.acquisition || "";
+
+            document.getElementById("editEOL").value =
+                button.dataset.eol || "";
+
+
+            // -----------------------------
+            // ADDITIONAL INFO
+            // -----------------------------
+
+            document.getElementById(
+                "editPreviousAssignee"
+            ).value =
+                button.dataset.previousAssignee || "";
+
+            document.getElementById("editComments").value =
+                button.dataset.comments || "";
+
+            document.getElementById("editRemarks").value =
+                button.dataset.remarks || "";
+
+            document.getElementById("editAD").value =
+                button.dataset.ad || "";
+
+
+            // -----------------------------
+            // SUBTITLE
+            // -----------------------------
+
+            const subtitle =
+                document.getElementById(
+                    "editLaptopSubtitle"
+                );
+
+            if (subtitle) {
+                subtitle.textContent =
+                    `${button.dataset.model || "Laptop"} • ${button.dataset.serial || ""}`;
+            }
+
+        }
+    );
+
+
+    // ========================================
+    // BUILD DHL EMAIL BEFORE SAVE
+    // ========================================
+
+    editLaptopForm.addEventListener(
+        "submit",
+        function () {
+
+            const username =
+                document
+                    .getElementById("editEmailUsername")
+                    .value
+                    .trim();
+
+            document.getElementById(
+                "editEmailAddress"
+            ).value =
+                username
+                    ? `${username}@dhl.com`
+                    : "";
+
+        }
+    );
+
+});
+
+// ========================================
+// ARCHIVE LAPTOP
+// ========================================
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const archiveButton =
+        document.getElementById("archiveLaptopButton");
+
+    const editForm =
+        document.getElementById("editLaptopForm");
+
+    const archiveForm =
+        document.getElementById("archiveLaptopForm");
+
+    const archiveModalElement =
+        document.getElementById("archiveConfirmModal");
+
+    if (
+        !archiveButton ||
+        !editForm ||
+        !archiveForm ||
+        !archiveModalElement
+    ) {
+        return;
+    }
+
+
+    archiveButton.addEventListener(
+        "click",
+        function () {
+
+            const assetId =
+                editForm.dataset.assetId;
+
+            const model =
+                editForm.dataset.assetModel || "Laptop";
+
+            const serial =
+                editForm.dataset.assetSerial || "-";
+
+
+            if (!assetId) {
+                return;
+            }
+
+
+            // Configure archive POST URL
+
+            archiveForm.action =
+                `/laptops/${assetId}/archive`;
+
+
+            // Confirmation details
+
+            document.getElementById(
+                "archiveConfirmModel"
+            ).textContent = model;
+
+            document.getElementById(
+                "archiveConfirmSerial"
+            ).textContent = serial;
+
+
+            // Close Edit modal first
+
+            const editModalElement =
+                document.getElementById(
+                    "editLaptopModal"
+                );
+
+            const editModal =
+                bootstrap.Modal.getInstance(
+                    editModalElement
+                );
+
+            if (editModal) {
+                editModal.hide();
+            }
+
+
+            // Then open confirmation modal
+
+            const archiveModal =
+                new bootstrap.Modal(
+                    archiveModalElement
+                );
+
+            archiveModal.show();
+
+        }
+    );
+
+});

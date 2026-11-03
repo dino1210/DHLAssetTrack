@@ -7,99 +7,99 @@
 
     <title>{% block title %}DHL AssetTrack{% endblock %}</title>
 
-    <link
-        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
-        rel="stylesheet"
-    >
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
 
-    <link
-        rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
-    >
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
-    <link
-        rel="stylesheet"
-        href="{{ url_for('static', path='/css/style.css') }}"
-    >
+    <link rel="stylesheet" href="{{ url_for('static', path='/css/style.css') }}">
 </head>
 
 <body>
 
-<div class="app-container">
+    <div class="app-container">
 
-    <aside class="sidebar">
+        <aside class="sidebar">
 
-        <div class="brand">
-            <div class="brand-mark">DHL</div>
+            <div class="brand">
+                <div class="brand-mark">DHL</div>
 
-            <div>
-                <h1>AssetTrack</h1>
-                <span>IT Asset Inventory</span>
+                <div>
+                    <h1>AssetTrack</h1>
+                    <span>IT Asset Inventory</span>
+                </div>
             </div>
-        </div>
 
-        <nav class="nav-menu">
+            <nav class="nav-menu">
 
-            <a href="/" class="nav-item">
-                <i class="fa-solid fa-chart-pie"></i>
-                Dashboard
-            </a>
+                <a href="/" class="nav-item">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    Dashboard
+                </a>
 
-            <div class="nav-section">INVENTORY</div>
+                <div class="nav-section">INVENTORY</div>
 
-            <a href="/laptops" class="nav-item">
-                <i class="fa-solid fa-laptop"></i>
-                Laptops
-            </a>
+                <a href="/laptops" class="nav-item">
+                    <i class="fa-solid fa-laptop"></i>
+                    Laptops
+                </a>
 
-            <a href="/desktops" class="nav-item">
-                <i class="fa-solid fa-desktop"></i>
-                Desktops
-            </a>
+                <a href="/desktops" class="nav-item">
+                    <i class="fa-solid fa-desktop"></i>
+                    Desktops
+                </a>
 
-            <a href="/users" class="nav-item">
-                <i class="fa-solid fa-users"></i>
-                Users
-            </a>
+                <a href="/users" class="nav-item">
+                    <i class="fa-solid fa-users"></i>
+                    Users
+                </a>
 
-            <div class="nav-section">TOOLS</div>
+                <div class="nav-section">TOOLS</div>
 
-            <a href="/import" class="nav-item">
-                <i class="fa-solid fa-file-import"></i>
-                Import
-            </a>
+                <a href="/import" class="nav-item">
+                    <i class="fa-solid fa-file-import"></i>
+                    Import
+                </a>
 
-            <a href="/reports" class="nav-item">
-                <i class="fa-solid fa-chart-column"></i>
-                Reports
-            </a>
+                <a href="/reports" class="nav-item">
+                    <i class="fa-solid fa-chart-column"></i>
+                    Reports
+                </a>
 
-        </nav>
+                <a href="/audit-log" class="nav-item">
 
-        <div class="sidebar-footer">
-            DHL IT Philippines
-            <br>
-            <small>AssetTrack MVP</small>
-        </div>
+                    <i class="fa-solid fa-clock-rotate-left"></i>
 
-    </aside>
+                    Audit Log
 
-    <main class="main-content">
+                </a>
 
-        <header class="topbar">
-            {% block header %}{% endblock %}
-        </header>
+            </nav>
 
-        <div class="page-content">
-            {% block content %}{% endblock %}
-        </div>
+            <div class="sidebar-footer">
+                DHL IT Philippines
+                <br>
+                <small>AssetTrack MVP</small>
+            </div>
 
-    </main>
+        </aside>
 
-</div>
+        <main class="main-content">
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
-<script src="{{ url_for('static', path='/js/app.js') }}"></script>
+            <header class="topbar">
+                {% block header %}{% endblock %}
+            </header>
+
+            <div class="page-content">
+                {% block content %}{% endblock %}
+            </div>
+
+        </main>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', path='/js/app.js') }}"></script>
 
 </body>
+
 </html>
