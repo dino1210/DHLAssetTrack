@@ -1,3 +1,5 @@
+import os
+
 from pathlib import Path
 from uuid import uuid4
 
@@ -81,10 +83,24 @@ app.mount(
 # FILE UPLOAD CONFIGURATION
 # ========================================
 
+BASE_DIR = Path(__file__).parent
+
+DATA_DIR = Path(
+    os.environ.get(
+        "RAILWAY_VOLUME_MOUNT_PATH",
+        BASE_DIR
+    )
+)
+
 UPLOAD_ROOT = (
-    Path(__file__).parent
+    DATA_DIR
     / "uploads"
     / "assets"
+)
+
+UPLOAD_ROOT.mkdir(
+    parents=True,
+    exist_ok=True
 )
 
 
@@ -1266,3 +1282,9 @@ def remove_document(
         ),
         status_code=303
     )
+    
+@app.get("/health")
+def health():
+    return {
+        "status": "ok"
+    }

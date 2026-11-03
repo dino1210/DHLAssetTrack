@@ -1,8 +1,23 @@
+import os
 import sqlite3
 from pathlib import Path
 
 
-DB_PATH = Path(__file__).parent / "assettrack.db"
+BASE_DIR = Path(__file__).parent
+
+DATA_DIR = Path(
+    os.environ.get(
+        "RAILWAY_VOLUME_MOUNT_PATH",
+        BASE_DIR
+    )
+)
+
+DATA_DIR.mkdir(
+    parents=True,
+    exist_ok=True
+)
+
+DB_PATH = DATA_DIR / "assettrack.db"
 
 
 # ========================================
