@@ -2,27 +2,74 @@
 <html lang="en">
 
 <head>
+
     <meta charset="UTF-8">
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>{% block title %}DHL AssetTrack{% endblock %}</title>
+    <!-- ========================================
+         INITIAL THEME
+         Prevents light-mode flash on load
+    ======================================== -->
+
+    <script>
+        if (
+            localStorage.getItem("assettrack-theme")
+            === "dark"
+        ) {
+            document.documentElement.classList.add(
+                "dark-mode"
+            );
+        }
+    </script>
+
+
+    <title>
+        {% block title %}
+        DHL AssetTrack
+        {% endblock %}
+    </title>
+
+
+    <!-- BOOTSTRAP -->
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
 
+
+    <!-- FONT AWESOME -->
+
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
+
+    <!-- ASSETTRACK -->
+
     <link rel="stylesheet" href="{{ url_for('static', path='/css/style.css') }}">
+
 </head>
+
 
 <body>
 
+
+    <!-- ========================================
+         APPLICATION
+    ======================================== -->
+
     <div class="app-container">
+
+
+        <!-- ========================================
+             SIDEBAR
+        ======================================== -->
 
         <aside class="sidebar">
 
+
+            <!-- BRAND -->
+
             <div class="brand">
 
-                <a href="/dashboard" class="brand-logo-link">
+                <a href="/" class="brand-logo-link">
 
                     <img src="{{ url_for('static', path='/images/logo.webp') }}" alt="DHL" class="brand-logo">
 
@@ -30,75 +77,377 @@
 
             </div>
 
+
+            <!-- ========================================
+                 NAVIGATION
+            ======================================== -->
+
             <nav class="nav-menu">
 
-                <a href="/dashboard" class="nav-item">
+
+                <!-- DASHBOARD -->
+
+                <a href="/" class="nav-item {% if request.url.path == '/' %}active{% endif %}">
+
                     <i class="fa-solid fa-chart-pie"></i>
+
                     Dashboard
+
                 </a>
 
-                <div class="nav-section">INVENTORY</div>
 
-                <a href="/laptops" class="nav-item">
-                    <i class="fa-solid fa-laptop"></i>
-                    Laptops
-                </a>
+                <!-- INVENTORY -->
 
-                <a href="/desktops" class="nav-item">
-                    <i class="fa-solid fa-desktop"></i>
-                    Desktops
-                </a>
-
-                <a href="/users" class="nav-item">
-                    <i class="fa-solid fa-users"></i>
-                    Users
-                </a>
-
-                <div class="nav-section">TOOLS</div>
-
-                <a href="/import" class="nav-item">
-                    <i class="fa-solid fa-file-import"></i>
-                    Import
-                </a>
-
-                <a href="/reports" class="nav-item">
-                    <i class="fa-solid fa-chart-column"></i>
-                    Reports
-                </a>
-
-                <a href="/archived-assets" class="nav-item">
-                    <i class="fa-solid fa-box-archive"></i>
-                    Archived Assets
-                </a>
-
-                <a href="/audit-log" class="nav-item">
-                    <i class="fa-solid fa-clock-rotate-left"></i>
-                    Audit Log
-                </a>
-
-                <div class="sidebar-footer">
-                    Service Management Team
-                    <br>
-                    <small>Nolly Pogi</small>
+                <div class="nav-section">
+                    INVENTORY
                 </div>
+
+
+                <!-- LAPTOPS -->
+
+                <a href="/laptops" class="nav-item {% if request.url.path.startswith('/laptops') %}active{% endif %}">
+
+                    <i class="fa-solid fa-laptop"></i>
+
+                    Laptops
+
+                </a>
+
+
+                <!-- DESKTOPS -->
+
+                <a href="/desktops" class="nav-item {% if request.url.path.startswith('/desktops') %}active{% endif %}">
+
+                    <i class="fa-solid fa-desktop"></i>
+
+                    Desktops
+
+                </a>
+
+
+                <!-- USERS -->
+
+                <a href="/users" class="nav-item {% if request.url.path.startswith('/users') %}active{% endif %}">
+
+                    <i class="fa-solid fa-users"></i>
+
+                    Users
+
+                </a>
+
+
+                <!-- TOOLS -->
+
+                <div class="nav-section">
+                    TOOLS
+                </div>
+
+
+                <!-- IMPORT -->
+
+                <a href="/import" class="nav-item {% if request.url.path.startswith('/import') %}active{% endif %}">
+
+                    <i class="fa-solid fa-file-import"></i>
+
+                    Import
+
+                </a>
+
+
+                <!-- REPORTS -->
+
+                <a href="/reports" class="nav-item {% if request.url.path.startswith('/reports') %}active{% endif %}">
+
+                    <i class="fa-solid fa-chart-column"></i>
+
+                    Reports
+
+                </a>
+
+
+                <!-- ARCHIVE -->
+
+                <a href="/archived-assets"
+                    class="nav-item {% if request.url.path.startswith('/archived-assets') %}active{% endif %}">
+
+                    <i class="fa-solid fa-box-archive"></i>
+
+                    Archived Assets
+
+                </a>
+
+
+                <!-- AUDIT LOG -->
+
+                <a href="/audit-log"
+                    class="nav-item {% if request.url.path.startswith('/audit-log') %}active{% endif %}">
+
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+
+                    Audit Log
+
+                </a>
+
+            </nav>
+
+
+            <!-- ========================================
+                 SIDEBAR FOOTER
+            ======================================== -->
+
+            <div class="sidebar-footer">
+
+                Service Management Team
+
+                <br>
+
+                <small>
+                    Nolly Pogi
+                </small>
+
+            </div>
 
         </aside>
 
+
+        <!-- ========================================
+             MAIN CONTENT
+        ======================================== -->
+
         <main class="main-content">
 
+
+            <!-- ========================================
+                 TOPBAR
+            ======================================== -->
+
             <header class="topbar">
-                {% block header %}{% endblock %}
+
+                <div>
+
+                    {% block header %}
+                    {% endblock %}
+
+                </div>
+
+
+                <div class="topbar-actions">
+
+
+                    <!-- THEME TOGGLE -->
+
+                    <button type="button" class="theme-toggle" id="themeToggle" title="Switch to dark mode"
+                        aria-label="Switch to dark mode">
+
+                        <i class="fa-solid fa-moon" id="themeToggleIcon"></i>
+
+                    </button>
+
+                </div>
+
             </header>
 
+
+            <!-- ========================================
+                 PAGE CONTENT
+            ======================================== -->
+
             <div class="page-content">
-                {% block content %}{% endblock %}
+
+                {% block content %}
+                {% endblock %}
+
             </div>
 
         </main>
 
     </div>
 
+
+    <!-- ========================================
+         ASSETTRACK ASSISTANT
+         Keep outside app-container/page-content
+    ======================================== -->
+
+    <div class="ai-assistant" id="aiAssistant">
+
+        <!-- FLOATING BUTTON -->
+
+        <button type="button" class="ai-assistant-toggle" id="aiAssistantToggle" aria-label="Open AssetTrack Assistant"
+            aria-expanded="false" title="AssetTrack Assistant">
+
+            <img src="{{ url_for('static', path='/images/assettrack-ai.png') }}" alt="AssetTrack AI"
+                class="ai-assistant-mascot">
+
+        </button>
+
+
+        <!-- ASSISTANT PANEL -->
+
+        <div class="ai-assistant-panel" id="aiAssistantPanel" aria-hidden="true">
+
+
+            <!-- HEADER -->
+
+            <div class="ai-assistant-header">
+
+                <div class="ai-assistant-header-main">
+
+                    <div class="ai-assistant-logo">
+
+                        <div class="ai-assistant-logo">
+
+                            <img src="{{ url_for('static', path='/images/assettrack-ai.png') }}" alt=""
+                                class="ai-assistant-header-mascot">
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="ai-assistant-title">
+
+                        <strong>
+                            AssetTrack Assistant
+                        </strong>
+
+                        <small>
+                            Inventory Assistant
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <button type="button" class="ai-assistant-close" id="aiAssistantClose"
+                    aria-label="Close AssetTrack Assistant">
+
+                    <i class="fa-solid fa-xmark"></i>
+
+                </button>
+
+            </div>
+
+
+            <!-- CHAT BODY -->
+
+            <div class="ai-assistant-body" id="aiAssistantMessages" aria-live="polite">
+
+                <!-- WELCOME -->
+
+                <div class="ai-welcome">
+
+                    <strong>
+                        Hi!
+                    </strong>
+
+                    <p>
+                        Ask me anything about the inventory in AssetTrack.
+                    </p>
+
+                </div>
+
+
+                <!-- SUGGESTIONS -->
+
+                <div class="ai-suggestions" id="aiAssistantSuggestions">
+
+                    <button type="button" class="ai-suggestion" data-question="How many laptops?">
+
+                        <i class="fa-solid fa-laptop me-1"></i>
+
+                        How many laptops?
+
+                    </button>
+
+
+                    <button type="button" class="ai-suggestion" data-question="How many desktops?">
+
+                        <i class="fa-solid fa-desktop me-1"></i>
+
+                        How many desktops?
+
+                    </button>
+
+
+                    <button type="button" class="ai-suggestion" data-question="Which assets are nearing EOL?">
+
+                        <i class="fa-regular fa-calendar-xmark me-1"></i>
+
+                        Assets nearing EOL
+
+                    </button>
+
+
+                    <button type="button" class="ai-suggestion" data-question="Show assets by facility">
+
+                        <i class="fa-solid fa-location-dot me-1"></i>
+
+                        Assets by facility
+
+                    </button>
+
+
+                    <button type="button" class="ai-suggestion" data-question="Show assets for deployment">
+
+                        <i class="fa-solid fa-box-open me-1"></i>
+
+                        For deployment
+
+                    </button>
+
+
+                    <button type="button" class="ai-suggestion" data-question="Show inactive assets">
+
+                        <i class="fa-solid fa-circle-minus me-1"></i>
+
+                        Inactive assets
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- INPUT -->
+
+            <div class="ai-assistant-footer">
+
+                <form class="ai-assistant-input-wrapper" id="aiAssistantForm" autocomplete="off">
+
+                    <input type="text" class="ai-assistant-input" id="aiAssistantInput"
+                        placeholder="Ask about your inventory..." maxlength="500" autocomplete="off"
+                        aria-label="Ask AssetTrack Assistant">
+
+
+                    <button type="submit" class="ai-assistant-send" id="aiAssistantSend" aria-label="Send question">
+
+                        <i class="fa-solid fa-arrow-up"></i>
+
+                    </button>
+
+                </form>
+
+
+                <small class="ai-assistant-disclaimer">
+                    Answers are based on AssetTrack inventory records.
+                </small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ========================================
+         SCRIPTS
+    ======================================== -->
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
     <script src="{{ url_for('static', path='/js/app.js') }}"></script>
 
 </body>

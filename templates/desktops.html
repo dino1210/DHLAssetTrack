@@ -1,6 +1,8 @@
 {% extends "base.html" %}
 
-{% block title %}Desktops | DHL AssetTrack{% endblock %}
+{% block title %}
+Desktops | DHL AssetTrack
+{% endblock %}
 
 
 {% block header %}
@@ -68,13 +70,13 @@
             <input
                 type="text"
                 id="assetSearch"
-                placeholder="Search name, serial, model..."
+                placeholder="Search user, serial, model, computer name..."
             >
 
         </div>
 
 
-        <!-- STATUS FILTER -->
+        <!-- STATUS -->
 
         <select
             id="statusFilter"
@@ -104,7 +106,7 @@
         </select>
 
 
-        <!-- FACILITY FILTER -->
+        <!-- FACILITY -->
 
         <select
             id="facilityFilter"
@@ -129,7 +131,7 @@
         </select>
 
 
-        <!-- FUNCTION FILTER -->
+        <!-- FUNCTION -->
 
         <select
             id="functionFilter"
@@ -140,17 +142,34 @@
                 All Functions
             </option>
 
-            <option value="IT">IT</option>
-            <option value="Commercial">Commercial</option>
-            <option value="Operations">Operations</option>
-            <option value="CS">CS</option>
-            <option value="FC">FC</option>
-            <option value="HR">HR</option>
+            <option value="IT">
+                IT
+            </option>
+
+            <option value="Commercial">
+                Commercial
+            </option>
+
+            <option value="Operations">
+                Operations
+            </option>
+
+            <option value="CS">
+                CS
+            </option>
+
+            <option value="FC">
+                FC
+            </option>
+
+            <option value="HR">
+                HR
+            </option>
 
         </select>
 
 
-        <!-- CLEAR FILTERS -->
+        <!-- CLEAR -->
 
         <button
             type="button"
@@ -203,7 +222,7 @@
                     </th>
 
                     <th>
-                        Name
+                        Users
                     </th>
 
                     <th>
@@ -245,7 +264,9 @@
                 >
 
 
-                    <!-- STATUS -->
+                    <!-- ========================================
+                         STATUS
+                    ======================================== -->
 
                     <td>
 
@@ -256,57 +277,145 @@
                     </td>
 
 
-                    <!-- ASSIGNEE -->
+                    <!-- ========================================
+                         USERS
+                    ======================================== -->
 
                     <td>
 
-                        <strong>
-                            {{ asset.name or "-" }}
-                        </strong>
+                        {% if asset.users is defined and asset.users %}
 
-                        <small class="asset-email">
-                            {{ asset.email_address or "" }}
-                        </small>
+                            <strong>
+                                {{ asset.users[0].name }}
+                            </strong>
+
+
+                            {% if asset.users[0].email_address %}
+
+                            <small class="asset-email">
+                                {{ asset.users[0].email_address }}
+                            </small>
+
+                            {% endif %}
+
+
+                            {% if asset.users|length > 1 %}
+
+                            <small class="asset-email">
+
+                                <i class="fa-solid fa-users me-1"></i>
+
+                                +{{ asset.users|length - 1 }}
+                                more
+
+                            </small>
+
+                            {% endif %}
+
+
+                        {% elif asset.name %}
+
+                            <!--
+                                Temporary backwards compatibility
+                                for existing Desktop records.
+                            -->
+
+                            <strong>
+                                {{ asset.name }}
+                            </strong>
+
+                            {% if asset.email_address %}
+
+                            <small class="asset-email">
+                                {{ asset.email_address }}
+                            </small>
+
+                            {% endif %}
+
+
+                        {% else %}
+
+                            <span class="text-muted">
+                                No users assigned
+                            </span>
+
+                        {% endif %}
 
                     </td>
 
 
-                    <!-- FACILITY -->
+                    <!-- ========================================
+                         FACILITY
+                    ======================================== -->
 
                     <td>
-                        {{ asset.facility or "-" }}
+
+                        {% if asset.facility %}
+
+                        <span class="facility-badge">
+                            {{ asset.facility }}
+                        </span>
+
+                        {% else %}
+
+                        -
+
+                        {% endif %}
+
                     </td>
 
 
-                    <!-- FUNCTION -->
+                    <!-- ========================================
+                         FUNCTION
+                    ======================================== -->
 
                     <td>
                         {{ asset.function or "-" }}
                     </td>
 
 
-                    <!-- MODEL -->
+                    <!-- ========================================
+                         MODEL
+                    ======================================== -->
 
                     <td>
                         {{ asset.model or "-" }}
                     </td>
 
 
-                    <!-- SERIAL NUMBER -->
+                    <!-- ========================================
+                         SERIAL NUMBER
+                    ======================================== -->
 
                     <td class="serial-number">
                         {{ asset.serial_number or "-" }}
                     </td>
 
 
-                    <!-- COMPUTER NAME -->
+                    <!-- ========================================
+                         COMPUTER NAME
+                    ======================================== -->
 
                     <td>
-                        {{ asset.computer_name or "-" }}
+
+                        {% if asset.computer_name %}
+
+                        <span class="serial-number">
+                            {{ asset.computer_name }}
+                        </span>
+
+                        {% else %}
+
+                        -
+
+                        {% endif %}
+
                     </td>
 
 
-                    <!-- ACTIONS -->
+                    <!-- ========================================
+                         ACTIONS
+                    ======================================== -->
 
                     <td class="text-end">
 
@@ -337,21 +446,33 @@
                                 data-bs-target="#editDesktopModal"
 
                                 data-id="{{ asset.id }}"
+
                                 data-status="{{ asset.status or '' }}"
+
                                 data-name="{{ asset.name or '' }}"
+
                                 data-email="{{ asset.email_address or '' }}"
+
                                 data-facility="{{ asset.facility or '' }}"
+
                                 data-function="{{ asset.function or '' }}"
+
                                 data-model="{{ asset.model or '' }}"
+
                                 data-serial="{{ asset.serial_number or '' }}"
+
                                 data-computer="{{ asset.computer_name or '' }}"
-                                data-part-of="{{ asset.part_of or '' }}"
+
                                 data-po="{{ asset.po_number or '' }}"
+
                                 data-acquisition="{{ asset.acquisition_date or '' }}"
+
                                 data-eol="{{ asset.eol_date or '' }}"
-                                data-previous-assignee="{{ asset.previous_assignee or '' }}"
+
                                 data-comments="{{ asset.comments or '' }}"
+
                                 data-remarks="{{ asset.remarks or '' }}"
+
                                 data-ad="{{ asset.ad or '' }}"
                             >
 
@@ -371,7 +492,9 @@
                 {% else %}
 
 
-                <!-- NO ASSETS -->
+                <!-- ========================================
+                     EMPTY INVENTORY
+                ======================================== -->
 
                 <tr>
 
@@ -399,7 +522,9 @@
                 {% endfor %}
 
 
-                <!-- NO FILTER RESULTS -->
+                <!-- ========================================
+                     NO FILTER RESULTS
+                ======================================== -->
 
                 {% if assets %}
 

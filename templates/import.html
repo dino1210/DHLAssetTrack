@@ -1,16 +1,2103 @@
 {% extends "base.html" %}
 
-{% block title %}Desktops | DHL AssetTrack{% endblock %}
-
-{% block header %}
-<div>
-    <h2 class="page-title">Desktops</h2>
-    <p class="page-subtitle">Desktop Inventory</p>
-</div>
+{% block title %}
+Import Inventory | DHL AssetTrack
 {% endblock %}
 
-{% block content %}
-<div class="content-card">
-    Di pa gawa hahaha
+
+{% block header %}
+
+<div>
+
+    <h2 class="page-title">
+        Import Inventory
+    </h2>
+
+    <p class="page-subtitle">
+        Upload and validate asset records from an Excel workbook
+    </p>
+
 </div>
+
+{% endblock %}
+
+
+{% block content %}
+
+
+<!-- ========================================
+     IMPORT LAYOUT
+======================================== -->
+
+<div class="row g-4">
+
+
+    <!-- ========================================
+         IMPORT FORM
+    ======================================== -->
+
+    <div class="col-xl-7">
+
+        <div class="content-card import-card">
+
+            <div class="import-card-header">
+
+                <div class="import-header-icon">
+                    <i class="fa-solid fa-file-excel"></i>
+                </div>
+
+
+                <div>
+
+                    <h3>
+                        Excel Inventory Import
+                    </h3>
+
+                    <p>
+                        Upload a workbook and preview its records before importing.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <form
+                method="POST"
+                action="/import/preview"
+                enctype="multipart/form-data"
+                id="inventoryImportForm"
+            >
+
+                <div class="import-form-body">
+
+
+                    <!-- ========================================
+                         ASSET TYPE
+                    ======================================== -->
+
+                    <div class="form-section">
+
+                        <h6 class="form-section-title">
+
+                            <i class="fa-solid fa-computer me-2"></i>
+
+                            Asset Type
+
+                        </h6>
+
+
+                        <label class="form-label">
+
+                            What type of assets are being imported?
+
+                            <span class="text-danger">*</span>
+
+                        </label>
+
+
+                        <div class="import-type-options">
+
+
+                            <!-- LAPTOP -->
+
+                            <label class="import-type-option">
+
+                                <input
+                                    type="radio"
+                                    name="asset_type"
+                                    value="LAPTOP"
+                                    required
+                                >
+
+                                <span class="import-type-card">
+
+                                    <span class="import-type-icon laptop-type">
+
+                                        <i class="fa-solid fa-laptop"></i>
+
+                                    </span>
+
+
+                                    <span>
+
+                                        <strong>
+                                            Laptops
+                                        </strong>
+
+                                        <small>
+                                            Import laptop inventory records
+                                        </small>
+
+                                    </span>
+
+                                </span>
+
+                            </label>
+
+
+                            <!-- DESKTOP -->
+
+                            <label class="import-type-option">
+
+                                <input
+                                    type="radio"
+                                    name="asset_type"
+                                    value="DESKTOP"
+                                    required
+                                >
+
+                                <span class="import-type-card">
+
+                                    <span class="import-type-icon desktop-type">
+
+                                        <i class="fa-solid fa-desktop"></i>
+
+                                    </span>
+
+
+                                    <span>
+
+                                        <strong>
+                                            Desktops
+                                        </strong>
+
+                                        <small>
+                                            Import desktop inventory records
+                                        </small>
+
+                                    </span>
+
+                                </span>
+
+                            </label>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ========================================
+                         FILE
+                    ======================================== -->
+
+                    <div class="form-section">
+
+                        <h6 class="form-section-title">
+
+                            <i class="fa-solid fa-cloud-arrow-up me-2"></i>
+
+                            Excel File
+
+                        </h6>
+
+
+                        <label
+                            class="import-drop-zone"
+                            for="inventoryFile"
+                            id="inventoryDropZone"
+                        >
+
+                            <input
+                                type="file"
+                                name="inventory_file"
+                                id="inventoryFile"
+                                accept=".xlsx"
+                                required
+                            >
+
+
+                            <span
+                                class="import-drop-icon"
+                                id="importFileIcon"
+                            >
+
+                                <i class="fa-solid fa-file-arrow-up"></i>
+
+                            </span>
+
+
+                            <span class="import-drop-content">
+
+                                <strong id="importFileName">
+                                    Choose an Excel file
+                                </strong>
+
+                                <small id="importFileHelp">
+                                    Click to browse or drag and drop an XLSX workbook
+                                </small>
+
+                            </span>
+
+
+                            <span class="btn btn-light import-browse-button">
+                                Browse
+                            </span>
+
+                        </label>
+
+
+                        <div class="import-file-requirements">
+
+                            <span>
+
+                                <i class="fa-solid fa-circle-check"></i>
+
+                                XLSX files only
+
+                            </span>
+
+
+                            <span>
+
+                                <i class="fa-solid fa-circle-check"></i>
+
+                                Maximum 10 MB
+
+                            </span>
+
+
+                            <span>
+
+                                <i class="fa-solid fa-circle-check"></i>
+
+                                First worksheet will be imported
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <!-- ========================================
+     UPLOAD AND PROCESSING PROGRESS
+======================================== -->
+
+<div
+    class="import-progress-panel d-none"
+    id="importProgressPanel"
+    aria-live="polite"
+>
+
+    <div class="import-progress-header">
+
+        <div class="import-progress-status">
+
+            <span
+                class="import-progress-icon"
+                id="importProgressIcon"
+            >
+                <i class="fa-solid fa-cloud-arrow-up"></i>
+            </span>
+
+            <div>
+
+                <strong id="importProgressTitle">
+                    Preparing upload
+                </strong>
+
+                <small id="importProgressMessage">
+                    Checking the selected Excel workbook...
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <strong
+            class="import-progress-percentage"
+            id="importProgressPercentage"
+        >
+            0%
+        </strong>
+
+    </div>
+
+
+    <div
+        class="progress import-progress-track"
+        role="progressbar"
+        aria-label="Excel upload progress"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow="0"
+        id="importProgressTrack"
+    >
+
+        <div
+            class="progress-bar import-progress-bar"
+            id="importProgressBar"
+            style="width: 0%;"
+        ></div>
+
+    </div>
+
+
+    <div class="import-progress-details">
+
+        <span id="importProgressFile">
+            No file selected
+        </span>
+
+        <span id="importProgressTransferred">
+            0 KB of 0 KB
+        </span>
+
+    </div>
+
+
+    <div
+        class="import-processing-steps"
+        id="importProcessingSteps"
+    >
+
+        <div
+            class="import-processing-step"
+            id="importStepFile"
+        >
+            <span>
+                <i class="fa-solid fa-file-excel"></i>
+            </span>
+
+            <div>
+                <strong>Workbook selected</strong>
+                <small>Waiting to upload</small>
+            </div>
+        </div>
+
+
+        <div
+            class="import-processing-step"
+            id="importStepUpload"
+        >
+            <span>
+                <i class="fa-solid fa-cloud-arrow-up"></i>
+            </span>
+
+            <div>
+                <strong>Upload workbook</strong>
+                <small>Pending</small>
+            </div>
+        </div>
+
+
+        <div
+            class="import-processing-step"
+            id="importStepValidate"
+        >
+            <span>
+                <i class="fa-solid fa-list-check"></i>
+            </span>
+
+            <div>
+                <strong>Validate records</strong>
+                <small>Pending</small>
+            </div>
+        </div>
+
+
+        <div
+            class="import-processing-step"
+            id="importStepPreview"
+        >
+            <span>
+                <i class="fa-regular fa-eye"></i>
+            </span>
+
+            <div>
+                <strong>Build preview</strong>
+                <small>Pending</small>
+            </div>
+        </div>
+
+    </div>
+
+
+    <div
+        class="import-progress-error d-none"
+        id="importProgressError"
+    >
+
+        <i class="fa-solid fa-circle-exclamation"></i>
+
+        <div>
+
+            <strong>
+                Upload could not be completed
+            </strong>
+
+            <p id="importProgressErrorMessage">
+                Check the selected workbook and try again.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+                    <!-- ========================================
+                         OPTIONS
+                    ======================================== -->
+
+                    <div class="form-section">
+
+                        <h6 class="form-section-title">
+
+                            <i class="fa-solid fa-sliders me-2"></i>
+
+                            Import Options
+
+                        </h6>
+
+
+                        <div class="form-check import-check-option">
+
+                            <input
+                                class="form-check-input"
+                                type="checkbox"
+                                name="skip_duplicates"
+                                value="true"
+                                id="skipDuplicates"
+                                checked
+                            >
+
+                            <label
+                                class="form-check-label"
+                                for="skipDuplicates"
+                            >
+
+                                <strong>
+                                    Skip duplicate serial numbers
+                                </strong>
+
+                                <small>
+                                    Assets already registered in AssetTrack
+                                    will be excluded from the import.
+                                </small>
+
+                            </label>
+
+                        </div>
+
+
+                        <div class="form-check import-check-option">
+
+                            <input
+                                class="form-check-input"
+                                type="checkbox"
+                                name="skip_blank_rows"
+                                value="true"
+                                id="skipBlankRows"
+                                checked
+                            >
+
+                            <label
+                                class="form-check-label"
+                                for="skipBlankRows"
+                            >
+
+                                <strong>
+                                    Skip blank rows
+                                </strong>
+
+                                <small>
+                                    Completely empty worksheet rows will be ignored.
+                                </small>
+
+                            </label>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ========================================
+                     FOOTER
+                ======================================== -->
+
+                <div class="import-form-footer">
+
+                    <button
+                        type="reset"
+                        class="btn btn-light"
+                        id="resetImportForm"
+                    >
+
+                        <i class="fa-solid fa-rotate-left me-1"></i>
+
+                        Reset
+
+                    </button>
+
+
+                    <button
+                        type="submit"
+                        class="btn btn-warning"
+                        id="startImportButton"
+                    >
+
+                        <i class="fa-regular fa-eye me-1"></i>
+
+                        Preview Import
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- ========================================
+         IMPORT GUIDE
+    ======================================== -->
+
+    <div class="col-xl-5">
+
+        <div class="content-card import-guide-card">
+
+            <div class="import-guide-header">
+
+                <div class="import-guide-icon">
+
+                    <i class="fa-solid fa-table-columns"></i>
+
+                </div>
+
+
+                <div class="flex-grow-1">
+
+                    <h3>
+                        Expected Excel Columns
+                    </h3>
+
+                    <p>
+                        Use the AssetTrack template for the recommended format.
+                    </p>
+
+                </div>
+
+
+                <a
+                    href="/static/templates/AssetTrack_Import_Template.xlsx"
+                    class="btn btn-outline-secondary btn-sm import-template-button"
+                    download
+                >
+
+                    <i class="fa-solid fa-download me-1"></i>
+
+                    Template
+
+                </a>
+
+            </div>
+
+
+            <!-- TEMPLATE NOTICE -->
+
+            <div class="import-template-notice">
+
+                <div class="import-template-notice-icon">
+
+                    <i class="fa-solid fa-file-excel"></i>
+
+                </div>
+
+
+                <div>
+
+                    <strong>
+                        AssetTrack Import Template
+                    </strong>
+
+                    <p>
+                        Recommended for Laptop and Desktop imports.
+                        Keep the header names unchanged.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- ========================================
+                 COLUMNS
+            ======================================== -->
+
+            <div class="import-columns-list">
+
+
+                <div class="import-column-item required">
+
+                    <div>
+
+                        <strong>
+                            Serial Number
+                        </strong>
+
+                        <span class="import-required-badge">
+                            Required
+                        </span>
+
+                    </div>
+
+                    <small>
+                        Unique serial number of the asset
+                    </small>
+
+                </div>
+
+
+                <div class="import-column-item">
+
+                    <strong>
+                        Status
+                    </strong>
+
+                    <small>
+                        Active, Buffer Unit, For Deployment, Inactive
+                    </small>
+
+                </div>
+
+
+                <div class="import-column-item">
+
+                    <strong>
+                        Facility
+                    </strong>
+
+                    <small>
+                        CO, DXM, DXO, DXS, DML, CKF,
+                        FSB, DXC, CEB, or GTW
+                    </small>
+
+                </div>
+
+
+                <div class="import-column-item">
+
+                    <strong>
+                        Function
+                    </strong>
+
+                    <small>
+                        IT, Commercial, Operations, CS, FC, or HR
+                    </small>
+
+                </div>
+
+
+                <div class="import-column-item">
+
+                    <strong>
+                        Model
+                    </strong>
+
+                    <small>
+                        Manufacturer or device model
+                    </small>
+
+                </div>
+
+
+                <div class="import-column-item">
+
+                    <strong>
+                        Computer Name
+                    </strong>
+
+                    <small>
+                        Windows hostname
+                    </small>
+
+                </div>
+
+
+                <div class="import-column-item">
+
+                    <strong>
+                        PO Number
+                    </strong>
+
+                    <small>
+                        Purchase order reference
+                    </small>
+
+                </div>
+
+
+                <div class="import-column-item">
+
+                    <strong>
+                        Acquisition Date
+                    </strong>
+
+                    <small>
+                        Recommended format: YYYY-MM-DD
+                    </small>
+
+                </div>
+
+
+                <div class="import-column-item">
+
+                    <strong>
+                        EOL Date
+                    </strong>
+
+                    <small>
+                        Recommended format: YYYY-MM-DD
+                    </small>
+
+                </div>
+
+
+                <div class="import-column-item">
+
+                    <strong>
+                        AD
+                    </strong>
+
+                    <small>
+                        Active Directory-related value
+                    </small>
+
+                </div>
+
+
+                <div class="import-column-item">
+
+                    <strong>
+                        Comments
+                    </strong>
+
+                    <small>
+                        Optional inventory comments
+                    </small>
+
+                </div>
+
+
+                <div class="import-column-item">
+
+                    <strong>
+                        Remarks
+                    </strong>
+
+                    <small>
+                        Optional supporting notes
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <div class="import-guide-note">
+
+                <i class="fa-solid fa-circle-info"></i>
+
+                <p>
+                    Previewing does not modify the inventory.
+                    Records are saved only after confirmation.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ========================================
+     IMPORT PREVIEW
+======================================== -->
+
+{% if import_preview %}
+
+<div class="content-card import-preview-card mt-4">
+
+
+    <!-- HEADER -->
+
+    <div class="import-preview-header">
+
+        <div>
+
+            <h3>
+                Import Preview
+            </h3>
+
+            <p class="toolbar-subtitle">
+                Review the workbook before adding records to AssetTrack
+            </p>
+
+        </div>
+
+
+        <span class="import-preview-count">
+
+            {{ import_preview.valid_count }}
+
+            ready
+
+        </span>
+
+    </div>
+
+
+    <!-- ========================================
+         SUMMARY
+    ======================================== -->
+
+    <div class="import-result-summary">
+
+
+        <div class="import-result-item imported">
+
+            <i class="fa-solid fa-circle-check"></i>
+
+            <div>
+
+                <small>
+                    Ready
+                </small>
+
+                <strong>
+                    {{ import_preview.valid_count }}
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <div class="import-result-item duplicate">
+
+            <i class="fa-solid fa-clone"></i>
+
+            <div>
+
+                <small>
+                    Duplicates
+                </small>
+
+                <strong>
+                    {{ import_preview.duplicate_count }}
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <div class="import-result-item skipped">
+
+            <i class="fa-solid fa-forward"></i>
+
+            <div>
+
+                <small>
+                    Blank Rows
+                </small>
+
+                <strong>
+                    {{ import_preview.blank_count }}
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <div class="import-result-item failed">
+
+            <i class="fa-solid fa-circle-xmark"></i>
+
+            <div>
+
+                <small>
+                    Invalid
+                </small>
+
+                <strong>
+                    {{ import_preview.invalid_count }}
+                </strong>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ========================================
+         RECORD PREVIEW
+    ======================================== -->
+
+    {% if import_preview.rows %}
+
+    <div class="table-responsive">
+
+        <table class="table inventory-table import-preview-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>
+                        Row
+                    </th>
+
+                    <th>
+                        Serial Number
+                    </th>
+
+                    <th>
+                        Status
+                    </th>
+
+                    <th>
+                        Facility
+                    </th>
+
+                    <th>
+                        Function
+                    </th>
+
+                    <th>
+                        Model
+                    </th>
+
+                    <th>
+                        Computer Name
+                    </th>
+
+                    <th>
+                        Result
+                    </th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                {% for row in import_preview.rows %}
+
+                <tr>
+
+
+                    <td>
+                        {{ row.row_number }}
+                    </td>
+
+
+                    <td class="serial-number">
+                        {{ row.serial_number or "-" }}
+                    </td>
+
+
+                    <td>
+                        {{ row.status or "-" }}
+                    </td>
+
+
+                    <td>
+                        {{ row.facility or "-" }}
+                    </td>
+
+
+                    <td>
+                        {{ row.function or "-" }}
+                    </td>
+
+
+                    <td>
+                        {{ row.model or "-" }}
+                    </td>
+
+
+                    <td class="serial-number">
+                        {{ row.computer_name or "-" }}
+                    </td>
+
+
+                    <td>
+
+                        {% if row.validation == "VALID" %}
+
+                        <span class="import-row-status valid">
+
+                            <i class="fa-solid fa-check"></i>
+
+                            Ready
+
+                        </span>
+
+
+                        {% elif row.validation == "DUPLICATE" %}
+
+                        <span class="import-row-status duplicate">
+
+                            <i class="fa-solid fa-clone"></i>
+
+                            Duplicate
+
+                        </span>
+
+
+                        {% else %}
+
+                        <span class="import-row-status invalid">
+
+                            <i class="fa-solid fa-xmark"></i>
+
+                            Invalid
+
+                        </span>
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    {% endif %}
+
+
+    <!-- ========================================
+         PREVIEW LIMIT
+    ======================================== -->
+
+    {% if import_preview.total_rows > import_preview.rows|length %}
+
+    <div class="import-preview-limit">
+
+        Showing the first
+
+        {{ import_preview.rows|length }}
+
+        of
+
+        {{ import_preview.total_rows }}
+
+        processed Excel rows.
+
+    </div>
+
+    {% endif %}
+
+
+    <!-- ========================================
+         VALIDATION ERRORS
+    ======================================== -->
+
+    {% if import_preview.errors %}
+
+    <div class="import-error-list">
+
+        <h4>
+            Rows requiring attention
+        </h4>
+
+
+        {% for error in import_preview.errors %}
+
+        <div class="import-error-item">
+
+            <span class="import-error-row">
+                Row {{ error.row }}
+            </span>
+
+            <span>
+                {{ error.message }}
+            </span>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% endif %}
+
+
+    <!-- ========================================
+         PREVIEW ACTIONS
+    ======================================== -->
+
+    <div class="import-preview-footer">
+
+        <a
+            href="/import"
+            class="btn btn-light"
+        >
+
+            <i class="fa-solid fa-arrow-left me-1"></i>
+
+            Choose Another File
+
+        </a>
+
+
+        {% if import_preview.valid_count > 0 %}
+
+        <button
+            type="button"
+            class="btn btn-warning"
+            data-bs-toggle="modal"
+            data-bs-target="#confirmImportModal"
+        >
+
+            <i class="fa-solid fa-file-import me-1"></i>
+
+            Import {{ import_preview.valid_count }} Record(s)
+
+        </button>
+
+
+        {% else %}
+
+        <button
+            type="button"
+            class="btn btn-warning"
+            disabled
+        >
+
+            <i class="fa-solid fa-triangle-exclamation me-1"></i>
+
+            No Valid Records
+
+        </button>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+
+<!-- ========================================
+     CONFIRM IMPORT MODAL
+======================================== -->
+
+<div
+    class="modal fade"
+    id="confirmImportModal"
+    tabindex="-1"
+    aria-labelledby="confirmImportModalLabel"
+    aria-hidden="true"
+>
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <div>
+
+                    <h5
+                        class="modal-title"
+                        id="confirmImportModalLabel"
+                    >
+                        Confirm Inventory Import
+                    </h5>
+
+                    <p class="modal-subtitle mb-0">
+                        Confirm the validated workbook records
+                    </p>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                    aria-label="Close"
+                ></button>
+
+            </div>
+
+
+            <div class="modal-body">
+
+                <div class="save-confirm-message">
+
+                    <div class="save-confirm-icon">
+
+                        <i class="fa-solid fa-file-import"></i>
+
+                    </div>
+
+
+                    <div>
+
+                        <h6>
+                            Import these records?
+                        </h6>
+
+                        <p>
+
+                            {{ import_preview.valid_count }}
+
+                            valid
+
+                            {{ import_preview.asset_type|lower }}
+
+                            record{% if import_preview.valid_count != 1 %}s{% endif %}
+
+                            will be added to AssetTrack.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="save-confirm-details">
+
+
+                    <div>
+
+                        <small>
+                            Asset Type
+                        </small>
+
+                        <strong>
+                            {{ import_preview.asset_type|title }}
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <small>
+                            To Import
+                        </small>
+
+                        <strong>
+                            {{ import_preview.valid_count }}
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <small>
+                            Excluded
+                        </small>
+
+                        <strong>
+
+                            {{
+                                import_preview.duplicate_count
+                                +
+                                import_preview.invalid_count
+                                +
+                                import_preview.blank_count
+                            }}
+
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="modal-footer">
+
+                <button
+                    type="button"
+                    class="btn btn-light"
+                    data-bs-dismiss="modal"
+                >
+                    Cancel
+                </button>
+
+
+                <form
+                    method="POST"
+                    action="/import/confirm"
+                >
+
+                    <input
+                        type="hidden"
+                        name="import_token"
+                        value="{{ import_preview.import_token }}"
+                    >
+
+
+                    <button
+                        type="submit"
+                        class="btn btn-warning"
+                        id="confirmImportButton"
+                    >
+
+                        <i class="fa-solid fa-check me-1"></i>
+
+                        Yes, Import Records
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endif %}
+
+
+<!-- ========================================
+     IMPORT RESULTS
+======================================== -->
+
+{% if import_result %}
+
+<div class="content-card import-results-card mt-4">
+
+
+    <div class="import-results-header">
+
+        <div>
+
+            <h3>
+                Import Results
+            </h3>
+
+            <p class="toolbar-subtitle">
+                Processing summary for the uploaded workbook
+            </p>
+
+        </div>
+
+
+        {% if import_result.failed == 0 %}
+
+        <span class="import-result-status success">
+
+            <i class="fa-solid fa-circle-check"></i>
+
+            Completed
+
+        </span>
+
+        {% else %}
+
+        <span class="import-result-status warning">
+
+            <i class="fa-solid fa-triangle-exclamation"></i>
+
+            Completed with issues
+
+        </span>
+
+        {% endif %}
+
+    </div>
+
+
+    <div class="import-result-summary">
+
+
+        <div class="import-result-item imported">
+
+            <i class="fa-solid fa-circle-check"></i>
+
+            <div>
+
+                <small>
+                    Imported
+                </small>
+
+                <strong>
+                    {{ import_result.imported or 0 }}
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <div class="import-result-item duplicate">
+
+            <i class="fa-solid fa-clone"></i>
+
+            <div>
+
+                <small>
+                    Duplicates
+                </small>
+
+                <strong>
+                    {{ import_result.duplicates or 0 }}
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <div class="import-result-item skipped">
+
+            <i class="fa-solid fa-forward"></i>
+
+            <div>
+
+                <small>
+                    Skipped
+                </small>
+
+                <strong>
+                    {{ import_result.skipped or 0 }}
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <div class="import-result-item failed">
+
+            <i class="fa-solid fa-circle-xmark"></i>
+
+            <div>
+
+                <small>
+                    Invalid
+                </small>
+
+                <strong>
+                    {{ import_result.failed or 0 }}
+                </strong>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    {% if import_result.errors %}
+
+    <div class="import-error-list">
+
+        <h4>
+            Rows requiring attention
+        </h4>
+
+
+        {% for error in import_result.errors %}
+
+        <div class="import-error-item">
+
+            <span class="import-error-row">
+                Row {{ error.row }}
+            </span>
+
+            <span>
+                {{ error.message }}
+            </span>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% endif %}
+
+
+    <!-- ========================================
+         RESULT ACTIONS
+    ======================================== -->
+
+    <div class="import-preview-footer">
+
+        <a
+            href="/import"
+            class="btn btn-light"
+        >
+
+            <i class="fa-solid fa-file-arrow-up me-1"></i>
+
+            Import Another File
+
+        </a>
+
+
+        {% if import_result.asset_type == "LAPTOP" %}
+
+        <a
+            href="/laptops"
+            class="btn btn-warning"
+        >
+
+            <i class="fa-solid fa-laptop me-1"></i>
+
+            View Laptops
+
+        </a>
+
+
+        {% elif import_result.asset_type == "DESKTOP" %}
+
+        <a
+            href="/desktops"
+            class="btn btn-warning"
+        >
+
+            <i class="fa-solid fa-desktop me-1"></i>
+
+            View Desktops
+
+        </a>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endif %}
+
+<script>
+document.addEventListener(
+    "DOMContentLoaded",
+    function () {
+
+        const form =
+            document.getElementById(
+                "inventoryImportForm"
+            );
+
+        const fileInput =
+            document.getElementById(
+                "inventoryFile"
+            );
+
+        const dropZone =
+            document.getElementById(
+                "inventoryDropZone"
+            );
+
+        const fileName =
+            document.getElementById(
+                "importFileName"
+            );
+
+        const fileHelp =
+            document.getElementById(
+                "importFileHelp"
+            );
+
+        const fileIcon =
+            document.getElementById(
+                "importFileIcon"
+            );
+
+        const submitButton =
+            document.getElementById(
+                "startImportButton"
+            );
+
+        const resetButton =
+            document.getElementById(
+                "resetImportForm"
+            );
+
+        const progressPanel =
+            document.getElementById(
+                "importProgressPanel"
+            );
+
+        const progressTitle =
+            document.getElementById(
+                "importProgressTitle"
+            );
+
+        const progressMessage =
+            document.getElementById(
+                "importProgressMessage"
+            );
+
+        const progressPercentage =
+            document.getElementById(
+                "importProgressPercentage"
+            );
+
+        const progressBar =
+            document.getElementById(
+                "importProgressBar"
+            );
+
+        const progressFile =
+            document.getElementById(
+                "importProgressFile"
+            );
+
+        const progressTransferred =
+            document.getElementById(
+                "importProgressTransferred"
+            );
+
+
+        if (
+            !form ||
+            !fileInput
+        ) {
+            return;
+        }
+
+
+        function formatFileSize(
+            bytes
+        ) {
+
+            if (!bytes) {
+                return "0 KB";
+            }
+
+
+            const megabytes =
+                bytes / 1024 / 1024;
+
+
+            if (megabytes >= 1) {
+
+                return (
+                    megabytes.toFixed(2)
+                    + " MB"
+                );
+
+            }
+
+
+            return (
+                (bytes / 1024).toFixed(1)
+                + " KB"
+            );
+
+        }
+
+
+        function showSelectedFile(
+            file
+        ) {
+
+            if (!file) {
+
+                fileName.textContent =
+                    "Choose an Excel file";
+
+                fileHelp.textContent =
+                    "Click to browse or drag and drop an XLSX workbook";
+
+                fileIcon.innerHTML =
+                    '<i class="fa-solid fa-file-arrow-up"></i>';
+
+                dropZone.classList.remove(
+                    "has-file"
+                );
+
+                return;
+
+            }
+
+
+            fileName.textContent =
+                file.name;
+
+            fileHelp.textContent =
+                (
+                    formatFileSize(
+                        file.size
+                    )
+                    + " • Ready for preview"
+                );
+
+            fileIcon.innerHTML =
+                '<i class="fa-solid fa-file-excel"></i>';
+
+            dropZone.classList.add(
+                "has-file"
+            );
+
+        }
+
+
+        fileInput.addEventListener(
+            "change",
+            function () {
+
+                const file =
+                    fileInput.files[0];
+
+
+                if (!file) {
+
+                    showSelectedFile(
+                        null
+                    );
+
+                    return;
+
+                }
+
+
+                const extension =
+                    file.name
+                        .split(".")
+                        .pop()
+                        .toLowerCase();
+
+
+                if (extension !== "xlsx") {
+
+                    fileInput.value = "";
+
+                    showSelectedFile(
+                        null
+                    );
+
+                    window.alert(
+                        "Please select an XLSX workbook."
+                    );
+
+                    return;
+
+                }
+
+
+                const maximumSize =
+                    10 * 1024 * 1024;
+
+
+                if (
+                    file.size >
+                    maximumSize
+                ) {
+
+                    fileInput.value = "";
+
+                    showSelectedFile(
+                        null
+                    );
+
+                    window.alert(
+                        "The workbook exceeds the 10 MB limit."
+                    );
+
+                    return;
+
+                }
+
+
+                showSelectedFile(
+                    file
+                );
+
+            }
+        );
+
+
+        [
+            "dragenter",
+            "dragover"
+        ].forEach(
+            function (eventName) {
+
+                dropZone.addEventListener(
+                    eventName,
+                    function (event) {
+
+                        event.preventDefault();
+
+                        dropZone.classList.add(
+                            "is-dragging"
+                        );
+
+                    }
+                );
+
+            }
+        );
+
+
+        [
+            "dragleave",
+            "drop"
+        ].forEach(
+            function (eventName) {
+
+                dropZone.addEventListener(
+                    eventName,
+                    function (event) {
+
+                        event.preventDefault();
+
+                        dropZone.classList.remove(
+                            "is-dragging"
+                        );
+
+                    }
+                );
+
+            }
+        );
+
+
+        dropZone.addEventListener(
+            "drop",
+            function (event) {
+
+                const files =
+                    event.dataTransfer.files;
+
+
+                if (!files.length) {
+                    return;
+                }
+
+
+                const transfer =
+                    new DataTransfer();
+
+
+                transfer.items.add(
+                    files[0]
+                );
+
+
+                fileInput.files =
+                    transfer.files;
+
+
+                fileInput.dispatchEvent(
+                    new Event(
+                        "change",
+                        {
+                            bubbles: true
+                        }
+                    )
+                );
+
+            }
+        );
+
+
+        form.addEventListener(
+            "submit",
+            function (event) {
+
+                if (
+                    !form.checkValidity()
+                ) {
+
+                    event.preventDefault();
+
+                    form.reportValidity();
+
+                    return;
+
+                }
+
+
+                const file =
+                    fileInput.files[0];
+
+
+                if (!file) {
+
+                    event.preventDefault();
+
+                    fileInput.reportValidity();
+
+                    return;
+
+                }
+
+
+                /*
+                    Do not preventDefault here.
+
+                    The browser must submit the form
+                    normally to /import/preview.
+                */
+
+
+                if (progressPanel) {
+
+                    progressPanel.classList.remove(
+                        "d-none"
+                    );
+
+                }
+
+
+                if (progressTitle) {
+
+                    progressTitle.textContent =
+                        "Processing workbook";
+
+                }
+
+
+                if (progressMessage) {
+
+                    progressMessage.textContent =
+                        "Uploading and validating Excel records...";
+
+                }
+
+
+                if (progressPercentage) {
+
+                    progressPercentage.textContent =
+                        "Please wait";
+
+                }
+
+
+                if (progressBar) {
+
+                    progressBar.style.width =
+                        "100%";
+
+                    progressBar.classList.add(
+                        "progress-bar-striped",
+                        "progress-bar-animated"
+                    );
+
+                }
+
+
+                if (progressFile) {
+
+                    progressFile.textContent =
+                        file.name;
+
+                }
+
+
+                if (progressTransferred) {
+
+                    progressTransferred.textContent =
+                        formatFileSize(
+                            file.size
+                        );
+
+                }
+
+
+                if (submitButton) {
+
+                    submitButton.disabled =
+                        true;
+
+                    submitButton.innerHTML =
+                        `
+                            <span
+                                class="spinner-border spinner-border-sm me-1"
+                                aria-hidden="true"
+                            ></span>
+
+                            Processing...
+                        `;
+
+                }
+
+
+                if (resetButton) {
+
+                    resetButton.disabled =
+                        true;
+
+                }
+
+            }
+        );
+
+
+        if (resetButton) {
+
+            resetButton.addEventListener(
+                "click",
+                function () {
+
+                    window.setTimeout(
+                        function () {
+
+                            showSelectedFile(
+                                null
+                            );
+
+                            if (progressPanel) {
+
+                                progressPanel
+                                    .classList
+                                    .add("d-none");
+
+                            }
+
+                            if (submitButton) {
+
+                                submitButton.disabled =
+                                    false;
+
+                                submitButton.innerHTML =
+                                    `
+                                        <i class="fa-regular fa-eye me-1"></i>
+                                        Preview Import
+                                    `;
+
+                            }
+
+                        },
+                        0
+                    );
+
+                }
+            );
+
+        }
+
+    }
+);
+</script>
+
+
 {% endblock %}

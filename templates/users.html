@@ -1,16 +1,1907 @@
 {% extends "base.html" %}
 
-{% block title %}Desktops | DHL AssetTrack{% endblock %}
 
-{% block header %}
-<div>
-    <h2 class="page-title">Users</h2>
-    <p class="page-subtitle">User Management</p>
-</div>
+{% block title %}
+Users | DHL AssetTrack
 {% endblock %}
 
-{% block content %}
-<div class="content-card">
-    User management coming next.
+
+{% block header %}
+
+<div>
+
+    <h2 class="page-title">
+        Users
+    </h2>
+
+    <p class="page-subtitle">
+        Employee directory and user records
+    </p>
+
 </div>
+
+{% endblock %}
+
+
+{% block content %}
+
+
+<!-- ========================================
+     USER SUMMARY
+======================================== -->
+
+<div class="row g-3 mb-4">
+
+    <!-- TOTAL USERS -->
+
+    <div class="col-md-4">
+
+        <div class="summary-card">
+
+            <div class="summary-icon total">
+
+                <i class="fa-solid fa-users"></i>
+
+            </div>
+
+            <div class="summary-details">
+
+                <span class="summary-label">
+                    Total Users
+                </span>
+
+                <h2 class="summary-number">
+                    {{ counts.total or 0 }}
+                </h2>
+
+                <span class="summary-description">
+                    Registered user records
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ACTIVE USERS -->
+
+    <div class="col-md-4">
+
+        <div class="summary-card">
+
+            <div class="summary-icon user-active-summary-icon">
+
+                <i class="fa-solid fa-user-check"></i>
+
+            </div>
+
+            <div class="summary-details">
+
+                <span class="summary-label">
+                    Active Users
+                </span>
+
+                <h2 class="summary-number">
+                    {{ counts.active or 0 }}
+                </h2>
+
+                <span class="summary-description">
+                    Currently active accounts
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- INACTIVE USERS -->
+
+    <div class="col-md-4">
+
+        <div class="summary-card">
+
+            <div class="summary-icon user-inactive-summary-icon">
+
+                <i class="fa-solid fa-user-slash"></i>
+
+            </div>
+
+            <div class="summary-details">
+
+                <span class="summary-label">
+                    Inactive Users
+                </span>
+
+                <h2 class="summary-number">
+                    {{ counts.inactive or 0 }}
+                </h2>
+
+                <span class="summary-description">
+                    Inactive directory records
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ========================================
+     USER DIRECTORY
+======================================== -->
+
+<div class="content-card">
+
+
+    <!-- ========================================
+         DIRECTORY HEADER
+    ======================================== -->
+
+    <div class="inventory-toolbar">
+
+        <div>
+
+            <h3>
+                User Directory
+            </h3>
+
+            <p class="toolbar-subtitle">
+
+                <span id="visibleUserCount">
+                    {{ users|length }}
+                </span>
+
+                user record{% if users|length != 1 %}s{% endif %}
+
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- ========================================
+         FILTER BAR
+    ======================================== -->
+
+    <div class="inventory-filter-bar">
+
+
+        <!-- SEARCH -->
+
+        <div class="inventory-search inventory-search-wide">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <input
+                type="text"
+                id="userSearch"
+                placeholder="Search name, employee ID, email or position..."
+                autocomplete="off"
+            >
+
+        </div>
+
+
+        <!-- FACILITY FILTER -->
+
+        <select
+            id="userFacilityFilter"
+            class="form-select inventory-filter-select"
+        >
+
+            <option value="">
+                All Facilities
+            </option>
+
+            <option value="CO">CO</option>
+            <option value="DXM">DXM</option>
+            <option value="DXO">DXO</option>
+            <option value="DXS">DXS</option>
+            <option value="DML">DML</option>
+            <option value="CKF">CKF</option>
+            <option value="FSB">FSB</option>
+            <option value="DXC">DXC</option>
+            <option value="CEB">CEB</option>
+            <option value="GTW">GTW</option>
+
+        </select>
+
+
+        <!-- FUNCTION FILTER -->
+
+        <select
+            id="userFunctionFilter"
+            class="form-select inventory-filter-select"
+        >
+
+            <option value="">
+                All Functions
+            </option>
+
+            <option value="IT">
+                IT
+            </option>
+
+            <option value="Commercial">
+                Commercial
+            </option>
+
+            <option value="Operations">
+                Operations
+            </option>
+
+            <option value="CS">
+                CS
+            </option>
+
+            <option value="FC">
+                FC
+            </option>
+
+            <option value="HR">
+                HR
+            </option>
+
+        </select>
+
+
+        <!-- STATUS FILTER -->
+
+        <select
+            id="userStatusFilter"
+            class="form-select inventory-filter-select"
+        >
+
+            <option value="">
+                All Statuses
+            </option>
+
+            <option value="ACTIVE">
+                Active
+            </option>
+
+            <option value="INACTIVE">
+                Inactive
+            </option>
+
+        </select>
+
+
+        <!-- CLEAR FILTERS -->
+
+        <button
+            type="button"
+            class="btn btn-light inventory-clear-button"
+            id="clearUserFilters"
+        >
+
+            <i class="fa-solid fa-xmark me-1"></i>
+
+            Clear
+
+        </button>
+
+
+        <!-- ADD USER -->
+
+        <button
+            type="button"
+            class="btn btn-warning inventory-add-button ms-auto"
+            data-bs-toggle="modal"
+            data-bs-target="#addUserModal"
+        >
+
+            <i class="fa-solid fa-user-plus me-1"></i>
+
+            Add User
+
+        </button>
+
+    </div>
+
+
+    <!-- ========================================
+         USER TABLE
+    ======================================== -->
+
+    <div class="table-responsive">
+
+        <table
+            class="table inventory-table"
+            id="userTable"
+        >
+
+            <thead>
+
+                <tr>
+
+                    <th>
+                        User
+                    </th>
+
+                    <th>
+                        Employee ID
+                    </th>
+
+                    <th>
+                        Facility
+                    </th>
+
+                    <th>
+                        Function
+                    </th>
+
+                    <th>
+                        Position
+                    </th>
+
+                    <th>
+                        Status
+                    </th>
+
+                    <th></th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                {% for user in users %}
+
+                <tr
+                    class="user-row"
+                    data-facility="{{ user.facility or '' }}"
+                    data-function="{{ user.function or '' }}"
+                    data-status="{{ user.status or '' }}"
+                >
+
+
+                    <!-- USER -->
+
+                    <td>
+
+                        <div class="user-table-profile">
+
+                            <div class="user-table-avatar">
+
+                                <i class="fa-regular fa-user"></i>
+
+                            </div>
+
+
+                            <div class="user-table-identity">
+
+                                <strong>
+                                    {{ user.name }}
+                                </strong>
+
+                                <small>
+                                    {{ user.email_address or "No email address" }}
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                    </td>
+
+
+                    <!-- EMPLOYEE ID -->
+
+                    <td>
+
+                        {% if user.employee_id %}
+
+                        <span class="serial-number">
+                            {{ user.employee_id }}
+                        </span>
+
+                        {% else %}
+
+                        <span class="text-muted">
+                            -
+                        </span>
+
+                        {% endif %}
+
+                    </td>
+
+
+                    <!-- FACILITY -->
+
+                    <td>
+
+                        {% if user.facility %}
+
+                        <span class="facility-badge">
+                            {{ user.facility }}
+                        </span>
+
+                        {% else %}
+
+                        <span class="text-muted">
+                            -
+                        </span>
+
+                        {% endif %}
+
+                    </td>
+
+
+                    <!-- FUNCTION -->
+
+                    <td>
+                        {{ user.function or "-" }}
+                    </td>
+
+
+                    <!-- POSITION -->
+
+                    <td>
+                        {{ user.position or "-" }}
+                    </td>
+
+
+                    <!-- STATUS -->
+
+                    <td>
+
+                        {% if user.status == "ACTIVE" %}
+
+                        <span class="status-badge user-status-active">
+
+                            <i class="fa-solid fa-circle-check me-1"></i>
+
+                            Active
+
+                        </span>
+
+                        {% else %}
+
+                        <span class="status-badge user-status-inactive">
+
+                            <i class="fa-solid fa-circle-minus me-1"></i>
+
+                            Inactive
+
+                        </span>
+
+                        {% endif %}
+
+                    </td>
+
+
+                    <!-- ACTIONS -->
+
+                    <td class="text-end">
+
+                        <div class="d-flex justify-content-end gap-2">
+
+
+                            <!-- EDIT -->
+
+                            <button
+                                type="button"
+                                class="view-button edit-user-button"
+
+                                data-bs-toggle="modal"
+                                data-bs-target="#editUserModal"
+
+                                data-id="{{ user.id }}"
+                                data-employee-id="{{ user.employee_id or '' }}"
+                                data-name="{{ user.name or '' }}"
+                                data-email="{{ user.email_address or '' }}"
+                                data-facility="{{ user.facility or '' }}"
+                                data-function="{{ user.function or '' }}"
+                                data-position="{{ user.position or '' }}"
+                                data-status="{{ user.status or 'ACTIVE' }}"
+                            >
+
+                                <i class="fa-solid fa-pen me-1"></i>
+
+                                Edit
+
+                            </button>
+
+
+                            <!-- DELETE -->
+
+                            <button
+                                type="button"
+                                class="view-button user-delete-button delete-user-button"
+
+                                data-bs-toggle="modal"
+                                data-bs-target="#deleteUserModal"
+
+                                data-id="{{ user.id }}"
+                                data-name="{{ user.name or 'User' }}"
+                                data-email="{{ user.email_address or '' }}"
+                            >
+
+                                <i class="fa-solid fa-trash"></i>
+
+                            </button>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+
+                {% else %}
+
+
+                <!-- EMPTY DIRECTORY -->
+
+                <tr>
+
+                    <td colspan="7">
+
+                        <div class="inventory-empty">
+
+                            <i class="fa-solid fa-users"></i>
+
+                            <h4>
+                                No users yet
+                            </h4>
+
+                            <p>
+                                Add employees to create the AssetTrack
+                                user directory.
+                            </p>
+
+                            <button
+                                type="button"
+                                class="btn btn-warning mt-3"
+                                data-bs-toggle="modal"
+                                data-bs-target="#addUserModal"
+                            >
+
+                                <i class="fa-solid fa-user-plus me-1"></i>
+
+                                Add First User
+
+                            </button>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+
+                <!-- NO FILTER RESULTS -->
+
+                {% if users %}
+
+                <tr
+                    id="userNoResults"
+                    style="display: none;"
+                >
+
+                    <td colspan="7">
+
+                        <div class="inventory-empty">
+
+                            <i class="fa-solid fa-magnifying-glass"></i>
+
+                            <h4>
+                                No matching users
+                            </h4>
+
+                            <p>
+                                Try changing or clearing the current filters.
+                            </p>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+                {% endif %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+
+<!-- ========================================
+     ADD USER MODAL
+======================================== -->
+
+<div
+    class="modal fade"
+    id="addUserModal"
+    tabindex="-1"
+    aria-labelledby="addUserModalLabel"
+    aria-hidden="true"
+>
+
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <form
+                method="POST"
+                action="/users/add"
+                id="addUserForm"
+            >
+
+
+                <!-- HEADER -->
+
+                <div class="modal-header">
+
+                    <div>
+
+                        <h5
+                            class="modal-title"
+                            id="addUserModalLabel"
+                        >
+                            Add User
+                        </h5>
+
+                        <p class="modal-subtitle mb-0">
+                            Add an employee to the AssetTrack directory
+                        </p>
+
+                    </div>
+
+
+                    <button
+                        type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="Close"
+                    ></button>
+
+                </div>
+
+
+                <!-- BODY -->
+
+                <div class="modal-body">
+
+                    <div class="form-section">
+
+                        <h6 class="form-section-title">
+
+                            <i class="fa-solid fa-address-card me-2"></i>
+
+                            Employee Information
+
+                        </h6>
+
+
+                        <div class="row g-3">
+
+
+                            <!-- FULL NAME -->
+
+                            <div class="col-md-8">
+
+                                <label class="form-label">
+
+                                    Full Name
+
+                                    <span class="text-danger">
+                                        *
+                                    </span>
+
+                                </label>
+
+                                <input
+                                    type="text"
+                                    name="name"
+                                    class="form-control"
+                                    placeholder="Last Name, First Name"
+                                    autocomplete="name"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <!-- EMPLOYEE ID -->
+
+                            <div class="col-md-4">
+
+                                <label class="form-label">
+                                    Employee ID
+                                </label>
+
+                                <input
+                                    type="text"
+                                    name="employee_id"
+                                    class="form-control"
+                                    placeholder="REG-000000"
+                                    autocomplete="off"
+                                >
+
+                            </div>
+
+
+                            <!-- EMAIL -->
+
+                            <div class="col-md-8">
+
+                                <label class="form-label">
+                                    Email Address
+                                </label>
+
+                                <input
+                                    type="email"
+                                    name="email_address"
+                                    class="form-control"
+                                    placeholder="firstname.lastname@dhl.com"
+                                    autocomplete="email"
+                                >
+
+                            </div>
+
+
+                            <!-- STATUS -->
+
+                            <div class="col-md-4">
+
+                                <label class="form-label">
+                                    Status
+                                </label>
+
+                                <select
+                                    name="status"
+                                    class="form-select"
+                                >
+
+                                    <option value="ACTIVE">
+                                        Active
+                                    </option>
+
+                                    <option value="INACTIVE">
+                                        Inactive
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-section">
+
+                        <h6 class="form-section-title">
+
+                            <i class="fa-solid fa-building-user me-2"></i>
+
+                            Work Information
+
+                        </h6>
+
+
+                        <div class="row g-3">
+
+
+                            <!-- FACILITY -->
+
+                            <div class="col-md-6">
+
+                                <label class="form-label">
+                                    Facility
+                                </label>
+
+                                <select
+                                    name="facility"
+                                    class="form-select"
+                                >
+
+                                    <option value="">
+                                        Select facility
+                                    </option>
+
+                                    <option value="CO">CO</option>
+                                    <option value="DXM">DXM</option>
+                                    <option value="DXO">DXO</option>
+                                    <option value="DXS">DXS</option>
+                                    <option value="DML">DML</option>
+                                    <option value="CKF">CKF</option>
+                                    <option value="FSB">FSB</option>
+                                    <option value="DXC">DXC</option>
+                                    <option value="CEB">CEB</option>
+                                    <option value="GTW">GTW</option>
+
+                                </select>
+
+                            </div>
+
+
+                            <!-- FUNCTION -->
+
+                            <div class="col-md-6">
+
+                                <label class="form-label">
+                                    Function
+                                </label>
+
+                                <select
+                                    name="function"
+                                    class="form-select"
+                                >
+
+                                    <option value="">
+                                        Select function
+                                    </option>
+
+                                    <option value="IT">
+                                        IT
+                                    </option>
+
+                                    <option value="Commercial">
+                                        Commercial
+                                    </option>
+
+                                    <option value="Operations">
+                                        Operations
+                                    </option>
+
+                                    <option value="CS">
+                                        CS
+                                    </option>
+
+                                    <option value="FC">
+                                        FC
+                                    </option>
+
+                                    <option value="HR">
+                                        HR
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <!-- POSITION -->
+
+                            <div class="col-12">
+
+                                <label class="form-label">
+                                    Position
+                                </label>
+
+                                <input
+                                    type="text"
+                                    name="position"
+                                    class="form-control"
+                                    placeholder="Job title or position"
+                                    autocomplete="organization-title"
+                                >
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- FOOTER -->
+
+                <div class="modal-footer">
+
+                    <button
+                        type="button"
+                        class="btn btn-light"
+                        data-bs-dismiss="modal"
+                    >
+                        Cancel
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="btn btn-warning"
+                    >
+
+                        <i class="fa-solid fa-user-plus me-1"></i>
+
+                        Add User
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ========================================
+     EDIT USER MODAL
+======================================== -->
+
+<div
+    class="modal fade"
+    id="editUserModal"
+    tabindex="-1"
+    aria-labelledby="editUserModalLabel"
+    aria-hidden="true"
+>
+
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <form
+                method="POST"
+                id="editUserForm"
+            >
+
+
+                <!-- HEADER -->
+
+                <div class="modal-header">
+
+                    <div>
+
+                        <h5
+                            class="modal-title"
+                            id="editUserModalLabel"
+                        >
+                            Edit User
+                        </h5>
+
+                        <p
+                            class="modal-subtitle mb-0"
+                            id="editUserSubtitle"
+                        >
+                            Update user information
+                        </p>
+
+                    </div>
+
+
+                    <button
+                        type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="Close"
+                    ></button>
+
+                </div>
+
+
+                <!-- BODY -->
+
+                <div class="modal-body">
+
+                    <div class="form-section">
+
+                        <h6 class="form-section-title">
+
+                            <i class="fa-solid fa-address-card me-2"></i>
+
+                            Employee Information
+
+                        </h6>
+
+
+                        <div class="row g-3">
+
+
+                            <!-- FULL NAME -->
+
+                            <div class="col-md-8">
+
+                                <label class="form-label">
+
+                                    Full Name
+
+                                    <span class="text-danger">
+                                        *
+                                    </span>
+
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="editUserName"
+                                    name="name"
+                                    class="form-control"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <!-- EMPLOYEE ID -->
+
+                            <div class="col-md-4">
+
+                                <label class="form-label">
+                                    Employee ID
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="editUserEmployeeId"
+                                    name="employee_id"
+                                    class="form-control"
+                                >
+
+                            </div>
+
+
+                            <!-- EMAIL -->
+
+                            <div class="col-md-8">
+
+                                <label class="form-label">
+                                    Email Address
+                                </label>
+
+                                <input
+                                    type="email"
+                                    id="editUserEmail"
+                                    name="email_address"
+                                    class="form-control"
+                                >
+
+                            </div>
+
+
+                            <!-- STATUS -->
+
+                            <div class="col-md-4">
+
+                                <label class="form-label">
+                                    Status
+                                </label>
+
+                                <select
+                                    id="editUserStatus"
+                                    name="status"
+                                    class="form-select"
+                                >
+
+                                    <option value="ACTIVE">
+                                        Active
+                                    </option>
+
+                                    <option value="INACTIVE">
+                                        Inactive
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-section">
+
+                        <h6 class="form-section-title">
+
+                            <i class="fa-solid fa-building-user me-2"></i>
+
+                            Work Information
+
+                        </h6>
+
+
+                        <div class="row g-3">
+
+
+                            <!-- FACILITY -->
+
+                            <div class="col-md-6">
+
+                                <label class="form-label">
+                                    Facility
+                                </label>
+
+                                <select
+                                    id="editUserFacility"
+                                    name="facility"
+                                    class="form-select"
+                                >
+
+                                    <option value="">
+                                        Select facility
+                                    </option>
+
+                                    <option value="CO">CO</option>
+                                    <option value="DXM">DXM</option>
+                                    <option value="DXO">DXO</option>
+                                    <option value="DXS">DXS</option>
+                                    <option value="DML">DML</option>
+                                    <option value="CKF">CKF</option>
+                                    <option value="FSB">FSB</option>
+                                    <option value="DXC">DXC</option>
+                                    <option value="CEB">CEB</option>
+                                    <option value="GTW">GTW</option>
+
+                                </select>
+
+                            </div>
+
+
+                            <!-- FUNCTION -->
+
+                            <div class="col-md-6">
+
+                                <label class="form-label">
+                                    Function
+                                </label>
+
+                                <select
+                                    id="editUserFunction"
+                                    name="function"
+                                    class="form-select"
+                                >
+
+                                    <option value="">
+                                        Select function
+                                    </option>
+
+                                    <option value="IT">
+                                        IT
+                                    </option>
+
+                                    <option value="Commercial">
+                                        Commercial
+                                    </option>
+
+                                    <option value="Operations">
+                                        Operations
+                                    </option>
+
+                                    <option value="CS">
+                                        CS
+                                    </option>
+
+                                    <option value="FC">
+                                        FC
+                                    </option>
+
+                                    <option value="HR">
+                                        HR
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <!-- POSITION -->
+
+                            <div class="col-12">
+
+                                <label class="form-label">
+                                    Position
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="editUserPosition"
+                                    name="position"
+                                    class="form-control"
+                                >
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- FOOTER -->
+
+                <div class="modal-footer">
+
+                    <button
+                        type="button"
+                        class="btn btn-light"
+                        data-bs-dismiss="modal"
+                    >
+                        Cancel
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="btn btn-warning"
+                    >
+
+                        <i class="fa-solid fa-floppy-disk me-1"></i>
+
+                        Save Changes
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ========================================
+     DELETE USER MODAL
+======================================== -->
+
+<div
+    class="modal fade"
+    id="deleteUserModal"
+    tabindex="-1"
+    aria-labelledby="deleteUserModalLabel"
+    aria-hidden="true"
+>
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <form
+                method="POST"
+                id="deleteUserForm"
+            >
+
+
+                <!-- HEADER -->
+
+                <div class="modal-header">
+
+                    <div>
+
+                        <h5
+                            class="modal-title"
+                            id="deleteUserModalLabel"
+                        >
+                            Remove User
+                        </h5>
+
+                        <p class="modal-subtitle mb-0">
+                            Remove this record from the directory
+                        </p>
+
+                    </div>
+
+
+                    <button
+                        type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="Close"
+                    ></button>
+
+                </div>
+
+
+                <!-- BODY -->
+
+                <div class="modal-body">
+
+                    <div class="user-delete-message">
+
+                        <div class="user-delete-icon">
+
+                            <i class="fa-solid fa-user-minus"></i>
+
+                        </div>
+
+
+                        <div>
+
+                            <h6>
+                                Remove this user?
+                            </h6>
+
+                            <p>
+                                This will permanently remove the directory
+                                record from AssetTrack.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="user-delete-details">
+
+                        <div>
+
+                            <small>
+                                User
+                            </small>
+
+                            <strong id="deleteUserName">
+                                User
+                            </strong>
+
+                        </div>
+
+
+                        <div>
+
+                            <small>
+                                Email Address
+                            </small>
+
+                            <strong id="deleteUserEmail">
+                                -
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- FOOTER -->
+
+                <div class="modal-footer">
+
+                    <button
+                        type="button"
+                        class="btn btn-light"
+                        data-bs-dismiss="modal"
+                    >
+                        Cancel
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="btn btn-danger"
+                    >
+
+                        <i class="fa-solid fa-trash me-1"></i>
+
+                        Remove User
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ========================================
+     USER PAGE JAVASCRIPT
+======================================== -->
+
+<script>
+document.addEventListener(
+    "DOMContentLoaded",
+    function () {
+
+        // ========================================
+        // ELEMENTS
+        // ========================================
+
+        const userTable =
+            document.getElementById(
+                "userTable"
+            );
+
+        const userSearch =
+            document.getElementById(
+                "userSearch"
+            );
+
+        const facilityFilter =
+            document.getElementById(
+                "userFacilityFilter"
+            );
+
+        const functionFilter =
+            document.getElementById(
+                "userFunctionFilter"
+            );
+
+        const statusFilter =
+            document.getElementById(
+                "userStatusFilter"
+            );
+
+        const clearFiltersButton =
+            document.getElementById(
+                "clearUserFilters"
+            );
+
+        const visibleUserCount =
+            document.getElementById(
+                "visibleUserCount"
+            );
+
+        const noResultsRow =
+            document.getElementById(
+                "userNoResults"
+            );
+
+
+        // ========================================
+        // USER FILTERS
+        // ========================================
+
+        function filterUsers() {
+
+            if (!userTable) {
+                return;
+            }
+
+
+            const rows =
+                userTable.querySelectorAll(
+                    "tbody tr.user-row"
+                );
+
+
+            const searchValue =
+                userSearch
+                    ? userSearch.value
+                        .trim()
+                        .toLowerCase()
+                    : "";
+
+
+            const facilityValue =
+                facilityFilter
+                    ? facilityFilter.value
+                        .trim()
+                        .toUpperCase()
+                    : "";
+
+
+            const functionValue =
+                functionFilter
+                    ? functionFilter.value
+                        .trim()
+                        .toUpperCase()
+                    : "";
+
+
+            const statusValue =
+                statusFilter
+                    ? statusFilter.value
+                        .trim()
+                        .toUpperCase()
+                    : "";
+
+
+            let visibleCount = 0;
+
+
+            rows.forEach(
+                function (row) {
+
+                    const rowText =
+                        row.textContent
+                            .toLowerCase();
+
+
+                    const rowFacility =
+                        (
+                            row.dataset.facility
+                            || ""
+                        ).toUpperCase();
+
+
+                    const rowFunction =
+                        (
+                            row.dataset.function
+                            || ""
+                        ).toUpperCase();
+
+
+                    const rowStatus =
+                        (
+                            row.dataset.status
+                            || ""
+                        ).toUpperCase();
+
+
+                    const matchesSearch =
+                        !searchValue
+                        || rowText.includes(
+                            searchValue
+                        );
+
+
+                    const matchesFacility =
+                        !facilityValue
+                        || rowFacility
+                            === facilityValue;
+
+
+                    const matchesFunction =
+                        !functionValue
+                        || rowFunction
+                            === functionValue;
+
+
+                    const matchesStatus =
+                        !statusValue
+                        || rowStatus
+                            === statusValue;
+
+
+                    const visible =
+                        matchesSearch
+                        && matchesFacility
+                        && matchesFunction
+                        && matchesStatus;
+
+
+                    row.style.display =
+                        visible
+                            ? ""
+                            : "none";
+
+
+                    if (visible) {
+                        visibleCount++;
+                    }
+
+                }
+            );
+
+
+            if (visibleUserCount) {
+
+                visibleUserCount.textContent =
+                    visibleCount;
+
+            }
+
+
+            if (noResultsRow) {
+
+                noResultsRow.style.display =
+                    (
+                        rows.length > 0
+                        && visibleCount === 0
+                    )
+                        ? ""
+                        : "none";
+
+            }
+
+        }
+
+
+        if (userSearch) {
+
+            userSearch.addEventListener(
+                "input",
+                filterUsers
+            );
+
+        }
+
+
+        [
+            facilityFilter,
+            functionFilter,
+            statusFilter
+        ].forEach(
+            function (filter) {
+
+                if (!filter) {
+                    return;
+                }
+
+
+                filter.addEventListener(
+                    "change",
+                    filterUsers
+                );
+
+            }
+        );
+
+
+        if (clearFiltersButton) {
+
+            clearFiltersButton.addEventListener(
+                "click",
+                function () {
+
+                    if (userSearch) {
+                        userSearch.value = "";
+                    }
+
+                    if (facilityFilter) {
+                        facilityFilter.value = "";
+                    }
+
+                    if (functionFilter) {
+                        functionFilter.value = "";
+                    }
+
+                    if (statusFilter) {
+                        statusFilter.value = "";
+                    }
+
+
+                    filterUsers();
+
+                }
+            );
+
+        }
+
+
+        // ========================================
+        // EDIT USER
+        // ========================================
+
+        const editUserForm =
+            document.getElementById(
+                "editUserForm"
+            );
+
+
+        document.querySelectorAll(
+            ".edit-user-button"
+        ).forEach(
+            function (button) {
+
+                button.addEventListener(
+                    "click",
+                    function () {
+
+                        const userId =
+                            button.dataset.id
+                            || "";
+
+
+                        if (editUserForm) {
+
+                            editUserForm.action =
+                                `/users/${userId}/edit`;
+
+                        }
+
+
+                        const values = {
+                            editUserEmployeeId:
+                                button.dataset
+                                    .employeeId
+                                || "",
+
+                            editUserName:
+                                button.dataset
+                                    .name
+                                || "",
+
+                            editUserEmail:
+                                button.dataset
+                                    .email
+                                || "",
+
+                            editUserFacility:
+                                button.dataset
+                                    .facility
+                                || "",
+
+                            editUserFunction:
+                                button.dataset
+                                    .function
+                                || "",
+
+                            editUserPosition:
+                                button.dataset
+                                    .position
+                                || "",
+
+                            editUserStatus:
+                                button.dataset
+                                    .status
+                                || "ACTIVE"
+                        };
+
+
+                        Object.entries(
+                            values
+                        ).forEach(
+                            function (
+                                [
+                                    elementId,
+                                    value
+                                ]
+                            ) {
+
+                                const element =
+                                    document
+                                        .getElementById(
+                                            elementId
+                                        );
+
+
+                                if (element) {
+
+                                    element.value =
+                                        value;
+
+                                }
+
+                            }
+                        );
+
+
+                        const subtitle =
+                            document.getElementById(
+                                "editUserSubtitle"
+                            );
+
+
+                        if (subtitle) {
+
+                            subtitle.textContent =
+                                button.dataset.name
+                                || "Update user information";
+
+                        }
+
+                    }
+                );
+
+            }
+        );
+
+
+        // ========================================
+        // DELETE USER
+        // ========================================
+
+        const deleteUserForm =
+            document.getElementById(
+                "deleteUserForm"
+            );
+
+
+        document.querySelectorAll(
+            ".delete-user-button"
+        ).forEach(
+            function (button) {
+
+                button.addEventListener(
+                    "click",
+                    function () {
+
+                        const userId =
+                            button.dataset.id
+                            || "";
+
+
+                        const userName =
+                            button.dataset.name
+                            || "User";
+
+
+                        const userEmail =
+                            button.dataset.email
+                            || "-";
+
+
+                        if (deleteUserForm) {
+
+                            deleteUserForm.action =
+                                `/users/${userId}/delete`;
+
+                        }
+
+
+                        const nameElement =
+                            document.getElementById(
+                                "deleteUserName"
+                            );
+
+
+                        const emailElement =
+                            document.getElementById(
+                                "deleteUserEmail"
+                            );
+
+
+                        if (nameElement) {
+
+                            nameElement.textContent =
+                                userName;
+
+                        }
+
+
+                        if (emailElement) {
+
+                            emailElement.textContent =
+                                userEmail;
+
+                        }
+
+                    }
+                );
+
+            }
+        );
+
+
+        // ========================================
+        // RESET ADD USER FORM
+        // ========================================
+
+        const addUserModal =
+            document.getElementById(
+                "addUserModal"
+            );
+
+
+        if (addUserModal) {
+
+            addUserModal.addEventListener(
+                "hidden.bs.modal",
+                function () {
+
+                    const addUserForm =
+                        document.getElementById(
+                            "addUserForm"
+                        );
+
+
+                    if (addUserForm) {
+
+                        addUserForm.reset();
+
+                    }
+
+                }
+            );
+
+        }
+
+    }
+);
+</script>
+
+
 {% endblock %}

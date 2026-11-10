@@ -1,0 +1,864 @@
+<!-- ========================================
+     EDIT DESKTOP MODAL
+======================================== -->
+
+<div
+    class="modal fade"
+    id="editDesktopModal"
+    tabindex="-1"
+    aria-labelledby="editDesktopModalLabel"
+    aria-hidden="true"
+>
+
+    <div class="modal-dialog modal-xl modal-dialog-scrollable modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <form
+                method="POST"
+                id="editDesktopForm"
+            >
+
+                <!-- ========================================
+                     MODAL HEADER
+                ======================================== -->
+
+                <div class="modal-header">
+
+                    <div>
+
+                        <h5
+                            class="modal-title"
+                            id="editDesktopModalLabel"
+                        >
+                            Edit Desktop
+                        </h5>
+
+                        <p
+                            class="modal-subtitle mb-0"
+                            id="editDesktopSubtitle"
+                        >
+                            Update desktop inventory record
+                        </p>
+
+                    </div>
+
+
+                    <button
+                        type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="Close"
+                    ></button>
+
+                </div>
+
+
+                <!-- ========================================
+                     MODAL BODY
+                ======================================== -->
+
+                <div class="modal-body">
+
+
+                    <!-- ========================================
+                         ASSIGNMENT INFORMATION
+                    ======================================== -->
+
+                    <div class="form-section">
+
+                        <h6 class="form-section-title">
+
+                            <i class="fa-solid fa-building-user me-2"></i>
+
+                            Assignment Information
+
+                        </h6>
+
+
+                        <div class="row g-3">
+
+
+                            <!-- STATUS -->
+
+                            <div class="col-md-4">
+
+                                <label class="form-label">
+                                    Status
+                                </label>
+
+                                <select
+                                    id="editDesktopStatus"
+                                    name="status"
+                                    class="form-select"
+                                >
+
+                                    <option value="">
+                                        Select status
+                                    </option>
+
+                                    <option value="Active">
+                                        Active
+                                    </option>
+
+                                    <option value="Buffer Unit">
+                                        Buffer Unit
+                                    </option>
+
+                                    <option value="For Deployment">
+                                        For Deployment
+                                    </option>
+
+                                    <option value="Inactive">
+                                        Inactive
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <!-- FACILITY -->
+
+                            <div class="col-md-4">
+
+                                <label class="form-label">
+                                    Facility
+                                </label>
+
+                                <select
+                                    id="editDesktopFacility"
+                                    name="facility"
+                                    class="form-select"
+                                >
+
+                                    <option value="">
+                                        Select facility
+                                    </option>
+
+                                    <option value="CO">CHO</option>
+                                    <option value="DXM">DXM</option>
+                                    <option value="DXO">DXO</option>
+                                    <option value="DXS">DXS</option>
+                                    <option value="DML">DML</option>
+                                    <option value="CKF">CKF</option>
+                                    <option value="FSB">FSB</option>
+                                    <option value="DXC">DXC</option>
+                                    <option value="CEB">CEB</option>
+                                    <option value="GTW">GTW</option>
+
+                                </select>
+
+                            </div>
+
+
+                            <!-- FUNCTION -->
+
+                            <div class="col-md-4">
+
+                                <label class="form-label">
+                                    Function
+                                </label>
+
+                                <select
+                                    id="editDesktopFunction"
+                                    name="function"
+                                    class="form-select"
+                                >
+
+                                    <option value="">
+                                        Select function
+                                    </option>
+
+                                    <option value="IT">
+                                        IT
+                                    </option>
+
+                                    <option value="Commercial">
+                                        Commercial
+                                    </option>
+
+                                    <option value="Operations">
+                                        Operations
+                                    </option>
+
+                                    <option value="CS">
+                                        CS
+                                    </option>
+
+                                    <option value="FC">
+                                        FC
+                                    </option>
+
+                                    <option value="HR">
+                                        HR
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ========================================
+                         DEVICE INFORMATION
+                    ======================================== -->
+
+                    <div class="form-section">
+
+                        <h6 class="form-section-title">
+
+                            <i class="fa-solid fa-desktop me-2"></i>
+
+                            Device Information
+
+                        </h6>
+
+
+                        <div class="row g-3">
+
+
+                            <!-- MODEL -->
+
+                            <div class="col-md-6">
+
+                                <label class="form-label">
+                                    Model
+                                </label>
+
+                                <input
+                                    id="editDesktopModel"
+                                    name="model"
+                                    class="form-control"
+                                    type="text"
+                                >
+
+                            </div>
+
+
+                            <!-- SERIAL NUMBER -->
+
+                            <div class="col-md-6">
+
+                                <label class="form-label">
+
+                                    Serial Number
+
+                                    <span class="text-danger">
+                                        *
+                                    </span>
+
+                                </label>
+
+                                <input
+                                    id="editDesktopSerial"
+                                    name="serial_number"
+                                    class="form-control"
+                                    type="text"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <!-- COMPUTER NAME -->
+
+                            <div class="col-md-6">
+
+                                <label class="form-label">
+                                    Computer Name
+                                </label>
+
+                                <input
+                                    id="editDesktopComputer"
+                                    name="computer_name"
+                                    class="form-control"
+                                    type="text"
+                                >
+
+                            </div>
+
+
+                            <!-- PO NUMBER -->
+
+                            <div class="col-md-6">
+
+                                <label class="form-label">
+                                    PO Number
+                                </label>
+
+                                <input
+                                    id="editDesktopPO"
+                                    name="po_number"
+                                    class="form-control"
+                                    type="text"
+                                >
+
+                            </div>
+
+
+                            <!-- ACQUISITION DATE -->
+
+                            <div class="col-md-4">
+
+                                <label class="form-label">
+                                    Acquisition Date
+                                </label>
+
+                                <input
+                                    id="editDesktopAcquisition"
+                                    name="acquisition_date"
+                                    class="form-control"
+                                    type="date"
+                                >
+
+                            </div>
+
+
+                            <!-- EOL DATE -->
+
+                            <div class="col-md-4">
+
+                                <label class="form-label">
+                                    EOL Date
+                                </label>
+
+                                <input
+                                    id="editDesktopEOL"
+                                    name="eol_date"
+                                    class="form-control"
+                                    type="date"
+                                >
+
+                            </div>
+
+
+                            <!-- AD -->
+
+                            <div class="col-md-4">
+
+                                <label class="form-label">
+                                    AD
+                                </label>
+
+                                <input
+                                    id="editDesktopAD"
+                                    name="ad"
+                                    class="form-control"
+                                    type="text"
+                                >
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ========================================
+                         SHARED USERS
+                    ======================================== -->
+
+                    <div class="form-section">
+
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+
+                            <div>
+
+                                <h6 class="form-section-title mb-1">
+
+                                    <i class="fa-solid fa-users me-2"></i>
+
+                                    Shared Users
+
+                                </h6>
+
+                                <small class="text-muted">
+                                    Manage users who regularly share this desktop.
+                                </small>
+
+                            </div>
+
+
+                            <button
+                                type="button"
+                                class="btn btn-sm btn-outline-secondary"
+                                id="editAddDesktopUserButton"
+                            >
+
+                                <i class="fa-solid fa-plus me-1"></i>
+
+                                Add User
+
+                            </button>
+
+                        </div>
+
+
+                        <div id="editDesktopUserList">
+
+                            <div
+                                class="accessory-empty-state"
+                                id="editDesktopUserEmptyState"
+                            >
+
+                                <i class="fa-solid fa-users"></i>
+
+                                <span>
+                                    No shared users added
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ========================================
+                         ACCESSORIES
+                    ======================================== -->
+
+                    <div class="form-section">
+
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+
+                            <div>
+
+                                <h6 class="form-section-title mb-1">
+
+                                    <i class="fa-solid fa-plug me-2"></i>
+
+                                    Accessories
+
+                                </h6>
+
+                                <small class="text-muted">
+                                    Manage accessories bundled with this desktop.
+                                </small>
+
+                            </div>
+
+
+                            <button
+                                type="button"
+                                class="btn btn-sm btn-outline-secondary"
+                                id="editAddDesktopAccessoryButton"
+                            >
+
+                                <i class="fa-solid fa-plus me-1"></i>
+
+                                Add Accessory
+
+                            </button>
+
+                        </div>
+
+
+                        <div id="editDesktopAccessoryList">
+
+                            <div
+                                class="accessory-empty-state"
+                                id="editDesktopAccessoryEmptyState"
+                            >
+
+                                <i class="fa-solid fa-plug-circle-plus"></i>
+
+                                <span>
+                                    No accessories added
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ========================================
+                         ADDITIONAL INFORMATION
+                    ======================================== -->
+
+                    <div class="form-section">
+
+                        <h6 class="form-section-title">
+
+                            <i class="fa-solid fa-circle-info me-2"></i>
+
+                            Additional Information
+
+                        </h6>
+
+
+                        <div class="row g-3">
+
+
+                            <!-- COMMENTS -->
+
+                            <div class="col-md-12">
+
+                                <label class="form-label">
+                                    Comments
+                                </label>
+
+                                <textarea
+                                    id="editDesktopComments"
+                                    name="comments"
+                                    class="form-control"
+                                    rows="2"
+                                ></textarea>
+
+                            </div>
+
+
+                            <!-- REMARKS -->
+
+                            <div class="col-md-12">
+
+                                <label class="form-label">
+                                    Remarks
+                                </label>
+
+                                <textarea
+                                    id="editDesktopRemarks"
+                                    name="remarks"
+                                    class="form-control"
+                                    rows="3"
+                                ></textarea>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ========================================
+                     MODAL FOOTER
+                ======================================== -->
+
+                <div class="modal-footer d-flex justify-content-between">
+
+                    <button
+                        type="button"
+                        class="btn btn-outline-danger"
+                        id="archiveDesktopButton"
+                    >
+
+                        <i class="fa-solid fa-box-archive me-1"></i>
+
+                        Archive Desktop
+
+                    </button>
+
+
+                    <div class="d-flex gap-2">
+
+                        <button
+                            type="button"
+                            class="btn btn-light"
+                            data-bs-dismiss="modal"
+                        >
+                            Cancel
+                        </button>
+
+
+                        <button
+                            type="button"
+                            class="btn btn-warning"
+                            id="reviewDesktopChangesButton"
+                        >
+
+                            <i class="fa-solid fa-floppy-disk me-1"></i>
+
+                            Save Changes
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ========================================
+     ARCHIVE DESKTOP CONFIRMATION MODAL
+======================================== -->
+
+<div
+    class="modal fade"
+    id="archiveDesktopConfirmModal"
+    tabindex="-1"
+    aria-labelledby="archiveDesktopConfirmModalLabel"
+    aria-hidden="true"
+>
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <form
+                method="POST"
+                id="archiveDesktopForm"
+            >
+
+                <div class="modal-header">
+
+                    <div>
+
+                        <h5
+                            class="modal-title"
+                            id="archiveDesktopConfirmModalLabel"
+                        >
+                            Archive Desktop
+                        </h5>
+
+                        <p class="modal-subtitle mb-0">
+                            Confirm asset archival
+                        </p>
+
+                    </div>
+
+
+                    <button
+                        type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="Close"
+                    ></button>
+
+                </div>
+
+
+                <div class="modal-body">
+
+                    <div class="alert alert-warning mb-3">
+
+                        <i class="fa-solid fa-triangle-exclamation me-2"></i>
+
+                        This desktop will be removed from the active inventory,
+                        but its record will remain in AssetTrack.
+
+                    </div>
+
+
+                    <div class="mb-3">
+
+                        <small class="text-muted d-block">
+                            Asset
+                        </small>
+
+                        <strong id="archiveDesktopConfirmModel">
+                            Desktop
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <small class="text-muted d-block">
+                            Serial Number
+                        </small>
+
+                        <strong id="archiveDesktopConfirmSerial">
+                            -
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="modal-footer">
+
+                    <button
+                        type="button"
+                        class="btn btn-light"
+                        data-bs-dismiss="modal"
+                    >
+                        Cancel
+                    </button>
+
+
+                    <button
+                        type="submit"
+                        class="btn btn-danger"
+                    >
+
+                        <i class="fa-solid fa-box-archive me-1"></i>
+
+                        Yes, Archive Desktop
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ========================================
+     SAVE DESKTOP CHANGES CONFIRMATION
+======================================== -->
+
+<div
+    class="modal fade"
+    id="saveDesktopConfirmModal"
+    tabindex="-1"
+    aria-labelledby="saveDesktopConfirmModalLabel"
+    aria-hidden="true"
+>
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <div>
+
+                    <h5
+                        class="modal-title"
+                        id="saveDesktopConfirmModalLabel"
+                    >
+                        Save Changes
+                    </h5>
+
+                    <p class="modal-subtitle mb-0">
+                        Confirm desktop inventory update
+                    </p>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                    aria-label="Close"
+                ></button>
+
+            </div>
+
+
+            <div class="modal-body">
+
+                <div class="save-confirm-message">
+
+                    <div class="save-confirm-icon">
+
+                        <i class="fa-solid fa-floppy-disk"></i>
+
+                    </div>
+
+
+                    <div>
+
+                        <h6>
+                            Save changes to this desktop?
+                        </h6>
+
+                        <p>
+                            The desktop record, shared users, and accessories
+                            will be updated. Important changes will be recorded
+                            in the Audit Log.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="save-confirm-details">
+
+                    <div>
+
+                        <small>
+                            Model
+                        </small>
+
+                        <strong id="saveDesktopConfirmModel">
+                            -
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <small>
+                            Serial Number
+                        </small>
+
+                        <strong id="saveDesktopConfirmSerial">
+                            -
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <small>
+                            Facility
+                        </small>
+
+                        <strong id="saveDesktopConfirmFacility">
+                            -
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="modal-footer">
+
+                <button
+                    type="button"
+                    class="btn btn-light"
+                    id="cancelDesktopSaveButton"
+                >
+                    Cancel
+                </button>
+
+
+                <button
+                    type="button"
+                    class="btn btn-warning"
+                    id="confirmDesktopSaveButton"
+                >
+
+                    <i class="fa-solid fa-check me-1"></i>
+
+                    Yes, Save Changes
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

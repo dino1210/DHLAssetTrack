@@ -1,16 +1,1717 @@
 {% extends "base.html" %}
 
-{% block title %}Desktops | DHL AssetTrack{% endblock %}
 
-{% block header %}
-<div>
-    <h2 class="page-title">Reports</h2>
-    <p class="page-subtitle">Asset Reports</p>
-</div>
+{% block title %}
+Reports | DHL AssetTrack
 {% endblock %}
 
-{% block content %}
-<div class="content-card">
-    Di pa gawa hahaha
+
+{% block header %}
+
+<div>
+
+    <h2 class="page-title">
+        Reports
+    </h2>
+
+    <p class="page-subtitle">
+        Inventory overview and asset reporting
+    </p>
+
 </div>
+
+{% endblock %}
+
+
+{% block content %}
+
+
+<!-- ========================================
+     REPORT SUMMARY
+======================================== -->
+
+<div class="row g-3 mb-4">
+
+
+    <!-- TOTAL ASSETS -->
+
+    <div class="col-xl-3 col-md-6">
+
+        <div class="summary-card">
+
+            <div class="summary-icon total">
+
+                <i class="fa-solid fa-boxes-stacked"></i>
+
+            </div>
+
+
+            <div class="summary-details">
+
+                <span class="summary-label">
+                    Active Assets
+                </span>
+
+                <h2 class="summary-number">
+                    {{ counts.total or 0 }}
+                </h2>
+
+                <span class="summary-description">
+                    Current inventory
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- LAPTOPS -->
+
+    <div class="col-xl-3 col-md-6">
+
+        <div class="summary-card">
+
+            <div class="summary-icon laptop">
+
+                <i class="fa-solid fa-laptop"></i>
+
+            </div>
+
+
+            <div class="summary-details">
+
+                <span class="summary-label">
+                    Laptops
+                </span>
+
+                <h2 class="summary-number">
+                    {{ counts.laptops or 0 }}
+                </h2>
+
+                <span class="summary-description">
+                    Active laptop assets
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- DESKTOPS -->
+
+    <div class="col-xl-3 col-md-6">
+
+        <div class="summary-card">
+
+            <div class="summary-icon desktop">
+
+                <i class="fa-solid fa-desktop"></i>
+
+            </div>
+
+
+            <div class="summary-details">
+
+                <span class="summary-label">
+                    Desktops
+                </span>
+
+                <h2 class="summary-number">
+                    {{ counts.desktops or 0 }}
+                </h2>
+
+                <span class="summary-description">
+                    Active desktop assets
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ARCHIVED -->
+
+    <div class="col-xl-3 col-md-6">
+
+        <div class="summary-card">
+
+            <div class="summary-icon report-archive-icon">
+
+                <i class="fa-solid fa-box-archive"></i>
+
+            </div>
+
+
+            <div class="summary-details">
+
+                <span class="summary-label">
+                    Archived
+                </span>
+
+                <h2 class="summary-number">
+                    {{ archived_count or 0 }}
+                </h2>
+
+                <span class="summary-description">
+                    Removed from active inventory
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ========================================
+     REPORT CONTROLS
+======================================== -->
+
+<div class="content-card report-control-card mb-4">
+
+    <div class="report-control-header">
+
+        <div>
+
+            <h3>
+                Inventory Reports
+            </h3>
+
+            <p class="toolbar-subtitle">
+                Explore the current AssetTrack inventory
+            </p>
+
+        </div>
+
+
+        <div class="report-toolbar-actions">
+
+            <button
+                type="button"
+                class="btn btn-light"
+                id="printReportButton"
+            >
+
+                <i class="fa-solid fa-print me-1"></i>
+
+                Print
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- REPORT TABS -->
+
+    <div class="report-tabs">
+
+        <button
+            type="button"
+            class="report-tab active"
+            data-report-tab="overview"
+        >
+
+            <i class="fa-solid fa-chart-pie"></i>
+
+            Overview
+
+        </button>
+
+
+        <button
+            type="button"
+            class="report-tab"
+            data-report-tab="inventory"
+        >
+
+            <i class="fa-solid fa-list"></i>
+
+            Inventory
+
+        </button>
+
+
+        <button
+            type="button"
+            class="report-tab"
+            data-report-tab="eol"
+        >
+
+            <i class="fa-regular fa-calendar-xmark"></i>
+
+            EOL Report
+
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- ========================================
+     OVERVIEW REPORT
+======================================== -->
+
+<div
+    class="report-section active"
+    id="report-overview"
+>
+
+
+    <div class="row g-4">
+
+
+        <!-- ========================================
+             INVENTORY BY FACILITY
+        ======================================== -->
+
+        <div class="col-xl-7">
+
+            <div class="content-card report-card">
+
+                <div class="report-card-header">
+
+                    <div>
+
+                        <h3>
+                            Inventory by Facility
+                        </h3>
+
+                        <p>
+                            Distribution of active assets
+                        </p>
+
+                    </div>
+
+
+                    <div class="report-card-icon facility-icon">
+
+                        <i class="fa-solid fa-building"></i>
+
+                    </div>
+
+                </div>
+
+
+                <div class="report-list">
+
+                    {% if facilities %}
+
+                        {% set max_facility = facilities[0].total %}
+
+                        {% for facility in facilities %}
+
+                        <div class="report-stat-row">
+
+                            <div class="report-stat-heading">
+
+                                <div>
+
+                                    <strong>
+                                        {{ facility.facility }}
+                                    </strong>
+
+                                    <small>
+                                        {{ facility.total }}
+                                        asset{% if facility.total != 1 %}s{% endif %}
+                                    </small>
+
+                                </div>
+
+
+                                {% if counts.total > 0 %}
+
+                                <span>
+                                    {{
+                                        (
+                                            facility.total
+                                            /
+                                            counts.total
+                                            *
+                                            100
+                                        )
+                                        | round(0)
+                                        | int
+                                    }}%
+                                </span>
+
+                                {% endif %}
+
+                            </div>
+
+
+                            <div class="report-progress">
+
+                                <div
+                                    class="report-progress-bar facility"
+                                    style="
+                                        width:
+                                        {% if max_facility > 0 %}
+                                        {{
+                                            (
+                                                facility.total
+                                                /
+                                                max_facility
+                                                *
+                                                100
+                                            )
+                                            | round(0)
+                                            | int
+                                        }}%
+                                        {% else %}
+                                        0%
+                                        {% endif %}
+                                    "
+                                ></div>
+
+                            </div>
+
+                        </div>
+
+                        {% endfor %}
+
+
+                    {% else %}
+
+                    <div class="report-empty">
+
+                        <i class="fa-solid fa-building"></i>
+
+                        <strong>
+                            No facility data
+                        </strong>
+
+                        <span>
+                            Facility information will appear here
+                            when assets are assigned.
+                        </span>
+
+                    </div>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ========================================
+             INVENTORY BY STATUS
+        ======================================== -->
+
+        <div class="col-xl-5">
+
+            <div class="content-card report-card">
+
+                <div class="report-card-header">
+
+                    <div>
+
+                        <h3>
+                            Inventory by Status
+                        </h3>
+
+                        <p>
+                            Current availability breakdown
+                        </p>
+
+                    </div>
+
+
+                    <div class="report-card-icon status-icon">
+
+                        <i class="fa-solid fa-chart-simple"></i>
+
+                    </div>
+
+                </div>
+
+
+                <div class="report-status-list">
+
+                    {% if statuses %}
+
+                        {% for item in statuses %}
+
+                        <div class="report-status-row">
+
+                            <div class="report-status-name">
+
+                                {% set status =
+                                    item.status
+                                    | upper
+                                %}
+
+
+                                {% if status == "ACTIVE" %}
+
+                                <span class="report-status-dot active"></span>
+
+
+                                {% elif status == "BUFFER UNIT" %}
+
+                                <span class="report-status-dot buffer"></span>
+
+
+                                {% elif status == "FOR DEPLOYMENT" %}
+
+                                <span class="report-status-dot deployment"></span>
+
+
+                                {% else %}
+
+                                <span class="report-status-dot inactive"></span>
+
+                                {% endif %}
+
+
+                                <span>
+                                    {{ item.status|title }}
+                                </span>
+
+                            </div>
+
+
+                            <div class="report-status-value">
+
+                                <strong>
+                                    {{ item.total }}
+                                </strong>
+
+                                {% if counts.total > 0 %}
+
+                                <small>
+                                    {{
+                                        (
+                                            item.total
+                                            /
+                                            counts.total
+                                            *
+                                            100
+                                        )
+                                        | round(0)
+                                        | int
+                                    }}%
+                                </small>
+
+                                {% endif %}
+
+                            </div>
+
+                        </div>
+
+                        {% endfor %}
+
+
+                    {% else %}
+
+                    <div class="report-empty">
+
+                        <i class="fa-solid fa-chart-simple"></i>
+
+                        <strong>
+                            No status data
+                        </strong>
+
+                    </div>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ========================================
+         DEVICE DISTRIBUTION
+    ======================================== -->
+
+    <div class="content-card report-device-card mt-4">
+
+        <div class="report-card-header">
+
+            <div>
+
+                <h3>
+                    Device Distribution
+                </h3>
+
+                <p>
+                    Laptop and Desktop share of active inventory
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="report-device-grid">
+
+
+            <!-- LAPTOP -->
+
+            <div class="report-device-item">
+
+                <div class="report-device-icon laptop">
+
+                    <i class="fa-solid fa-laptop"></i>
+
+                </div>
+
+
+                <div class="report-device-content">
+
+                    <div class="report-device-heading">
+
+                        <div>
+
+                            <strong>
+                                Laptops
+                            </strong>
+
+                            <small>
+                                {{ counts.laptops or 0 }}
+                                assets
+                            </small>
+
+                        </div>
+
+
+                        {% if counts.total > 0 %}
+
+                        <strong>
+                            {{
+                                (
+                                    counts.laptops
+                                    /
+                                    counts.total
+                                    *
+                                    100
+                                )
+                                | round(0)
+                                | int
+                            }}%
+                        </strong>
+
+                        {% else %}
+
+                        <strong>
+                            0%
+                        </strong>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <div class="report-progress">
+
+                        <div
+                            class="report-progress-bar laptop"
+                            style="
+                                width:
+                                {% if counts.total > 0 %}
+                                {{
+                                    (
+                                        counts.laptops
+                                        /
+                                        counts.total
+                                        *
+                                        100
+                                    )
+                                    | round(0)
+                                    | int
+                                }}%
+                                {% else %}
+                                0%
+                                {% endif %}
+                            "
+                        ></div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- DESKTOP -->
+
+            <div class="report-device-item">
+
+                <div class="report-device-icon desktop">
+
+                    <i class="fa-solid fa-desktop"></i>
+
+                </div>
+
+
+                <div class="report-device-content">
+
+                    <div class="report-device-heading">
+
+                        <div>
+
+                            <strong>
+                                Desktops
+                            </strong>
+
+                            <small>
+                                {{ counts.desktops or 0 }}
+                                assets
+                            </small>
+
+                        </div>
+
+
+                        {% if counts.total > 0 %}
+
+                        <strong>
+                            {{
+                                (
+                                    counts.desktops
+                                    /
+                                    counts.total
+                                    *
+                                    100
+                                )
+                                | round(0)
+                                | int
+                            }}%
+                        </strong>
+
+                        {% else %}
+
+                        <strong>
+                            0%
+                        </strong>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <div class="report-progress">
+
+                        <div
+                            class="report-progress-bar desktop"
+                            style="
+                                width:
+                                {% if counts.total > 0 %}
+                                {{
+                                    (
+                                        counts.desktops
+                                        /
+                                        counts.total
+                                        *
+                                        100
+                                    )
+                                    | round(0)
+                                    | int
+                                }}%
+                                {% else %}
+                                0%
+                                {% endif %}
+                            "
+                        ></div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ========================================
+     INVENTORY REPORT
+======================================== -->
+
+<div
+    class="report-section"
+    id="report-inventory"
+>
+
+
+    <div class="content-card report-inventory-card">
+
+
+        <!-- TOOLBAR -->
+
+        <div class="report-inventory-toolbar">
+
+            <div>
+
+                <h3>
+                    Active Inventory
+                </h3>
+
+                <p class="toolbar-subtitle">
+
+                    <span id="reportVisibleCount">
+                        {{ counts.total or 0 }}
+                    </span>
+
+                    asset{% if counts.total != 1 %}s{% endif %}
+
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- FILTERS -->
+
+        <div class="report-filter-bar">
+
+
+            <div class="inventory-search report-search">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input
+                    type="text"
+                    id="reportSearch"
+                    placeholder="Search serial, model, computer name, assignee..."
+                    autocomplete="off"
+                >
+
+            </div>
+
+
+            <select
+                id="reportTypeFilter"
+                class="form-select inventory-filter-select"
+            >
+
+                <option value="">
+                    All Asset Types
+                </option>
+
+                <option value="LAPTOP">
+                    Laptops
+                </option>
+
+                <option value="DESKTOP">
+                    Desktops
+                </option>
+
+            </select>
+
+
+            <select
+                id="reportFacilityFilter"
+                class="form-select inventory-filter-select"
+            >
+
+                <option value="">
+                    All Facilities
+                </option>
+
+                {% for facility in facilities %}
+
+                <option value="{{ facility.facility }}">
+                    {{ facility.facility }}
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+
+            <select
+                id="reportStatusFilter"
+                class="form-select inventory-filter-select"
+            >
+
+                <option value="">
+                    All Statuses
+                </option>
+
+                {% for status in statuses %}
+
+                <option value="{{ status.status }}">
+                    {{ status.status|title }}
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+
+            <button
+                type="button"
+                class="btn btn-light"
+                id="clearReportFilters"
+            >
+
+                <i class="fa-solid fa-xmark me-1"></i>
+
+                Clear
+
+            </button>
+
+        </div>
+
+
+        <!-- TABLE -->
+
+        <div class="table-responsive">
+
+            <table class="table inventory-table report-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            Type
+                        </th>
+
+                        <th>
+                            Serial Number
+                        </th>
+
+                        <th>
+                            Model
+                        </th>
+
+                        <th>
+                            Computer Name
+                        </th>
+
+                        <th>
+                            Facility
+                        </th>
+
+                        <th>
+                            Function
+                        </th>
+
+                        <th>
+                            Status
+                        </th>
+
+                        <th>
+                            Assignee
+                        </th>
+
+                        <th></th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody id="reportInventoryBody">
+
+
+                    <!-- LAPTOPS -->
+
+                    {% for asset in laptops %}
+
+                    <tr
+                        class="report-inventory-row"
+                        data-type="LAPTOP"
+                        data-facility="{{ asset.facility or '' }}"
+                        data-status="{{ asset.status or '' }}"
+                    >
+
+                        <td>
+
+                            <span class="report-type-badge laptop">
+
+                                <i class="fa-solid fa-laptop"></i>
+
+                                Laptop
+
+                            </span>
+
+                        </td>
+
+
+                        <td class="serial-number">
+                            {{ asset.serial_number or "-" }}
+                        </td>
+
+
+                        <td>
+                            {{ asset.model or "-" }}
+                        </td>
+
+
+                        <td class="serial-number">
+                            {{ asset.computer_name or "-" }}
+                        </td>
+
+
+                        <td>
+
+                            {% if asset.facility %}
+
+                            <span class="facility-badge">
+                                {{ asset.facility }}
+                            </span>
+
+                            {% else %}
+
+                            -
+
+                            {% endif %}
+
+                        </td>
+
+
+                        <td>
+                            {{ asset.function or "-" }}
+                        </td>
+
+
+                        <td>
+                            {{ asset.status or "-" }}
+                        </td>
+
+
+                        <td>
+                            {{ asset.name or "-" }}
+                        </td>
+
+
+                        <td class="text-end">
+
+                            <a
+                                href="/laptops/{{ asset.id }}"
+                                class="view-button"
+                            >
+
+                                <i class="fa-regular fa-eye"></i>
+
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+
+                    <!-- DESKTOPS -->
+
+                    {% for asset in desktops %}
+
+                    <tr
+                        class="report-inventory-row"
+                        data-type="DESKTOP"
+                        data-facility="{{ asset.facility or '' }}"
+                        data-status="{{ asset.status or '' }}"
+                    >
+
+                        <td>
+
+                            <span class="report-type-badge desktop">
+
+                                <i class="fa-solid fa-desktop"></i>
+
+                                Desktop
+
+                            </span>
+
+                        </td>
+
+
+                        <td class="serial-number">
+                            {{ asset.serial_number or "-" }}
+                        </td>
+
+
+                        <td>
+                            {{ asset.model or "-" }}
+                        </td>
+
+
+                        <td class="serial-number">
+                            {{ asset.computer_name or "-" }}
+                        </td>
+
+
+                        <td>
+
+                            {% if asset.facility %}
+
+                            <span class="facility-badge">
+                                {{ asset.facility }}
+                            </span>
+
+                            {% else %}
+
+                            -
+
+                            {% endif %}
+
+                        </td>
+
+
+                        <td>
+                            {{ asset.function or "-" }}
+                        </td>
+
+
+                        <td>
+                            {{ asset.status or "-" }}
+                        </td>
+
+
+                        <td>
+                            Shared / Multiple
+                        </td>
+
+
+                        <td class="text-end">
+
+                            <a
+                                href="/desktops/{{ asset.id }}"
+                                class="view-button"
+                            >
+
+                                <i class="fa-regular fa-eye"></i>
+
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+
+                    <!-- NO RESULTS -->
+
+                    <tr
+                        id="reportNoResults"
+                        style="display: none;"
+                    >
+
+                        <td colspan="9">
+
+                            <div class="report-empty">
+
+                                <i class="fa-solid fa-magnifying-glass"></i>
+
+                                <strong>
+                                    No matching assets
+                                </strong>
+
+                                <span>
+                                    Try changing the report filters.
+                                </span>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ========================================
+     EOL REPORT
+======================================== -->
+
+<div
+    class="report-section"
+    id="report-eol"
+>
+
+    <div class="content-card report-eol-card">
+
+        <div class="report-card-header">
+
+            <div>
+
+                <h3>
+                    Upcoming End of Life
+                </h3>
+
+                <p>
+                    Active assets with upcoming EOL dates
+                </p>
+
+            </div>
+
+
+            <div class="report-card-icon eol-icon">
+
+                <i class="fa-regular fa-calendar-xmark"></i>
+
+            </div>
+
+        </div>
+
+
+        {% if upcoming_eol %}
+
+        <div class="table-responsive">
+
+            <table class="table inventory-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            Asset
+                        </th>
+
+                        <th>
+                            Serial Number
+                        </th>
+
+                        <th>
+                            Facility
+                        </th>
+
+                        <th>
+                            EOL Date
+                        </th>
+
+                        <th></th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    {% for asset in upcoming_eol %}
+
+                    <tr>
+
+                        <td>
+
+                            <div class="eol-asset">
+
+                                <div
+                                    class="asset-type-icon
+                                    {% if asset.asset_type == 'LAPTOP' %}
+                                    laptop-type
+                                    {% else %}
+                                    desktop-type
+                                    {% endif %}"
+                                >
+
+                                    {% if asset.asset_type == "LAPTOP" %}
+
+                                    <i class="fa-solid fa-laptop"></i>
+
+                                    {% else %}
+
+                                    <i class="fa-solid fa-desktop"></i>
+
+                                    {% endif %}
+
+                                </div>
+
+
+                                <div>
+
+                                    <strong>
+                                        {{ asset.model or "Unknown Model" }}
+                                    </strong>
+
+                                    <small>
+                                        {{ asset.asset_type|title }}
+                                    </small>
+
+                                </div>
+
+                            </div>
+
+                        </td>
+
+
+                        <td class="serial-number">
+                            {{ asset.serial_number or "-" }}
+                        </td>
+
+
+                        <td>
+
+                            {% if asset.facility %}
+
+                            <span class="facility-badge">
+                                {{ asset.facility }}
+                            </span>
+
+                            {% else %}
+
+                            -
+
+                            {% endif %}
+
+                        </td>
+
+
+                        <td class="eol-date">
+
+                            <i class="fa-regular fa-calendar me-1"></i>
+
+                            {{ asset.eol_date }}
+
+                        </td>
+
+
+                        <td class="text-end">
+
+                            {% if asset.asset_type == "LAPTOP" %}
+
+                            <a
+                                href="/laptops/{{ asset.id }}"
+                                class="view-button"
+                            >
+
+                                View
+
+                            </a>
+
+                            {% else %}
+
+                            <a
+                                href="/desktops/{{ asset.id }}"
+                                class="view-button"
+                            >
+
+                                View
+
+                            </a>
+
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        {% else %}
+
+        <div class="report-empty large">
+
+            <i class="fa-regular fa-calendar-check"></i>
+
+            <strong>
+                No upcoming EOL assets
+            </strong>
+
+            <span>
+                Assets with future end-of-life dates
+                will appear here.
+            </span>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+
+<!-- ========================================
+     REPORT PAGE JAVASCRIPT
+======================================== -->
+
+<script>
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function () {
+
+
+        // ========================================
+        // REPORT TABS
+        // ========================================
+
+        const reportTabs =
+            document.querySelectorAll(
+                ".report-tab"
+            );
+
+        const reportSections =
+            document.querySelectorAll(
+                ".report-section"
+            );
+
+
+        reportTabs.forEach(
+            function (button) {
+
+                button.addEventListener(
+                    "click",
+                    function () {
+
+                        const target =
+                            button.dataset.reportTab;
+
+
+                        reportTabs.forEach(
+                            function (tab) {
+
+                                tab.classList.remove(
+                                    "active"
+                                );
+
+                            }
+                        );
+
+
+                        reportSections.forEach(
+                            function (section) {
+
+                                section.classList.remove(
+                                    "active"
+                                );
+
+                            }
+                        );
+
+
+                        button.classList.add(
+                            "active"
+                        );
+
+
+                        const targetSection =
+                            document.getElementById(
+                                `report-${target}`
+                            );
+
+
+                        if (targetSection) {
+
+                            targetSection.classList.add(
+                                "active"
+                            );
+
+                        }
+
+                    }
+                );
+
+            }
+        );
+
+
+        // ========================================
+        // INVENTORY FILTERS
+        // ========================================
+
+        const search =
+            document.getElementById(
+                "reportSearch"
+            );
+
+        const typeFilter =
+            document.getElementById(
+                "reportTypeFilter"
+            );
+
+        const facilityFilter =
+            document.getElementById(
+                "reportFacilityFilter"
+            );
+
+        const statusFilter =
+            document.getElementById(
+                "reportStatusFilter"
+            );
+
+        const clearButton =
+            document.getElementById(
+                "clearReportFilters"
+            );
+
+        const visibleCount =
+            document.getElementById(
+                "reportVisibleCount"
+            );
+
+        const noResults =
+            document.getElementById(
+                "reportNoResults"
+            );
+
+
+        function filterReport() {
+
+            const rows =
+                document.querySelectorAll(
+                    ".report-inventory-row"
+                );
+
+
+            const searchValue =
+                search
+                    ? search.value
+                        .trim()
+                        .toLowerCase()
+                    : "";
+
+
+            const typeValue =
+                typeFilter
+                    ? typeFilter.value
+                        .toUpperCase()
+                    : "";
+
+
+            const facilityValue =
+                facilityFilter
+                    ? facilityFilter.value
+                        .toUpperCase()
+                    : "";
+
+
+            const statusValue =
+                statusFilter
+                    ? statusFilter.value
+                        .toUpperCase()
+                    : "";
+
+
+            let count = 0;
+
+
+            rows.forEach(
+                function (row) {
+
+                    const rowText =
+                        row.textContent
+                            .toLowerCase();
+
+
+                    const rowType =
+                        (
+                            row.dataset.type
+                            || ""
+                        ).toUpperCase();
+
+
+                    const rowFacility =
+                        (
+                            row.dataset.facility
+                            || ""
+                        ).toUpperCase();
+
+
+                    const rowStatus =
+                        (
+                            row.dataset.status
+                            || ""
+                        ).toUpperCase();
+
+
+                    const matchesSearch =
+                        !searchValue
+                        ||
+                        rowText.includes(
+                            searchValue
+                        );
+
+
+                    const matchesType =
+                        !typeValue
+                        ||
+                        rowType === typeValue;
+
+
+                    const matchesFacility =
+                        !facilityValue
+                        ||
+                        rowFacility
+                            === facilityValue;
+
+
+                    const matchesStatus =
+                        !statusValue
+                        ||
+                        rowStatus
+                            === statusValue;
+
+
+                    const visible =
+                        matchesSearch
+                        &&
+                        matchesType
+                        &&
+                        matchesFacility
+                        &&
+                        matchesStatus;
+
+
+                    row.style.display =
+                        visible
+                            ? ""
+                            : "none";
+
+
+                    if (visible) {
+                        count++;
+                    }
+
+                }
+            );
+
+
+            if (visibleCount) {
+
+                visibleCount.textContent =
+                    count;
+
+            }
+
+
+            if (noResults) {
+
+                noResults.style.display =
+                    (
+                        rows.length > 0
+                        &&
+                        count === 0
+                    )
+                        ? ""
+                        : "none";
+
+            }
+
+        }
+
+
+        if (search) {
+
+            search.addEventListener(
+                "input",
+                filterReport
+            );
+
+        }
+
+
+        [
+            typeFilter,
+            facilityFilter,
+            statusFilter
+        ].forEach(
+            function (filter) {
+
+                if (!filter) {
+                    return;
+                }
+
+                filter.addEventListener(
+                    "change",
+                    filterReport
+                );
+
+            }
+        );
+
+
+        if (clearButton) {
+
+            clearButton.addEventListener(
+                "click",
+                function () {
+
+                    if (search) {
+                        search.value = "";
+                    }
+
+                    if (typeFilter) {
+                        typeFilter.value = "";
+                    }
+
+                    if (facilityFilter) {
+                        facilityFilter.value = "";
+                    }
+
+                    if (statusFilter) {
+                        statusFilter.value = "";
+                    }
+
+                    filterReport();
+
+                }
+            );
+
+        }
+
+
+        // ========================================
+        // PRINT REPORT
+        // ========================================
+
+        const printButton =
+            document.getElementById(
+                "printReportButton"
+            );
+
+
+        if (printButton) {
+
+            printButton.addEventListener(
+                "click",
+                function () {
+
+                    window.print();
+
+                }
+            );
+
+        }
+
+    }
+);
+
+</script>
+
+
 {% endblock %}
