@@ -122,21 +122,14 @@ init_db()
 # DASHBOARD
 # ========================================
 
-@app.get("/")
-def dashboard(
-    request: Request
-):
+@app.get("/dashboard")
+def dashboard(request: Request):
 
     counts = get_asset_counts()
-
     facilities = get_assets_by_facility()
-
     statuses = get_assets_by_status()
-
     upcoming_eol = get_upcoming_eol()
-
     recent_activity = get_recent_activity(5)
-
 
     return templates.TemplateResponse(
         request=request,
@@ -149,7 +142,29 @@ def dashboard(
             "recent_activity": recent_activity
         }
     )
+    
 
+# ========================================
+# LOGIN
+# ========================================
+
+@app.get("/")
+def login_page(request: Request):
+
+    return templates.TemplateResponse(
+        request=request,
+        name="login.html",
+        context={}
+    )
+
+
+@app.post("/login")
+def login():
+
+    return RedirectResponse(
+        url="/dashboard",
+        status_code=303
+    )
 
 # ========================================
 # LAPTOP INVENTORY
